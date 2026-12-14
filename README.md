@@ -40,7 +40,7 @@ In this excerpt (01:24–01:40.8), `@Set` changes the selected main and toggles 
 | In the film | What happens | Inspect it |
 | --- | --- | --- |
 | 00:13 | A site builder limits the components an assistant can use. The policy applies to prompts and previews. | [Component libraries](https://git.drupalcode.org/project/openui/-/blob/1.0.x/docs/libraries.md) |
-| 00:24 | The first Drupal card appears while the answer is streaming. | [First OpenUI Lang program](docs/buildathon/evidence/first.openui) |
+| 00:33 | The first Drupal card appears while the answer is streaming. | [First OpenUI Lang program](docs/buildathon/evidence/first.openui) |
 | 00:38 | **Ask AI** sends the visible question into the same conversation with `@ToAssistant`. | [Recorded turns and browser events](docs/buildathon/evidence/recording.json) |
 | 00:53 | The next turn replaces one named statement. OpenUI merges it, Drupal validates the full selection again and the soup stays mounted. | [One-line edit](docs/buildathon/evidence/edit.openui) · [Merge code](https://git.drupalcode.org/project/openui/-/blob/00cedb603278e4078483b56a0f4c5031adf5a3d1/ui/patch.js) |
 | 01:26 | `@Set` switches mains and toggles ingredients. Drupal renders the selection over MCP without another model turn. | [Runnable dinner picker](examples/umami-codex/browser/picker.mjs) |
@@ -50,14 +50,15 @@ recordings, model constraints, card display settings, captions and source links.
 
 ## Verify the demo
 
-Use **Git, Node.js 22+ and npm** in a new directory. The second clone gives you the
-exact Drupal code behind the film. After cloning, the check runs offline with
-no dependency install, Drupal database, model or API key.
+Use **Git, Node.js 22+ and npm** in a new directory. The pinned checkout
+contains the same renderer bytes as the [recorded revision](https://git.drupalcode.org/project/openui/-/tree/00cedb603278e4078483b56a0f4c5031adf5a3d1).
+After cloning, the check runs offline without installing dependencies or
+setting up a Drupal database, model or API key.
 
 ```sh
 git clone https://github.com/ronaldtebrake/drupal_mcp_apps.git
 git clone --branch 1.0.x --single-branch https://git.drupalcode.org/project/openui.git drupal_openui
-git -C drupal_openui checkout --detach 00cedb603278e4078483b56a0f4c5031adf5a3d1
+git -C drupal_openui checkout --detach 789e655f9a8770f5834148fe557c1f16972668fc
 cd drupal_mcp_apps
 npm run verify
 ```

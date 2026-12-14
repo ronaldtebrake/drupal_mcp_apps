@@ -19,6 +19,20 @@ extension, stay on that revision until you can migrate it. Updating this
 repository does not run an uninstall or remove site data. Remove bookmarks
 to the retired preview page.
 
+## Sites using OAuth
+
+The legacy `drupal/mcp_apps` package no longer installs OAuth modules.
+If your site uses any of the packages below, list them in the **site’s
+root Composer project before updating**. Keep the constraints compatible
+with your installed versions and review the proposed changes with
+`composer update --dry-run` before applying them.
+
+- `drupal/mcp_server_oauth-mcp_server_oauth`
+- `drupal/simple_oauth`
+- `e0ipso/simple_oauth_21`
+
+The local Umami installers do not use these packages.
+
 ## Standalone renderer
 
 Install [OpenUI for Drupal](https://www.drupal.org/project/openui). If the site

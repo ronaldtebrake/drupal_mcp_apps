@@ -3,7 +3,7 @@ import { readFile } from 'node:fs/promises';
 import { parseComposition, toProgram, updateProp, flatten } from '@drupal/openui/composition';
 import { createDrupalRenderer, library } from '@drupal/openui/renderer';
 import { createMcpTransport } from '@drupal/openui/mcp';
-import { serializeCalls } from '../ui/host.js';
+import { serializeCalls } from '@drupal/openui/host';
 
 const delay = (milliseconds) => new Promise((resolve) => setTimeout(resolve, milliseconds));
 const order = [];

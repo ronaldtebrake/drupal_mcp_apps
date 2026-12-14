@@ -86,6 +86,9 @@ test('new project manifest pins the promised core release and excludes fixture/d
   const umami = await readdir(join(directory, 'web/modules/custom/openui_umami'));
   assert.equal(umami.includes('tests'), false);
   assert.ok(umami.includes('dist'));
+  for (const file of ['LICENSE.txt', 'THIRD_PARTY_NOTICES.md']) {
+    assert.deepEqual(await readFile(join(directory, 'web/modules/custom/openui_umami', file)), await readFile(join(source, file)));
+  }
 });
 
 test('MCP installation pins reviewed root packages and includes a private restart helper without AI', async (t) => {
@@ -102,7 +105,9 @@ test('MCP installation pins reviewed root packages and includes a private restar
   const custom = join(directory, 'web/modules/custom');
   assert.deepEqual((await readdir(custom)).sort(), ['openui_umami', 'openui_umami_mcp']);
   for (const name of ['openui_umami', 'openui_umami_mcp']) {
-    assert.ok((await readdir(join(custom, name))).includes('THIRD_PARTY_NOTICES.md'));
+    for (const file of ['LICENSE.txt', 'THIRD_PARTY_NOTICES.md']) {
+      assert.deepEqual(await readFile(join(custom, name, file)), await readFile(join(source, file)));
+    }
   }
   assert.deepEqual(await readFile(join(snapshot, 'patches/patches.json')), await readFile(join(openui, 'patches/patches.json')));
   assert.equal(manifest.require['drupal/mcp_apps'], undefined);

@@ -98,12 +98,11 @@ on the signed-in Drupal page of the separate install, run `bash /tmp/openui-judg
 Keep both checkouts available for the Node host. For different ports,
 append the Drupal and host ports to the installer, e.g. `8934 8935`.
 
-The installer copies OpenUI and its content bindings from `drupal_openui`,
-and installs this repository’s `openui_umami` in `web/modules/custom`. MCP sites
-also include the generic `openui_mcp` and the separate `openui_umami_mcp`
-under `web/modules/custom`. The standalone Umami app uses its committed browser
-bundle. Create a
-fresh site to pick up changes to the Drupal modules or their bundles.
+The installer copies the renderer and content bindings into `packages/openui`.
+MCP sites also include the generic `openui_mcp` adapter in that package.
+Only the demo modules go into `web/modules/custom`. These are `openui_umami`
+and, for MCP sites, `openui_umami_mcp` with its committed browser bundle.
+Create a fresh site to pick up changes to modules or bundles.
 
 The local servers bind to loopback. Keep the site private. Credentials and
 logs live under `private/` outside the web root. Never commit or share the

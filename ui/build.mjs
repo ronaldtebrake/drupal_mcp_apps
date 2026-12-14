@@ -7,7 +7,7 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 
 // The Drupal block and MCP App share the Umami styles and artwork.
 const presentation = resolve(root, 'modules/openui_umami/ui');
-const inputs = [];
+const inputs = new Set();
 const artwork = {
   'dm.woff2': 'node_modules/@fontsource-variable/dm-sans/files/dm-sans-latin-wght-normal.woff2',
   'fraunces.woff2': 'node_modules/@fontsource-variable/fraunces/files/fraunces-latin-wght-normal.woff2',
@@ -25,12 +25,17 @@ for (const [module, name] of [['openui_umami', 'ask'], ['openui_umami_mcp', 'uma
     metafile: true, legalComments: 'inline',
     define: { 'process.env.NODE_ENV': '"production"' },
   });
-  inputs.push(...Object.keys(result.metafile.inputs));
+  // The full input graph includes browser-disabled modules and unused code.
+  for (const file of Object.values(result.metafile.outputs)) {
+    for (const [path, meta] of Object.entries(file.inputs)) {
+      if (meta.bytesInOutput && !path.startsWith('(disabled):')) inputs.add(path);
+    }
+  }
   const js = result.outputFiles[0].text.replace(/<\/script/gi, '<\\/script');
   new Script(js);
   let css = await readFile(resolve(presentation, 'ask.css'), 'utf8');
   for (const [file, input] of Object.entries(artwork)) {
-    inputs.push(input);
+    inputs.add(input);
     const bytes = await readFile(resolve(root, input));
     const mime = file.endsWith('.woff2') ? 'font/woff2' : 'image/webp';
     if (app) {
@@ -54,17 +59,36 @@ for (const [module, name] of [['openui_umami', 'ask'], ['openui_umami_mcp', 'uma
   console.log(module + ': ' + Math.round(Buffer.byteLength(html) / 1024) + ' KiB');
 }
 
-const packages = [...new Set(inputs.filter((path) => path.includes('node_modules/')).map((path) => {
-  const parts = path.split('node_modules/').pop().split('/');
-  return parts[0].startsWith('@') ? parts.slice(0, 2).join('/') : parts[0];
-}))].sort();
+const packages = new Set();
+for (const input of inputs) {
+  const marker = input.lastIndexOf('node_modules/');
+  if (marker === -1) continue;
+  const parts = input.slice(marker + 'node_modules/'.length).split('/');
+  const name = parts[0].startsWith('@') ? parts.slice(0, 2).join('/') : parts[0];
+  packages.add(resolve(root, input.slice(0, marker) + 'node_modules/' + name));
+}
+const projectLicense = await readFile(resolve(root, 'LICENSE.txt'), 'utf8');
+const groups = new Map();
+let client = false;
 let notices = '# Bundled frontend notices\n\nGenerated from bundled scripts and fonts. The Drupal module code has its own GPL-2.0-or-later license.\n';
-for (const name of packages) {
-  const path = resolve(root, 'node_modules', name);
-  const pkg = JSON.parse(await readFile(resolve(path, 'package.json'), 'utf8'));
+for (const path of [...packages].sort()) {
+  const { name, version } = JSON.parse(await readFile(resolve(path, 'package.json'), 'utf8'));
+  if (name === '@modelcontextprotocol/client') client = true;
   const license = (await readdir(path)).find((file) => /^licen[cs]e(?:\.|$)/i.test(file));
   if (!license) throw new Error('Missing bundled license notice: ' + name);
-  notices += '\n## ' + name + ' ' + pkg.version + '\n\n```text\n' + (await readFile(resolve(path, license), 'utf8')).trim().replace(/[ \t]+$/gm, '') + '\n```\n';
+  const text = await readFile(resolve(path, license), 'utf8');
+  if (!groups.has(text)) groups.set(text, []);
+  groups.get(text).push(name + ' ' + version);
+}
+for (const [text, names] of groups) {
+  notices += '\n## ' + names.join(', ') + '\n\n';
+  notices += text === projectLicense
+    ? 'See the accompanying [LICENSE.txt](LICENSE.txt).\n'
+    : '```text\n' + text.trim().replace(/[ \t]+$/gm, '') + '\n```\n';
+}
+// The MCP client prebundles code that has no separate esbuild input.
+if (client) {
+  notices += '\n' + await readFile(resolve(root, 'ui/MCP_NOTICES.md'), 'utf8');
 }
 await writeFile(resolve(root, 'THIRD_PARTY_NOTICES.md'), notices);
 console.log('Built the Umami website and MCP App bundles.');

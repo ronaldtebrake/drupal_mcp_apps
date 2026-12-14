@@ -27,7 +27,7 @@ Both conversations use [the Drupal renderer](https://git.drupalcode.org/project/
 | 00:46 | A new user message appears in the same conversation | The [DeepChat integration](https://git.drupalcode.org/project/openui/-/blob/00cedb603278e4078483b56a0f4c5031adf5a3d1/modules/openui_ai/js/replies.js) submits the exact visible question once. Chat history includes the first user request and assistant reply. |
 | 00:53 | One card changes | The reply contains [one assignment](evidence/edit.openui) for `main`. The [adapter](https://git.drupalcode.org/project/openui/-/blob/00cedb603278e4078483b56a0f4c5031adf5a3d1/ui/patch.js) calls `mergeStatements` from `@openuidev/lang-core`. Drupal validates and renders both cards again. The [viewer](https://git.drupalcode.org/project/openui/-/blob/00cedb603278e4078483b56a0f4c5031adf5a3d1/ui/preview-frame.js) replaces the changed column while the other card stays mounted. |
 | 01:03 | The original question in an AI client | The recording starts before the user presses Send. The assistant replies in the conversation and the client calls Drupal. |
-| 01:19 | **Used Drupal Umami integration** | The client shows the **Render Drupal components** tool and loads the cards. The [MCP App](https://git.drupalcode.org/project/openui/-/blob/00cedb603278e4078483b56a0f4c5031adf5a3d1/ui/stream-controller.js) uses the same renderer with a different transport. |
+| 01:19 | **Used Drupal Umami integration** | The client shows the **Render Drupal components** tool and loads the cards. The [MCP App](https://git.drupalcode.org/project/openui/-/blob/00cedb603278e4078483b56a0f4c5031adf5a3d1/modules/openui_mcp/ui/viewer.js#L88-90) uses the same renderer with a different transport. |
 | 01:26 | Local state with `@Set` | [The viewer](https://git.drupalcode.org/project/openui/-/blob/00cedb603278e4078483b56a0f4c5031adf5a3d1/ui/interactions.js) switches layouts and toggles details. It can [request new markup from Drupal over MCP](https://git.drupalcode.org/project/openui/-/blob/00cedb603278e4078483b56a0f4c5031adf5a3d1/ui/mcp.js) without another model turn. |
 | 01:36 | Drupal field display | Drupal checks field access and uses the configured formatter. This demo binds `field_ingredients` in the `full` view mode. |
 | 01:41 | The two interfaces appear side by side | Both cards use `openui_content:entity` and the `card` view mode. The site can reuse its template across hosts. Each host controls its surrounding interface. |
@@ -65,7 +65,7 @@ main = DrupalComponent("openui_content:entity", {"entity_type":"node","entity_id
 
 ## Run the recorded example
 
-Follow the [checkout instructions](../../README.md#verify-the-demo) to get the recorded Drupal revision alongside this repository. From the root of `drupal_mcp_apps`, run the check with Node.js 22 or later. No npm dependencies, database or credentials are needed.
+Follow the [checkout instructions](../../README.md#verify-the-demo) to place the matching Drupal renderer alongside this repository. From the root of `drupal_mcp_apps`, run the check with Node.js 22 or later. No npm dependencies, database or credentials are needed.
 
 ```sh
 npm run verify

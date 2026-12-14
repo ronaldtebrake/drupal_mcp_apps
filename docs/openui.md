@@ -45,7 +45,9 @@ Install [OpenUI](https://git.drupalcode.org/project/openui/-/blob/1.0.x/README.m
 Copy or symlink [`openui_umami`](../modules/openui_umami/README.md) from
 `modules/` into `web/modules/custom`. For the [MCP App](../modules/openui_umami_mcp/README.md),
 also provide `openui_umami_mcp` and follow the module’s [MCP setup](https://git.drupalcode.org/project/openui/-/blob/1.0.x/docs/integration.md#mcp-adapter).
-Keep one copy of each module and rebuild Drupal caches after a move.
+When copying a module, include [LICENSE.txt](../LICENSE.txt) and
+[THIRD_PARTY_NOTICES.md](../THIRD_PARTY_NOTICES.md) alongside its browser
+bundle. Keep one copy of each module and rebuild caches after a move.
 The [disposable installer](../examples/umami-site/README.md) handles this
 automatically. See [upgrade notes](upgrade.md) for older installations.
 

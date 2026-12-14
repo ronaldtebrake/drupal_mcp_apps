@@ -10,9 +10,6 @@
     "mcp/sdk": "^0.8.1",
     "drupal/tool": "dev-1.0.x#b067931dbc6e1e0e1bb4ff4d1903312ab5d4de82",
     "drupal/mcp_server_tool_bridge": "dev-1.x#31d7f4fac7bbc9a8de5afff94f96e75d871c3a86",
-    "drupal/mcp_server_oauth-mcp_server_oauth": "^1.0@alpha",
-    "drupal/simple_oauth": "^6.1",
-    "e0ipso/simple_oauth_21": "^1.13",
     "cweagans/composer-patches": "^2.0"
   },
   "suggest": {

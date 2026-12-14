@@ -29,6 +29,9 @@ composer show drupal/openui
 # Only the two demo adapters come from drupal_mcp_apps.
 mkdir -p web/modules/custom tools/umami-site private
 tar -C "$apps/modules" --exclude=tests -cf - openui_umami openui_umami_mcp | tar -C web/modules/custom -xf -
+for module in openui_umami openui_umami_mcp; do
+  cp "$apps"/{LICENSE.txt,THIRD_PARTY_NOTICES.md} "web/modules/custom/$module/"
+done
 cp "$tools"/{setup.php,verify.php,verify-mcp.php} tools/umami-site/
 cp "$tools"/{login.sh,serve.sh,verify.sh} .
 cp "$tools/judge-run.sh" judge.sh

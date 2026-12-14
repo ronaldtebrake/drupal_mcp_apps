@@ -114,12 +114,16 @@ if ($operation === 'project') {
       throw new RuntimeException('The local module directory must not be a symlink.');
     }
   }
-  copyPackage($source . '/modules/openui_umami', $custom . '/openui_umami');
-  copyPackage($source . '/THIRD_PARTY_NOTICES.md', $custom . '/openui_umami/THIRD_PARTY_NOTICES.md');
+  $modules = ['openui_umami'];
   if ($mcp) {
     copyPackage($openui . '/modules/openui_mcp', $snapshot . '/modules/openui_mcp');
-    copyPackage($source . '/modules/openui_umami_mcp', $custom . '/openui_umami_mcp');
-    copyPackage($source . '/THIRD_PARTY_NOTICES.md', $custom . '/openui_umami_mcp/THIRD_PARTY_NOTICES.md');
+    $modules[] = 'openui_umami_mcp';
+  }
+  foreach ($modules as $module) {
+    copyPackage("$source/modules/$module", "$custom/$module");
+    foreach (['LICENSE.txt', 'THIRD_PARTY_NOTICES.md'] as $file) {
+      copyPackage("$source/$file", "$custom/$module/$file");
+    }
   }
   $manifest = json_decode(file_get_contents($target . '/composer.json'), TRUE, 512, JSON_THROW_ON_ERROR);
   array_unshift($manifest['repositories'], ['type' => 'path', 'url' => 'packages/openui', 'options' => ['symlink' => TRUE, 'versions' => ['drupal/openui' => '1.0.x-dev']]]);
