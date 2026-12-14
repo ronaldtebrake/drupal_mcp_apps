@@ -1,23 +1,19 @@
-# OpenUI for Drupal
+# OpenUI for Drupal — A native OpenUI Lang renderer for Drupal
 
-**Bring your Drupal components into AI conversations.** The same recipe card
-appears in Drupal AI Chatbot and in AI clients that support MCP Apps.
-[OpenUI Lang](https://www.openui.com/docs/openui-lang) describes the layout
-and interactions. Drupal checks access, loads the content and renders the
-site’s own Twig templates and field formatters.
+Render streaming, interactive AI responses using Drupal’s existing Single Directory Components, Twig templates, view modes and access controls. The same renderer powers Drupal AI Chatbot and MCP Apps.
 
-**[Download the two-minute demo (MP4, 24 MB)](https://raw.githubusercontent.com/ronaldtebrake/drupal_mcp_apps/main/docs/buildathon/OpenUI-for-Drupal-Buildathon.mp4)** · [17-second teaser (MP4, 6 MB)](https://raw.githubusercontent.com/ronaldtebrake/drupal_mcp_apps/main/docs/buildathon/OpenUI-for-Drupal-Teaser.mp4) · [Transcript](docs/buildathon/Transcript.md) · [Project on Drupal.org](https://www.drupal.org/project/openui)
+> [!IMPORTANT]
+> **The renderer lives in a separate repository.** Visit [`drupal/openui` on Drupal.org](https://www.drupal.org/project/openui) or [browse the renderer source on Drupal Git](https://git.drupalcode.org/project/openui/-/tree/1.0.x).
+>
+> **This GitHub repository is the demo.** It uses `drupal/openui` to render Umami recipe cards and includes the recordings, a local MCP Apps host and verification tools.
+
+## Quick start for judges
+
+1. **[Watch the two-minute demo (MP4, 24 MB)](https://raw.githubusercontent.com/ronaldtebrake/drupal_mcp_apps/main/docs/buildathon/OpenUI-for-Drupal-Buildathon.mp4)** · [17-second teaser](https://raw.githubusercontent.com/ronaldtebrake/drupal_mcp_apps/main/docs/buildathon/OpenUI-for-Drupal-Teaser.mp4) · [Transcript](docs/buildathon/Transcript.md)
+2. **[Verify the recorded interactions](#verify-the-demo)** with Node.js. After cloning both repositories, you can run the check offline without a Drupal site or API key.
+3. **[Try the live dinner picker](#try-it-on-a-live-drupal-site)** on a local Drupal site. Switch recipes, show ingredients and see which card stays in place.
 
 [![The same Umami recipe cards in Drupal AI Chatbot and an MCP App. The chatbot offers a follow-up and the app offers browsing controls.](docs/buildathon/OpenUI-card-comparison.png)](https://raw.githubusercontent.com/ronaldtebrake/drupal_mcp_apps/main/docs/buildathon/OpenUI-for-Drupal-Buildathon.mp4)
-
-The reusable community renderer lives in **[`drupal/openui`](https://www.drupal.org/project/openui)**.
-[Drupal Git](https://git.drupalcode.org/project/openui/-/tree/1.0.x) hosts the module,
-content bindings, AI Chatbot integration and MCP adapter. This repository
-contains the Umami examples, recordings, local MCP Apps host and verification
-tools. The installer uses `drupal/openui` for the renderer and MCP setup.
-It copies just two demo modules into Drupal’s custom modules directory.
-
-[Verify the recorded interactions](#verify-the-demo) · [Run the live dinner picker](#try-it-on-a-live-drupal-site) · [Install the Drupal module](#install-the-renderer-on-your-own-site)
 
 <details>
 <summary><strong>Watch inline · Drupal AI Chatbot · 14 seconds</strong></summary>
@@ -39,6 +35,8 @@ In this excerpt (01:24–01:40.8), `@Set` changes the selected main and toggles 
 
 ## What to look for
 
+[OpenUI Lang](https://www.openui.com/docs/openui-lang) describes the layout and interactions. Drupal checks access, loads the content and renders the site’s own Twig templates and field formatters.
+
 | In the film | What happens | Inspect it |
 | --- | --- | --- |
 | 00:13 | A site builder limits the components an assistant can use. The policy applies to prompts and previews. | [Component libraries](https://git.drupalcode.org/project/openui/-/blob/1.0.x/docs/libraries.md) |
@@ -52,8 +50,10 @@ recordings, model constraints, card display settings, captions and source links.
 
 ## Verify the demo
 
-Use **Git, Node.js 22+ and npm** in a new directory. The pinned checkout
-contains the same renderer bytes as the [recorded revision](https://git.drupalcode.org/project/openui/-/tree/00cedb603278e4078483b56a0f4c5031adf5a3d1).
+Use **Git, Node.js 22+ and npm** in a new directory. Clone the demo
+(`drupal_mcp_apps`) and the renderer (`drupal_openui`) side by side.
+The commands below pin the renderer to a commit with the same bundle as
+the [recorded revision](https://git.drupalcode.org/project/openui/-/tree/00cedb603278e4078483b56a0f4c5031adf5a3d1).
 After cloning, the check runs offline without installing dependencies or
 setting up a Drupal database, model or API key.
 
@@ -97,6 +97,7 @@ covers ports, the limited demo account and the separate streaming example.
 
 ## Install the renderer on your own site
 
+You can install `drupal/openui` independently of this demo.
 For Drupal 11.4+ with PHP 8.3+, install the development branch from the
 [Drupal.org project](https://www.drupal.org/project/openui). Run these commands
 from the Drupal site’s Composer root with Drush 13.7+ installed.
