@@ -10,8 +10,10 @@ Render streaming, interactive AI responses using Drupal’s existing Single Dire
 ## Quick start for judges
 
 1. **[Watch the two-minute demo (MP4, 24 MB)](https://raw.githubusercontent.com/ronaldtebrake/drupal_mcp_apps/main/docs/buildathon/OpenUI-for-Drupal-Buildathon.mp4)** · [17-second teaser](https://raw.githubusercontent.com/ronaldtebrake/drupal_mcp_apps/main/docs/buildathon/OpenUI-for-Drupal-Teaser.mp4) · [Transcript](docs/buildathon/Transcript.md)
-2. **[Verify the recorded interactions](#verify-the-demo)** with Node.js. After cloning both repositories, you can run the check offline without a Drupal site or API key.
-3. **[Try the live dinner picker](#try-it-on-a-live-drupal-site)** on a local Drupal site. Switch recipes, show ingredients and see which card stays in place.
+2. **[See the three OpenUI operations](docs/buildathon/README.md#the-three-operations)** behind the buttons and the one-line edit. At 00:53, only `main` changes. The soup stays in place.
+3. **[Check the results on GitHub](https://github.com/ronaldtebrake/drupal_mcp_apps/actions/workflows/verify.yml)** without installing anything. Open the latest run for a summary of the recorded chatbot replay, the separate `@Set` sample and the recording checksums.
+
+[![Demo verification](https://github.com/ronaldtebrake/drupal_mcp_apps/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/ronaldtebrake/drupal_mcp_apps/actions/workflows/verify.yml) · [Drupal CI for the pinned renderer](https://git.drupalcode.org/project/openui/-/pipelines/1101929) · [Reproduce the checks locally](#verify-the-demo) · [Try the live dinner picker](#try-it-on-a-live-drupal-site)
 
 [![The same Umami recipe cards in Drupal AI Chatbot and an MCP App. The chatbot offers a follow-up and the app offers browsing controls.](docs/buildathon/OpenUI-card-comparison.png)](https://raw.githubusercontent.com/ronaldtebrake/drupal_mcp_apps/main/docs/buildathon/OpenUI-for-Drupal-Buildathon.mp4)
 
@@ -50,7 +52,12 @@ recordings, model constraints, card display settings, captions and source links.
 
 ## Verify the demo
 
-Use **Git, Node.js 22+ and npm** in a new directory. Clone the demo
+The [GitHub workflow](.github/workflows/verify.yml) runs the replay below
+on every push to `main`. It also [checks the recording files](docs/buildathon/SHA256SUMS).
+The replay uses the Drupal renderer with a local callback that collects preview
+requests. The [live picker](#try-it-on-a-live-drupal-site) runs Drupal and MCP.
+
+To replay the chat locally, use **Git, Node.js 22+ and npm** in a new directory. Clone the demo
 (`drupal_mcp_apps`) and the renderer (`drupal_openui`) side by side.
 The commands below pin the renderer to a commit with the same bundle as
 the [recorded revision](https://git.drupalcode.org/project/openui/-/tree/00cedb603278e4078483b56a0f4c5031adf5a3d1).
@@ -73,7 +80,8 @@ MCP tool result with its arguments collapsed.
 
 ## Try it on a live Drupal site
 
-From the same checkout, use Bash, PHP 8.3+ with SQLite 3.45+, Composer 2,
+Start with [both checkouts](#verify-the-demo) and run the commands below
+from `drupal_mcp_apps`. You’ll need Bash, PHP 8.3+ with SQLite 3.45+, Composer 2,
 npm and internet access. Pick a **new** site directory outside both clones.
 Build the optional MCP viewer before installing the site.
 

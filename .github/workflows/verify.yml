@@ -1,0 +1,57 @@
+name: Demo verification
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Replay the chatbot and test the dinner picker
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      RENDERER_SHA: a54bdb9ccfb226e2353e2b91dae490b4913e8069
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+          package-manager-cache: false
+
+      - name: Check recordings, transcripts and evidence
+        working-directory: docs/buildathon
+        run: sha256sum --check SHA256SUMS
+
+      - name: Get the same Drupal renderer as the quick start
+        run: |
+          grep -Fq "git -C drupal_openui checkout --detach $RENDERER_SHA" README.md
+          git clone --branch 1.0.x --single-branch https://git.drupalcode.org/project/openui.git "$RUNNER_TEMP/drupal_openui"
+          git -C "$RUNNER_TEMP/drupal_openui" checkout --detach "$RENDERER_SHA"
+
+      - name: Replay the recorded chat and exercise @Set with sample data
+        run: npm run verify -- "$RUNNER_TEMP/drupal_openui"
+
+      - name: Summarize the checks for judges
+        run: |
+          cat >> "$GITHUB_STEP_SUMMARY" <<'MARKDOWN'
+          ## OpenUI for Drupal
+
+          The [Drupal renderer](https://git.drupalcode.org/project/openui/-/tree/${{ env.RENDERER_SHA }}) passed these checks against the [demo files](${{ github.server_url }}/${{ github.repository }}/tree/${{ github.sha }}/docs/buildathon).
+
+          | Check | Result |
+          | --- | --- |
+          | Recorded chat | Playing back the OpenUI Lang input produced all four recorded preview requests in order. |
+          | `@ToAssistant` | The renderer sent “Find a quicker main” once, even when the test repeated the action. |
+          | Incremental edit | Replacing the `main` statement changed one column and preserved the soup in the other. |
+          | `@Set` sample | The picker cycled through four mains, returned to the first and toggled the matching ingredients without a chat turn. |
+          | Recording files | All files listed in the checksum manifest matched. |
+
+          This run uses the shipped renderer with a local preview callback. It makes no model calls and runs no Drupal server.
+          [Try it on a live Drupal site](${{ github.server_url }}/${{ github.repository }}/blob/${{ github.sha }}/README.md#try-it-on-a-live-drupal-site).
+          MARKDOWN
