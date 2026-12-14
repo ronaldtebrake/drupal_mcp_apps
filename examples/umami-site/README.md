@@ -16,8 +16,10 @@ bash examples/umami-site/judge.sh --picker ../openui-judge
 The installer snapshots the module checkout as a local Composer package
 at `1.0.x-dev`. Build the optional viewer first so the snapshot includes
 the viewer and its notices. The installer uses Drupal 11.4.14’s stock
-`demo_umami` profile, [three reviewed patches](https://git.drupalcode.org/project/openui/-/blob/1.0.x/docs/integration.md#mcp-adapter)
-and a limited account. It checks authenticated MCP discovery and rendering.
+`demo_umami` profile and a limited account. The module’s
+[MCP setup script](https://git.drupalcode.org/project/openui/-/blob/1.0.x/patches/configure.php)
+configures Drupal MCP Server, the PHP SDK, the tool bridge and their reviewed
+patches. The installer checks authenticated MCP discovery and rendering.
 The [browser host](../umami-codex/browser/server.mjs) then uses Drupal MCP
 Server over standard input and output to load the actual viewer and recipes.
 

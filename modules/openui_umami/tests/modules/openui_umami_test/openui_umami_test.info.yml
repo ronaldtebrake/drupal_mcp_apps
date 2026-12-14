@@ -4,5 +4,5 @@ description: 'An explicitly labelled deterministic Drupal AI provider for automa
 package: Testing
 core_version_requirement: ^11.4
 dependencies:
-  - mcp_apps:openui_umami
+  - openui_umami:openui_umami
   - ai:ai (>=1.5)

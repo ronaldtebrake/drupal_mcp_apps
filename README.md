@@ -13,7 +13,9 @@ site’s own Twig templates and field formatters.
 The reusable community renderer lives in **[`drupal/openui`](https://www.drupal.org/project/openui)**.
 [Drupal Git](https://git.drupalcode.org/project/openui/-/tree/1.0.x) hosts the module,
 content bindings, AI Chatbot integration and MCP adapter. This repository
-contains the examples, recordings, local MCP Apps host and verification tools.
+contains the Umami examples, recordings, local MCP Apps host and verification
+tools. The installer uses `drupal/openui` for the renderer and MCP setup.
+It copies just two demo modules into Drupal’s custom modules directory.
 
 [Verify the recorded interactions](#verify-the-demo) · [Run the live dinner picker](#try-it-on-a-live-drupal-site) · [Install the Drupal module](#install-the-renderer-on-your-own-site)
 
@@ -58,7 +60,7 @@ setting up a Drupal database, model or API key.
 ```sh
 git clone https://github.com/ronaldtebrake/drupal_mcp_apps.git
 git clone --branch 1.0.x --single-branch https://git.drupalcode.org/project/openui.git drupal_openui
-git -C drupal_openui checkout --detach 3726b3b3cf681c7e2e4251fefb426a0fc437de56
+git -C drupal_openui checkout --detach a54bdb9ccfb226e2353e2b91dae490b4913e8069
 cd drupal_mcp_apps
 npm run verify
 ```
@@ -113,7 +115,7 @@ requires three upstream patches. The interactive MCP viewer has its own build st
 
 ## Further reading
 
-[Umami setup and tests](docs/openui.md) · [Streaming measurements](docs/coverage.md) · [Upgrading an existing site](docs/upgrade.md)
+[Umami setup and tests](docs/openui.md) · [Streaming measurements](docs/coverage.md)
 
 Code is [GPL-2.0-or-later](LICENSE.txt). [Third-party notices](THIRD_PARTY_NOTICES.md)
 and [recording credits](docs/buildathon/README.md#credits) cover dependencies and media.

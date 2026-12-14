@@ -2,17 +2,48 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import { JSDOM } from 'jsdom';
+import { Client, InMemoryTransport } from '@modelcontextprotocol/client';
 import { parseComposition } from '@drupal/openui/composition';
 import { library } from '@drupal/openui/spec';
 import { parseStreamingComposition } from '@drupal/openui/stream-parser';
 import { createAnswers } from '../examples/mcp-umami-host/answers.mjs';
 import { createEditor } from '../examples/mcp-umami-host/editor.js';
+import { forwardUmamiTools } from '../examples/mcp-umami-host/forward.js';
 import { inputPrefixes, quickMains, recipeProgram, sendAnswer } from '../examples/mcp-umami-host/program.js';
 
 const left = { entity_id: '13', title: 'This is data, never source', cooking_minutes: 0 };
 const right = { entity_id: '27', preparation_minutes: 8, cooking_minutes: 15 };
 const pasta = { entity_id: '3', title: 'Pasta', categories: ['Main courses'], servings: 4, preparation_minutes: 5, cooking_minutes: 20, total_minutes: 25 };
 const curry = { ...pasta, entity_id: '7', title: 'Curry', categories: ['Platos principales'], preparation_minutes: 10, cooking_minutes: 15 };
+
+test('the MCP client forwards progress with the original app token', { timeout: 5000 }, async (t) => {
+  const [transport, server] = InMemoryTransport.createLinkedPair();
+  const client = new Client({ name: 'Umami test host', version: '1' });
+  t.after(() => client.close());
+  server.onmessage = async ({ id, method, params }) => {
+    if (method === 'initialize') {
+      await server.send({ jsonrpc: '2.0', id, result: {
+        protocolVersion: '2025-06-18', capabilities: { tools: {} }, serverInfo: { name: 'test', version: '1' },
+      } });
+    }
+    if (method === 'tools/call') {
+      await server.send({ jsonrpc: '2.0', method: 'notifications/progress', params: {
+        progressToken: params._meta?.progressToken, progress: 1, message: 'First card',
+      } });
+      await server.send({ jsonrpc: '2.0', id, result: { content: [] } });
+    }
+  };
+  await server.start();
+  await client.connect(transport);
+  const bridge = {}, events = [];
+  forwardUmamiTools(bridge, client);
+  await bridge.oncalltool({ name: 'openui_umami_generate', arguments: {} }, { mcpReq: {
+    _meta: { progressToken: 'app-request' }, notify: event => events.push(event),
+  } });
+  assert.deepEqual(events, [{
+    method: 'notifications/progress', params: { progressToken: 'app-request', progress: 1, message: 'First card' },
+  }]);
+});
 
 test('only two quickest main courses with visible times for four qualify, with stable tie order', () => {
   const recipes = [

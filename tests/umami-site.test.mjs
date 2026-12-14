@@ -74,6 +74,9 @@ test('new project manifest pins the promised core release and excludes fixture/d
   assert.equal(manifest.require['drupal/openui'], '1.0.x-dev');
   assert.equal(manifest.repositories[0].options.versions['drupal/openui'], manifest.require['drupal/openui']);
   assert.equal(manifest.require['drupal/mcp_server'], undefined);
+  assert.equal(manifest.require['mcp/sdk'], undefined);
+  assert.equal(manifest.require['drupal/mcp_apps'], undefined);
+  assert.equal(manifest.require['cweagans/composer-patches'], undefined);
   const snapshot = join(directory, 'packages/openui');
   assert.deepEqual(await readFile(join(snapshot, 'composer.json')), await readFile(join(openui, 'composer.json')));
   assert.deepEqual((await readdir(join(snapshot, 'modules'))).sort(), ['openui_content']);
@@ -99,8 +102,10 @@ test('MCP installation pins reviewed root packages and includes a private restar
   await writeFile(join(directory, 'composer.json'), JSON.stringify({ repositories: [], require: { 'drupal/core-recommended': '^11.4' } }));
   const result = spawnSync('php', [join(source, 'examples/umami-site/prepare.php'), 'project', source, directory, '8925', '1'], { encoding: 'utf8' });
   assert.equal(result.status, 0, result.stderr);
-  const manifest = JSON.parse(await readFile(join(directory, 'composer.json'), 'utf8'));
   const snapshot = join(directory, 'packages/openui');
+  const configured = spawnSync('php', [join(snapshot, 'patches/configure.php'), directory], { encoding: 'utf8' });
+  assert.equal(configured.status, 0, configured.stderr);
+  const manifest = JSON.parse(await readFile(join(directory, 'composer.json'), 'utf8'));
   assert.deepEqual((await readdir(join(snapshot, 'modules'))).sort(), ['openui_content', 'openui_mcp']);
   const custom = join(directory, 'web/modules/custom');
   assert.deepEqual((await readdir(custom)).sort(), ['openui_umami', 'openui_umami_mcp']);
@@ -113,19 +118,25 @@ test('MCP installation pins reviewed root packages and includes a private restar
   assert.equal(manifest.require['drupal/mcp_apps'], undefined);
   assert.equal(manifest.require['drupal/commerce'], undefined);
   assert.equal(manifest.require['drupal/ai'], undefined);
-  assert.equal(manifest.require['drupal/mcp_server'], 'dev-2.x#38591068a4f44173394ef3d8b59842215024d55c');
-  assert.equal(manifest.require['drupal/tool'], 'dev-1.0.x#24c8974d0c7d6a1a3c86bcdbf908ea2e7bc5266a');
-  assert.equal(manifest.require['drupal/mcp_server_tool_bridge'], 'dev-1.x#f1a5f40029e5e6376365d7dbf20bbde007c5c98d');
+  const reviewed = JSON.parse(await readFile(join(openui, 'patches/patches.json'), 'utf8'));
+  for (const [name, constraint] of Object.entries(reviewed.extra.openui.requirements)) {
+    assert.equal(manifest.require[name], constraint, name);
+  }
+  assert.ok(manifest.require['mcp/sdk']);
+  assert.ok(manifest.require['drupal/mcp_server']);
   assert.equal(manifest.require['cweagans/composer-patches'], '^2.0');
-  assert.equal(manifest.require['mcp/sdk'], '^0.10');
   assert.equal(manifest.config['allow-plugins']['cweagans/composer-patches'], true);
   assert.equal(manifest['minimum-stability'], 'dev');
   assert.equal(manifest['prefer-stable'], true);
-  for (const name of ['drupal/mcp_server', 'drupal/tool', 'drupal/mcp_server_tool_bridge']) {
-    const [patch] = manifest.extra.patches[name];
-    assert.match(patch.url, /^packages\/openui\/patches\/[^/]+\.patch$/);
-    assert.match(patch.sha256, /^[a-f0-9]{64}$/);
-    assert.equal(createHash('sha256').update(await readFile(join(directory, patch.url))).digest('hex'), patch.sha256);
+  assert.deepEqual(Object.keys(manifest.extra.patches).sort(), Object.keys(reviewed.patches).sort());
+  for (const [name, patches] of Object.entries(reviewed.patches)) {
+    assert.equal(manifest.extra.patches[name].length, patches.length);
+    for (const [index, original] of patches.entries()) {
+      const patch = manifest.extra.patches[name][index];
+      assert.equal(patch.url, 'patches/openui/' + original.url);
+      assert.equal(patch.sha256, original.sha256);
+      assert.equal(createHash('sha256').update(await readFile(join(directory, patch.url))).digest('hex'), original.sha256);
+    }
   }
   const site = JSON.parse(await readFile(join(directory, 'private/site.json'), 'utf8'));
   assert.equal(site.mcp, true);

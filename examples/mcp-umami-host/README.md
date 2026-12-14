@@ -92,7 +92,7 @@ provider, explicitly add `--drupal-ai` to the manual server command. The
 app can then request generation and receive `notifications/progress`.
 
 For transport tests without model calls, use a separate isolated stock Umami
-site with `openui_umami_test` from `tests/modules`, provider
+site with `openui_umami_test` from `modules/openui_umami/tests/modules`, provider
 `openui_umami_fixture`, and model `fixture`. Enable test extension discovery only
 there. The UI explicitly labels this **Test provider · no model call**. Its
 test-only `openui_umami_test.delay_us` state can be set to `100000` to make

@@ -99,8 +99,6 @@ if ($operation === 'project') {
   if (is_link($target . '/packages') || !mkdir($snapshot, 0700, TRUE)) {
     throw new RuntimeException('Expected a new local package directory.');
   }
-  // Only OpenUI is a Composer dependency. Include the two Umami modules
-  // directly so the demo stays independent of the legacy MCP Apps package.
   foreach (['config', 'dist', 'patches', 'src', 'ui', 'composer.json', 'LICENSE.txt', 'THIRD_PARTY_NOTICES.md', 'README.md', 'modules/openui_content'] as $path) {
     copyPackage($openui . '/' . $path, $snapshot . '/' . $path);
   }
@@ -138,25 +136,6 @@ if ($operation === 'project') {
   if ($mcp) {
     $manifest['minimum-stability'] = 'dev';
     $manifest['prefer-stable'] = TRUE;
-    $manifest['config']['allow-plugins']['cweagans/composer-patches'] = TRUE;
-    $manifest['require']['cweagans/composer-patches'] = '^2.0';
-    // Composer resolves local patch URLs against the project root, even when
-    // their manifest lives inside a dependency. Commit pins also need to be
-    // root requirements. The reviewed patch manifest supplies both together.
-    $patches = json_decode(file_get_contents($snapshot . '/patches/patches.json'), TRUE, 512, JSON_THROW_ON_ERROR);
-    foreach ($patches['extra']['openui']['requirements'] as $package => $constraint) {
-      $manifest['require'][$package] = $constraint;
-    }
-    foreach ($patches['patches'] as $package => $items) {
-      foreach ($items as $patch) {
-        $filename = $patch['url'];
-        if (basename($filename) !== $filename || !str_ends_with($filename, '.patch') || !is_file($snapshot . '/patches/' . $filename) || !hash_equals($patch['sha256'], hash_file('sha256', $snapshot . '/patches/' . $filename))) {
-          throw new RuntimeException('An MCP patch does not match its checked-in checksum.');
-        }
-        $patch['url'] = 'packages/openui/patches/' . $filename;
-        $manifest['extra']['patches'][$package][] = $patch;
-      }
-    }
   }
   saveJson($target . '/composer.json', $manifest);
   saveJson($target . '/private/site.json', ['base_url' => 'http://127.0.0.1:' . (int) $port, 'port' => (int) $port, 'source' => $source, 'mcp' => $mcp]);

@@ -1,7 +1,0 @@
-name: MCP Apps
-type: module
-description: 'Shared resources and host integration for Drupal MCP Apps.'
-package: MCP
-core_version_requirement: ^11.4
-dependencies:
-  - mcp_server:mcp_server

@@ -6,7 +6,7 @@ export function forwardUmamiTools(bridge, client, { progress = true, observe = (
     if (!allowed.has(params.name)) throw new Error('This host only exposes the umami tools.');
     const token = extra.mcpReq._meta?.progressToken;
     observe({ type: 'call', name: params.name });
-    const result = await client.callTool(params, undefined, {
+    const result = await client.callTool(params, {
       signal: extra.mcpReq.signal, timeout: params.name === 'openui_umami_generate' ? 180000 : 60000, resetTimeoutOnProgress: true, maxTotalTimeout: 180000,
       ...(progress && token !== undefined ? { onprogress(value) {
         observe({ type: 'progress', name: params.name });

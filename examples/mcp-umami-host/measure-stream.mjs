@@ -1,8 +1,7 @@
 /** Fixed-rate local playback through the real MCP renderer. No model or browser. */
 import assert from 'node:assert/strict';
 import { setTimeout as delay } from 'node:timers/promises';
-import { Client } from '@modelcontextprotocol/sdk/client/index.js';
-import { StreamableHTTPClientTransport } from '@modelcontextprotocol/sdk/client/streamableHttp.js';
+import { Client, StreamableHTTPClientTransport } from '@modelcontextprotocol/client';
 import { createUmamiMcpAdapter } from '../../modules/openui_umami_mcp/ui/adapter.js';
 import { createDrupalRenderer } from '@drupal/openui/renderer';
 import { quickMains, recipeProgram } from './program.js';
@@ -19,7 +18,7 @@ async function measure(client, program, bytesPerSecond) {
   const { transport } = createUmamiMcpAdapter({
     callServerTool(params) {
       assert.equal(params.name, 'openui_umami_render');
-      return client.callTool(params, undefined, { timeout: 15000 });
+      return client.callTool(params, { timeout: 15000 });
     },
   });
   const intervalMs = 50;

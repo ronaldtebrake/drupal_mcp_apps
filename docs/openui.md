@@ -49,7 +49,7 @@ When copying a module, include [LICENSE.txt](../LICENSE.txt) and
 [THIRD_PARTY_NOTICES.md](../THIRD_PARTY_NOTICES.md) alongside its browser
 bundle. Keep one copy of each module and rebuild caches after a move.
 The [disposable installer](../examples/umami-site/README.md) handles this
-automatically. See [upgrade notes](upgrade.md) for older installations.
+automatically.
 
 ## Development
 
@@ -69,5 +69,6 @@ DRUPAL_ROOT=../openui-judge python3 tests/protocol_smoke.py
 
 Run the Drupal tests under `modules/openui_*/tests/src` with Drupal core-dev,
 the [OpenUI test setup](https://git.drupalcode.org/project/openui/-/blob/1.0.x/CONTRIBUTING.md#php-tests) and
-the matching MCP patches. Make `tests/modules/openui_umami_test` available to
-Drupal for the deterministic AI tests.
+the matching MCP patches. The deterministic AI provider lives in
+`modules/openui_umami/tests/modules/openui_umami_test`. The demo installers
+exclude the test directories.

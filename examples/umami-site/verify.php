@@ -15,7 +15,10 @@ foreach ($required as $module) {
     throw new RuntimeException('A required demo module is disabled: ' . $module);
   }
 }
-$excluded = $mcp ? ['ai', 'openui_umami_test'] : ['ai', 'openui_mcp', 'mcp_server', 'tool', 'mcp_server_tool_bridge', 'openui_umami_test'];
+$excluded = ['ai', 'openui_umami_test', 'mcp_apps', 'mcp_apps_openui'];
+if (!$mcp) {
+  $excluded = array_merge($excluded, ['openui_mcp', 'mcp_server', 'tool', 'mcp_server_tool_bridge']);
+}
 foreach ($excluded as $module) {
   if (\Drupal::moduleHandler()->moduleExists($module)) {
     throw new RuntimeException('An excluded module is enabled in the key-free setup: ' . $module);

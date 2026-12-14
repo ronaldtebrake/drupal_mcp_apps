@@ -55,6 +55,10 @@ cd -- "$target"
 mkdir -m 700 private
 trap 'printf "Setup did not finish. The new directory is preserved at %s; existing sites were not changed.\n" "$target" >&2' ERR
 php "$source_dir/examples/umami-site/prepare.php" project "$source_dir" "$target" "$port" "$mcp"
+if (( mcp )); then
+  # The renderer owns the server requirements, patch checksums and plugin setup.
+  php packages/openui/patches/configure.php "$target"
+fi
 # The upstream template includes its own lock; resolve our added dependencies
 # once, then retain the generated lock for subsequent composer install runs.
 composer update --with-all-dependencies --no-interaction --prefer-dist

@@ -1,9 +1,7 @@
 /** Actual MCP HTTP + official Apps lifecycle + native UI; no provider calls. */
 import assert from 'node:assert/strict';
 import { JSDOM } from 'jsdom';
-import { Client } from '@modelcontextprotocol/sdk/client/index.js';
-import { StreamableHTTPClientTransport } from '@modelcontextprotocol/sdk/client/streamableHttp.js';
-import { InMemoryTransport } from '@modelcontextprotocol/client';
+import { Client, InMemoryTransport, StreamableHTTPClientTransport } from '@modelcontextprotocol/client';
 import { App } from '@modelcontextprotocol/ext-apps';
 import { AppBridge } from '@modelcontextprotocol/ext-apps/app-bridge';
 import { quickMains, recipeProgram, inputPrefixes } from './program.js';
@@ -29,7 +27,7 @@ const client = new Client({ name: 'Umami agent integration test', version: '1' }
 let generationCalls = 0;
 const call = (params, options) => {
   if (params.name === 'openui_umami_generate') { generationCalls++; throw new Error('This test must never invoke generation.'); }
-  return client.callTool(params, undefined, options);
+  return client.callTool(params, options);
 };
 await client.connect(new StreamableHTTPClientTransport(endpoint));
 try {

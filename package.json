@@ -10,13 +10,12 @@
   },
   "dependencies": {
     "@drupal/openui": "file:../drupal_openui",
-    "@modelcontextprotocol/ext-apps": "2.0.3",
-    "@modelcontextprotocol/sdk": "1.32.1"
+    "@modelcontextprotocol/client": "2.2.0",
+    "@modelcontextprotocol/ext-apps": "2.0.3"
   },
   "devDependencies": {
     "@fontsource-variable/dm-sans": "^5.3.1",
     "@fontsource-variable/fraunces": "^5.3.1",
-    "@modelcontextprotocol/client": "2.2.0",
     "esbuild": "^0.25.0",
     "jsdom": "^26.0.0"
   }
