@@ -1,7 +1,7 @@
-# OpenUI examples
+# OpenUI with Drupal Umami
 
 For the Buildathon film and the four-main dinner picker, [start here](../README.md).
-This page covers a separate streaming comparison, the playground and development.
+This page covers a separate streaming comparison, the Umami site and development.
 
 Keep this checkout and [drupal_openui](https://git.drupalcode.org/project/openui/-/blob/1.0.x/README.md) side
 by side. Run commands from `drupal_mcp_apps` unless a section says otherwise.
@@ -42,39 +42,28 @@ or choose **Connect agent** to use an MCP client with its own model.
 ## Use an existing site
 
 Install [OpenUI](https://git.drupalcode.org/project/openui/-/blob/1.0.x/README.md#install-this-checkout) first.
-For a standalone playground, make `modules/openui_playground` and
-`modules/openui_examples` from this checkout available under your site's
-`web/modules/custom`. Copy or symlink just those directories. For
-[Ask Umami](../modules/openui_umami/README.md), use `modules/openui_umami`.
-For the [MCP App](../modules/openui_umami_mcp/README.md), also provide
-`modules/openui_umami_mcp` and follow OpenUI’s MCP patch instructions.
-Use the installer above for an isolated site with the matching dependencies.
-
-If you already deploy this entire project, Drupal can discover its submodules
-directly. Keep one copy of each module and rebuild Drupal caches after a move.
-The Commerce project and OpenUI's MCP adapter currently pin different PHP SDK
-versions. Avoid combining their Composer requirements in one site.
-
-## Try the playground
-
-```sh
-vendor/bin/drush en openui_playground openui_examples -y
-```
-
-Open `/admin/content/openui/playground`. Edit props or OpenUI source, compare
-mobile and desktop widths, and select **Replay example stream**. The replay is
-labelled. It streams recorded source through the real Drupal renderer, without
-calling an LLM.
-
-For live generation from the official OpenUI CLI scaffold, see the
-[CLI integration example](../examples/openui-cli/README.md).
+Copy or symlink [`openui_umami`](../modules/openui_umami/README.md) from
+`modules/` into `web/modules/custom`. For the [MCP App](../modules/openui_umami_mcp/README.md),
+also provide `openui_umami_mcp` and follow the module’s [MCP setup](https://git.drupalcode.org/project/openui/-/blob/1.0.x/docs/integration.md#mcp-adapter).
+Keep one copy of each module and rebuild Drupal caches after a move.
+The [disposable installer](../examples/umami-site/README.md) handles this
+automatically. See [upgrade notes](upgrade.md) for older installations.
 
 ## Development
 
-From this repository root, use `npm ci`, `npm run build` and
-`npm run test:openui`. Reinstall after changing the sibling renderer because
-npm copies the local package. Run `npm run check:cli` to install the separate
-CLI dependencies, regenerate its specification, run tests, build and type-check.
+From this repository root, run `npm ci`, `npm run build`, `npm run test:openui`
+and `npm run test:ui`. Reinstall after changing the sibling renderer because npm
+copies the local package. The build produces the Drupal block and the standalone
+Umami MCP App. The generic MCP viewer is built in the Drupal module checkout.
+
+To test the generic viewer using Drupal's MCP server, first provision the
+[interactive dinner picker](../examples/umami-site/README.md#dinner-picker-and-interactive-viewer).
+Run the following command from this repository with Python 3. It reads a recipe
+through the limited account and checks the native card, assets and rejected input.
+
+```sh
+DRUPAL_ROOT=../openui-judge python3 tests/protocol_smoke.py
+```
 
 Run the Drupal tests under `modules/openui_*/tests/src` with Drupal core-dev,
 the [OpenUI test setup](https://git.drupalcode.org/project/openui/-/blob/1.0.x/CONTRIBUTING.md#php-tests) and

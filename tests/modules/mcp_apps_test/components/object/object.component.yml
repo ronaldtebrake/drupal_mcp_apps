@@ -1,6 +1,7 @@
 name: Unsupported object
 props:
   type: object
+  required: [attributes]
   properties:
     attributes:
       type: Drupal\Core\Template\Attribute

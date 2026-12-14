@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Drupal\Tests\mcp_apps\Functional;
 
+use Behat\Mink\Driver\BrowserKitDriver;
 use Drupal\user\Entity\Role;
 use Drupal\Core\Session\AnonymousUserSession;
 use Drupal\media\Entity\Media;
@@ -24,7 +25,7 @@ final class ComposerAccessTest extends BrowserTestBase {
   /**
    * {@inheritdoc}
    */
-  protected static $modules = ['openui', 'openui_mcp', 'openui_playground', 'mcp_apps_test', 'media', 'image'];
+  protected static $modules = ['openui', 'openui_mcp', 'mcp_apps_test', 'media', 'image'];
   /**
    * {@inheritdoc}
    */
@@ -37,35 +38,42 @@ final class ComposerAccessTest extends BrowserTestBase {
     foreach (['anonymous', 'authenticated'] as $role) {
       Role::load($role)->revokePermission('view media')->save();
     }
-    $this->drupalGet('/admin/content/mcp-apps/composer');
+    $driver = $this->getSession()->getDriver();
+    $this->assertInstanceOf(BrowserKitDriver::class, $driver);
+    $client = $driver->getClient();
+    $url = $this->buildUrl('/openui/render');
+    $start = json_encode(['operation' => 'start', 'arguments' => ['theme' => 'stark']]);
+    $client->request('POST', $url, [], [], ['CONTENT_TYPE' => 'application/json'], $start);
     $this->assertSession()->statusCodeEquals(403);
     $denied = $this->drupalCreateUser(['access content']);
     $this->drupalLogin($denied);
-    $this->drupalGet('/admin/content/mcp-apps/composer');
+    $this->drupalGet('/session/token');
+    $client->request('POST', $url, [], [], [
+      'CONTENT_TYPE' => 'application/json',
+      'HTTP_X_CSRF_TOKEN' => $this->getSession()->getPage()->getContent(),
+    ], $start);
     $this->assertSession()->statusCodeEquals(403);
     $this->drupalLogout();
     $allowed = $this->drupalCreateUser(['use mcp apps composer', 'view media', 'access content']);
     $this->drupalLogin($allowed);
-    $this->drupalGet('/admin/content/mcp-apps/composer');
+    $this->drupalGet('/session/token');
+    $headers = [
+      'CONTENT_TYPE' => 'application/json',
+      'HTTP_X_CSRF_TOKEN' => $this->getSession()->getPage()->getContent(),
+    ];
+    $client->request('POST', $url, [], [], $headers, $start);
     $this->assertSession()->statusCodeEquals(200);
-    $this->assertSession()->addressEquals('/admin/content/openui/playground');
-    $this->assertSession()->responseContains('__DRUPAL_BROWSER_PREVIEW__');
-    preg_match('/window\.__DRUPAL_BROWSER_PREVIEW__=(.+?);<\/script>/', $this->getSession()->getPage()->getContent(), $matches);
-    $boot = json_decode($matches[1], TRUE, 512, JSON_THROW_ON_ERROR);
-    $client = $this->getSession()->getDriver()->getClient();
+    $boot = json_decode($client->getResponse()->getContent(), TRUE, 512, JSON_THROW_ON_ERROR);
     $input = json_encode([
       'operation' => 'preview',
       'arguments' => [
-        'session_id' => $boot['boot']['session_id'],
+        'session_id' => $boot['session_id'],
         'composition' => [['component' => 'mcp_apps_test:text', 'props' => ['text' => 'Browser preview']]],
       ],
     ]);
-    $client->request('POST', $this->buildUrl($boot['endpoint']), [], [], ['CONTENT_TYPE' => 'application/json'], $input);
+    $client->request('POST', $url, [], [], ['CONTENT_TYPE' => 'application/json'], $input);
     $this->assertSession()->statusCodeEquals(403);
-    $client->request('POST', $this->buildUrl($boot['endpoint']), [], [], [
-      'CONTENT_TYPE' => 'application/json',
-      'HTTP_X_CSRF_TOKEN' => $boot['token'],
-    ], $input);
+    $client->request('POST', $url, [], [], $headers, $input);
     $this->assertSession()->statusCodeEquals(200);
     $this->assertSession()->responseContains('Browser preview');
 

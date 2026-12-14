@@ -76,7 +76,7 @@ function mcp_apps_openui_update_10001(): string {
   \Drupal::service('config.installer')->installOptionalConfig(new \Drupal\Core\Config\FileStorage($path . '/config/install'));
   $factory->getEditable('mcp_apps_openui.settings')->delete();
   \Drupal::moduleHandler()->loadInclude('openui', 'install');
-  $message = _mcp_apps_openui_migrate_integrations();
+  $message = openui_migrate_integrations();
   return 'OpenUI configuration and permissions now belong to the standalone project. ' . $message . ' The mcp_apps_openui compatibility module can be uninstalled after updating dependent modules.';
 }
 
@@ -85,17 +85,5 @@ function mcp_apps_openui_update_10001(): string {
  */
 function mcp_apps_openui_update_10002(): string {
   \Drupal::moduleHandler()->loadInclude('openui', 'install');
-  return _mcp_apps_openui_migrate_integrations();
-}
-
-/**
- * Retain the former composer page for sites upgrading from MCP Apps.
- */
-function _mcp_apps_openui_migrate_integrations(): string {
-  $message = openui_migrate_integrations();
-  if (\Drupal::moduleHandler()->moduleExists('openui_mcp')) {
-    \Drupal::service('module_installer')->install(['openui_playground']);
-    $message .= ' The OpenUI playground is enabled.';
-  }
-  return $message;
+  return openui_migrate_integrations();
 }

@@ -36,7 +36,7 @@ async function cookie() {
 }
 const answers = createAnswers();
 // OpenUI's own prompt generator uses the same component definitions as the
-// renderer and CLI app. Users may copy it to a model of their choice.
+// Drupal renderer. Users may copy it to a model of their choice.
 const instructions = library.prompt(promptOptions);
 const allowedTools = new Set(['openui_umami_catalog', 'openui_umami_open', 'openui_umami_render']);
 // Never let the key-free host spend a site's configured AI budget by default.

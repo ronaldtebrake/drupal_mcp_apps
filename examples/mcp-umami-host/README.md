@@ -55,7 +55,7 @@ result. This is labelled playback. Compare with **MCP Apps → Test final result
 only**. The prewritten opening example has its own replay control.
 
 **Get prompt for another model** uses OpenUI’s `library.prompt()` with the
-[same definitions](https://git.drupalcode.org/project/openui/-/blob/1.0.x/ui/spec.js) as the renderer and CLI app. Copying is
+[same definitions](https://git.drupalcode.org/project/openui/-/blob/1.0.x/ui/spec.js) as the Drupal renderer. Copying is
 optional. The button makes no external model request.
 
 With the host running, run the key-free integration test from the checkout.

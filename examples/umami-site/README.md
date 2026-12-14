@@ -102,7 +102,7 @@ The installer copies OpenUI and its content bindings from `drupal_openui`,
 and installs this repository’s `openui_umami` in `web/modules/custom`. MCP sites
 also include the generic `openui_mcp` and the separate `openui_umami_mcp`
 under `web/modules/custom`. The standalone Umami app uses its committed browser
-bundle and runs independently of Commerce and its dependencies. Create a
+bundle. Create a
 fresh site to pick up changes to the Drupal modules or their bundles.
 
 The local servers bind to loopback. Keep the site private. Credentials and

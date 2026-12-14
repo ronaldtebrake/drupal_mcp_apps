@@ -100,7 +100,7 @@ if ($operation === 'project') {
     throw new RuntimeException('Expected a new local package directory.');
   }
   // Only OpenUI is a Composer dependency. Include the two Umami modules
-  // directly so the host project's Commerce dependencies stay out of Drupal.
+  // directly so the demo stays independent of the legacy MCP Apps package.
   foreach (['config', 'dist', 'patches', 'src', 'ui', 'composer.json', 'LICENSE.txt', 'THIRD_PARTY_NOTICES.md', 'README.md', 'modules/openui_content'] as $path) {
     copyPackage($openui . '/' . $path, $snapshot . '/' . $path);
   }

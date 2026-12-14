@@ -110,11 +110,9 @@ covers permissions and optional integrations. Drupal AI Chatbot uses the
 built-in HTTP renderer. The [MCP adapter](https://git.drupalcode.org/project/openui/-/blob/1.0.x/docs/integration.md#mcp-adapter)
 requires three upstream patches. The interactive MCP viewer has its own build step.
 
-## More examples
+## Further reading
 
-- [OpenUI playground and sample components](docs/openui.md) · [OpenUI CLI example](examples/openui-cli/README.md)
-- [Streaming measurements](docs/coverage.md) · [Channels experiment](examples/umami-channels/README.md)
-- [Commerce showcase, MCP Apps foundation and upgrade guide](docs/commerce.md) · Use a separate Drupal project for the Commerce demo because it pins a different PHP MCP SDK.
+[Umami setup and tests](docs/openui.md) · [Streaming measurements](docs/coverage.md) · [Upgrading an existing site](docs/upgrade.md)
 
 Code is [GPL-2.0-or-later](LICENSE.txt). [Third-party notices](THIRD_PARTY_NOTICES.md)
 and [recording credits](docs/buildathon/README.md#credits) cover dependencies and media.

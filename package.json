@@ -6,20 +6,15 @@
     "verify": "node docs/buildathon/evidence/verify.mjs",
     "build": "node ui/build.mjs",
     "test:ui": "node tests/ui-smoke.mjs",
-    "test:commerce": "node tests/commerce-ui-smoke.mjs",
-    "test:openui": "node --test tests/*.test.mjs",
-    "check:cli": "cd examples/openui-cli && export DO_NOT_TRACK=1 NEXT_TELEMETRY_DISABLED=1 && npm ci --no-audit --no-fund && npm run generate && npm test && npm run build && npm run typecheck && git diff --exit-code -- src/generated/spec.json"
+    "test:openui": "node --test tests/*.test.mjs"
   },
   "dependencies": {
     "@drupal/openui": "file:../drupal_openui",
     "@modelcontextprotocol/ext-apps": "2.0.3",
     "@modelcontextprotocol/sdk": "1.32.1",
     "@openuidev/lang-core": "1.3.0",
-    "@openuidev/react-lang": "1.3.0",
     "postcss": "8.5.29",
     "postcss-value-parser": "4.2.0",
-    "react": "19.2.0",
-    "react-dom": "19.2.0",
     "zod": "4.6.7"
   },
   "devDependencies": {

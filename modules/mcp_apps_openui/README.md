@@ -8,7 +8,7 @@ Make the `openui` module available to Drupal through Composer, then run
 `drush updb` before trying to enable it manually. The update installs OpenUI,
 transfers the configured theme and existing tool configuration, preserves role
 permissions and disabled tools, and changes their configuration dependencies.
-It does not delete content or Commerce data.
+It leaves site content unchanged. See the [upgrade notes](../../docs/upgrade.md) before updating older sites.
 
 After updating custom module dependencies to `openui:openui`, uninstall this
 compatibility module. Its uninstall does not remove OpenUI's app registration.

@@ -1,6 +1,6 @@
 {
   "name": "drupal/mcp_apps",
-  "description": "Shared Drupal MCP Apps infrastructure with Commerce and OpenUI examples.",
+  "description": "Shared Drupal MCP Apps infrastructure and OpenUI examples using Drupal Umami.",
   "type": "drupal-module",
   "license": "GPL-2.0-or-later",
   "require": {
@@ -16,8 +16,7 @@
     "cweagans/composer-patches": "^2.0"
   },
   "suggest": {
-    "drupal/commerce": "Commerce 3.3+ for the optional shopping demo and its tests.",
-    "drupal/openui": "Standalone native Drupal OpenUI renderer, required by the Commerce and OpenUI examples."
+    "drupal/openui": "Native Drupal renderer required by the Umami examples."
   },
   "extra": {
     "patches": {

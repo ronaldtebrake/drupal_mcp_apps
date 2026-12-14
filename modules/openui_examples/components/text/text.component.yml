@@ -1,9 +1,0 @@
-name: Example text
-description: 'Plain text with Drupal escaping.'
-props:
-  type: object
-  required: [text]
-  properties:
-    text:
-      type: string
-      minLength: 1

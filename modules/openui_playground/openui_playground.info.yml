@@ -1,7 +1,0 @@
-name: OpenUI playground
-type: module
-description: 'Optional component inspector and streaming examples for the OpenUI renderer.'
-package: Development
-core_version_requirement: ^11.4
-dependencies:
-  - openui:openui

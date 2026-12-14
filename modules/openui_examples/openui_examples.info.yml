@@ -1,7 +1,0 @@
-name: OpenUI component examples
-type: module
-description: 'Small native Drupal components for exploring OpenUI rendering and streaming.'
-package: Example modules
-core_version_requirement: ^11.4
-dependencies:
-  - openui:openui

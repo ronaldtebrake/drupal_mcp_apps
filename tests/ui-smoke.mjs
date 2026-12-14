@@ -1,7 +1,7 @@
 import { strict as assert } from 'node:assert';
 import { readFile } from 'node:fs/promises';
-import { makeLibrary, parseComposition, toProgram, updateProp, flatten } from '@drupal/openui/library';
-import { createDrupalRenderer } from '@drupal/openui/renderer';
+import { parseComposition, toProgram, updateProp, flatten } from '@drupal/openui/composition';
+import { createDrupalRenderer, library } from '@drupal/openui/renderer';
 import { createMcpTransport } from '@drupal/openui/mcp';
 import { serializeCalls } from '../ui/host.js';
 
@@ -23,13 +23,26 @@ assert.equal(maximumQueued, 1, 'Concurrent host calls must run sequentially.');
 assert.equal(calls[1].status, 'rejected');
 assert.equal(calls[2].value, 'last', 'A rejected call must not block later calls.');
 
-const fixture = JSON.parse(await readFile(process.env.MCP_APPS_UI_FIXTURE || '/tmp/mcp-composer-fixture.json', 'utf8'));
-const library = makeLibrary(() => null);
-const source = toProgram(fixture.boot.ui.tree, library);
-const tree = parseComposition(source, library);
-assert.equal(toProgram(tree, library), source, 'The legacy library export must round-trip native compositions.');
-assert.equal(flatten(tree).length, flatten(fixture.boot.ui.tree).length);
+const { discovery } = JSON.parse(await readFile(new URL('./fixtures/umami-example.json', import.meta.url), 'utf8'));
+const tree = parseComposition(discovery.source, library);
+const source = toProgram(tree, library);
+assert.deepEqual(parseComposition(source, library), tree, 'Drupal compositions must round-trip.');
 assert.throws(() => parseComposition('root = UnknownComponent()', library));
+
+// Small transport fixtures keep this check independent of a running Drupal site.
+const boot = { session_id: 'fixture', theme: 'umami', catalog: {}, tree };
+const stylesheet = 'a'.repeat(64), image = 'b'.repeat(64);
+const bytes = {
+  [stylesheet]: Buffer.from('.umami-card { display: block; }'),
+  [image]: Buffer.from('<svg xmlns="http://www.w3.org/2000/svg"></svg>'),
+};
+const preview = {
+  html: `<link rel="stylesheet" href="mcp-asset:${stylesheet}"><article class="umami-card"><img src="mcp-asset:${image}" alt=""></article>`,
+  assets: {
+    [stylesheet]: { size: bytes[stylesheet].length, mime: 'text/css', urls: {} },
+    [image]: { size: bytes[image].length, mime: 'image/svg+xml' },
+  },
+};
 
 const requests = [], contexts = [], previews = [];
 let rejectPreview = false, state;
@@ -41,19 +54,19 @@ const host = {
     maximumActiveCalls = Math.max(maximumActiveCalls, ++activeCalls);
     try {
       await delay(5);
-      if (name === 'tool_api__component_composer_start') return envelope(fixture.boot.ui);
-      assert.equal(args.session_id, fixture.boot.ui.session_id);
+      if (name === 'tool_api__component_composer_start') return envelope(boot);
+      assert.equal(args.session_id, boot.session_id);
       if (name === 'tool_api__component_composer_preview') {
         assert.equal(typeof args.composition, 'string', 'The MCP adapter retains the tool JSON-string contract.');
         assert.ok(Array.isArray(JSON.parse(args.composition)));
         return rejectPreview
           ? { isError: true, content: [{ type: 'text', text: 'Rejected composition for testing.' }] }
-          : envelope(fixture.preview.ui);
+          : envelope(preview);
       }
       if (name === 'tool_api__component_composer_asset') {
-        assert.ok(Object.hasOwn(fixture.bytes, args.asset_id), 'Only native fixture assets may be retrieved.');
-        const bytes = Buffer.from(fixture.bytes[args.asset_id], 'base64').subarray(args.offset, args.offset + 196608);
-        return envelope({ base64: bytes.toString('base64') });
+        assert.ok(Object.hasOwn(bytes, args.asset_id), 'Only native fixture assets may be retrieved.');
+        const chunk = bytes[args.asset_id].subarray(args.offset, args.offset + 196608);
+        return envelope({ base64: chunk.toString('base64') });
       }
       throw new Error('Unexpected tool: ' + name);
     } finally { activeCalls--; }
@@ -73,24 +86,23 @@ const renderer = createDrupalRenderer({
   onPreview: (html) => { previews.push(html); },
 });
 try {
-  await renderer.update(source, { theme: fixture.boot.ui.theme });
+  await renderer.update(source, { theme: boot.theme });
   await waitFor(() => previews.length === 1 && !state.busy, 'native preview and assets');
   const previous = previews[0];
   assert.match(previous, /data:text\/css;base64,/);
   assert.match(previous, /data:image\/svg\+xml;base64,/);
   assert.doesNotMatch(previous, /mcp-asset:[a-f0-9]{64}/);
-  for (const part of fixture.preview.ui.html.split(/mcp-asset:[a-f0-9]{64}/g)) {
+  for (const part of preview.html.split(/mcp-asset:[a-f0-9]{64}/g)) {
     assert.ok(previous.includes(part), 'The native Drupal markup must survive asset materialization.');
   }
-  const image = Object.entries(fixture.preview.ui.assets).find(([, asset]) => asset.mime === 'image/svg+xml');
-  assert.ok(previous.includes('data:image/svg+xml;base64,' + fixture.bytes[image[0]]), 'Use the actual native image bytes.');
+  assert.ok(previous.includes('data:image/svg+xml;base64,' + bytes[image].toString('base64')));
   assert.ok(requests.some(({ name }) => name.endsWith('_start')));
   assert.ok(requests.some(({ name }) => name.endsWith('_asset')));
   assert.equal(contexts.length, 1);
   assert.equal(flatten(state.tree).length, flatten(tree).length);
 
   rejectPreview = true;
-  const changed = updateProp(tree, [0], 'query', 'Coffee');
+  const changed = updateProp(tree, [0, 'slots', 'first', 0], 'entity_id', '20');
   renderer.edit(changed);
   await waitFor(() => state.error.includes('Rejected composition') && !state.busy, 'rejected native preview');
   assert.equal(previews.length, 1, 'Keep the last valid preview on errors.');
@@ -101,8 +113,8 @@ try {
   renderer.edit(changed);
   await waitFor(() => previews.length === 2 && !state.busy, 'recovery after rejected preview');
   assert.equal(state.error, '');
-  assert.equal(state.tree[0].props.query, 'Coffee');
+  assert.equal(state.tree[0].slots.first[0].props.entity_id, '20');
   assert.equal(contexts.length, 2);
   assert.equal(maximumActiveCalls, 1, 'Native render and asset calls must share the MCP session sequentially.');
-  console.log('PASS: shared renderer, legacy library round-trip, MCP transport, serialized host calls, native HTML/assets and last-valid-preview error recovery.');
+  console.log('PASS: shared renderer, Umami composition round-trip, MCP transport, serialized host calls, HTML/assets and last-valid-preview error recovery.');
 } finally { renderer.dispose(); }

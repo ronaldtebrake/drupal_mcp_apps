@@ -5,9 +5,12 @@ import select
 import subprocess
 from pathlib import Path
 
-root = Path(os.environ.get('DRUPAL_ROOT', os.getcwd()))
-command = [str(root / 'vendor/bin/drush'), 'mcp:server', os.environ.get('DRUPAL_USER', 'admin')]
+root = Path(os.environ.get('DRUPAL_ROOT', os.getcwd())).resolve()
+command = [str(root / 'vendor/bin/drush'), 'mcp:server', os.environ.get('DRUPAL_USER', 'umami_demo')]
 url = os.environ.get('DRUPAL_BASE_URL') or os.environ.get('DDEV_PRIMARY_URL')
+site_info = root / 'private/site.json'
+if not url and site_info.is_file():
+    url = json.loads(site_info.read_text())['base_url']
 if url:
     command.append('--uri=' + url)
 process = subprocess.Popen(command, cwd=root, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, bufsize=1)
@@ -56,18 +59,10 @@ try:
     assert tools['tool_api__component_composer_open']['annotations']['readOnlyHint'] is True
     assert not any(name in tools for name in ['tool_api__media_picker_open', 'tool_api__media_picker_save_hero', 'canvas_composer_open', 'content_atlas_open'])
     assert not any(name in tools for name in ['tool_api__editorial_activity', 'tool_api__activity_dashboard_open', 'tool_api__composer_media_search'])
-    shop_uri = 'ui://drupal/commerce-shop'
-    assert tools['tool_api__commerce_shop_open']['_meta']['ui']['resourceUri'] == shop_uri
-    assert tools['tool_api__commerce_shop_checkout']['_meta']['ui']['visibility'] == ['app']
-    assert tools['tool_api__commerce_demo_checkout']['annotations']['readOnlyHint'] is False
-    shop_resource = request('resources/read', {'uri': shop_uri})['contents'][0]
-    assert shop_resource['mimeType'] == 'text/html;profile=mcp-app'
-    assert shop_resource['_meta']['ui']['csp']['connectDomains'] == []
-    assert 'id="app"' in shop_resource['text']
     resource = request('resources/read', {'uri': uri})['contents'][0]
     assert resource['mimeType'] == 'text/html;profile=mcp-app'
     assert resource['_meta']['ui']['csp']['connectDomains'] == []
-    assert 'id="app"' in resource['text']
+    assert 'id="preview"' in resource['text']
     opened = call('component_composer_open', {'theme': theme})
     ui = opened['_meta']['ui']
     assert ui['catalog']
@@ -75,19 +70,19 @@ try:
     assert started['_meta']['ui']['session_id'] != ui['session_id']
     assert started['_meta']['ui']['tree'] == []
     assert started['_meta']['ui']['catalog']
-    shopping = call('commerce_shop_open', {'category': 'grinders', 'budget': 150})['_meta']['ui']
-    assert shopping['tree'][0]['props']['comparing'] is True
-    assert all(node['props']['show_details'] for node in shopping['tree'][0]['slots']['products'])
-    legacy = call('commerce_shop_filter', {'session_id': shopping['session_id'], 'category': 'grinders', 'budget': 150})
-    assert legacy['_meta']['ui']['view'] == 'catalog'
-    ui['tree'] = shopping['tree']
     assert 'catalog' not in opened['structuredContent']['data']
-    catalog = call('sdc_component_catalog', {'provider': 'mcp_apps_commerce_demo'})
-    assert catalog['structuredContent'], catalog
-    preview = call('component_composer_preview', {'session_id': ui['session_id'], 'composition': json.dumps(ui['tree'])})
+    catalog = call('sdc_component_catalog', {'provider': 'openui_content'})
+    assert 'openui_content:entity' in catalog['structuredContent']['data']['components']
+    recipes = request('tools/call', {'name': 'openui_umami_catalog', 'arguments': {}})
+    recipe = recipes['structuredContent']['recipes'][0]
+    tree = [{'component': 'openui_content:entity', 'props': {
+        'entity_type': 'node', 'entity_id': str(recipe['entity_id']), 'view_mode': 'card',
+    }, 'slots': {}}]
+    preview = call('component_composer_preview', {'session_id': ui['session_id'], 'composition': json.dumps(tree)})
     assert preview['structuredContent']['data']['valid'] is True
     assert 'html' not in preview['structuredContent']['data']
-    assert 'Studio hand grinder' in preview['_meta']['ui']['html']
+    assert 'node--view-mode-card' in preview['_meta']['ui']['html']
+    assert preview['_meta']['ui']['navigation']
     assets = preview['_meta']['ui']['assets']
     assert assets
     asset = call('component_composer_asset', {'session_id': ui['session_id'], 'asset_id': next(iter(assets)), 'offset': 0})
