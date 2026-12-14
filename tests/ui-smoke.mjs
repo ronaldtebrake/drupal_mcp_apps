@@ -1,6 +1,6 @@
 import { strict as assert } from 'node:assert';
 import { readFile } from 'node:fs/promises';
-import { parseComposition, toProgram, updateProp, flatten } from '@drupal/openui/composition';
+import { parseComposition, toProgram } from '@drupal/openui/composition';
 import { createDrupalRenderer, library } from '@drupal/openui/renderer';
 import { createMcpTransport } from '@drupal/openui/mcp';
 import { serializeCalls } from '@drupal/openui/host';
@@ -99,10 +99,11 @@ try {
   assert.ok(requests.some(({ name }) => name.endsWith('_start')));
   assert.ok(requests.some(({ name }) => name.endsWith('_asset')));
   assert.equal(contexts.length, 1);
-  assert.equal(flatten(state.tree).length, flatten(tree).length);
+  assert.deepEqual(state.tree, tree);
 
   rejectPreview = true;
-  const changed = updateProp(tree, [0, 'slots', 'first', 0], 'entity_id', '20');
+  const changed = structuredClone(tree);
+  changed[0].slots.first[0].props.entity_id = '20';
   renderer.edit(changed);
   await waitFor(() => state.error.includes('Rejected composition') && !state.busy, 'rejected native preview');
   assert.equal(previews.length, 1, 'Keep the last valid preview on errors.');

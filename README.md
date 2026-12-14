@@ -58,7 +58,7 @@ setting up a Drupal database, model or API key.
 ```sh
 git clone https://github.com/ronaldtebrake/drupal_mcp_apps.git
 git clone --branch 1.0.x --single-branch https://git.drupalcode.org/project/openui.git drupal_openui
-git -C drupal_openui checkout --detach 789e655f9a8770f5834148fe557c1f16972668fc
+git -C drupal_openui checkout --detach 3726b3b3cf681c7e2e4251fefb426a0fc437de56
 cd drupal_mcp_apps
 npm run verify
 ```
