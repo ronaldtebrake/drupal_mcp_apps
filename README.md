@@ -6,7 +6,7 @@ appears in Drupal AI Chatbot and in AI clients that support MCP Apps.
 and interactions. Drupal checks access, loads the content and renders the
 site’s own Twig templates and field formatters.
 
-**[Watch the two-minute demo](https://raw.githubusercontent.com/ronaldtebrake/drupal_mcp_apps/main/docs/buildathon/OpenUI-for-Drupal-Buildathon.mp4)** · [17-second teaser](https://raw.githubusercontent.com/ronaldtebrake/drupal_mcp_apps/main/docs/buildathon/OpenUI-for-Drupal-Teaser.mp4) · [Transcript](docs/buildathon/Transcript.md) · [Project on Drupal.org](https://www.drupal.org/project/openui)
+**[Download the two-minute demo (MP4, 24 MB)](https://raw.githubusercontent.com/ronaldtebrake/drupal_mcp_apps/main/docs/buildathon/OpenUI-for-Drupal-Buildathon.mp4)** · [17-second teaser (MP4, 6 MB)](https://raw.githubusercontent.com/ronaldtebrake/drupal_mcp_apps/main/docs/buildathon/OpenUI-for-Drupal-Teaser.mp4) · [Transcript](docs/buildathon/Transcript.md) · [Project on Drupal.org](https://www.drupal.org/project/openui)
 
 [![The same Umami recipe cards in Drupal AI Chatbot and an MCP App. The chatbot offers a follow-up and the app offers browsing controls.](docs/buildathon/OpenUI-card-comparison.png)](https://raw.githubusercontent.com/ronaldtebrake/drupal_mcp_apps/main/docs/buildathon/OpenUI-for-Drupal-Buildathon.mp4)
 
@@ -16,6 +16,24 @@ content bindings, AI Chatbot integration and MCP adapter. This repository
 contains the examples, recordings, local MCP Apps host and verification tools.
 
 [Verify the recorded interactions](#verify-the-demo) · [Run the live dinner picker](#try-it-on-a-live-drupal-site) · [Install the Drupal module](#install-the-renderer-on-your-own-site)
+
+<details>
+<summary><strong>Watch inline · Drupal AI Chatbot · 14 seconds</strong></summary>
+
+![The Ask AI button sends Find a quicker main. The assistant replaces one card and leaves the soup in place.](docs/buildathon/chatbot.webp)
+
+In this excerpt (00:42–00:56), `@ToAssistant` starts the next turn. The reply changes the named `main` statement. Drupal checks both recipes again.
+
+</details>
+
+<details>
+<summary><strong>Watch inline · MCP App · 17 seconds</strong></summary>
+
+![Next recipe cycles through mains while the soup stays in place. Show ingredients opens the corresponding lists.](docs/buildathon/picker.webp)
+
+In this excerpt (01:24–01:40.8), `@Set` changes the selected main and toggles the ingredient fields. The heart comes from the Umami demo’s [shortlist behaviour](modules/openui_umami/ui/shortlist.js).
+
+</details>
 
 ## What to look for
 

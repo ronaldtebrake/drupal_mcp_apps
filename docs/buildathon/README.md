@@ -6,9 +6,9 @@
 
 OpenUI brings Drupal’s native components into AI conversations, both on your website and beyond. With OpenUI, the same components can appear in your website’s chatbot and in AI clients that support MCP Apps.
 
-[Watch the 1080p film](https://raw.githubusercontent.com/ronaldtebrake/drupal_mcp_apps/main/docs/buildathon/OpenUI-for-Drupal-Buildathon.mp4) with English subtitles and chapter markers. This directory also includes the [WebM](OpenUI-for-Drupal-Buildathon.webm), [captions](OpenUI-for-Drupal-Buildathon.en.vtt), [chapter list](OpenUI-for-Drupal-Buildathon.chapters.vtt), [cover](OpenUI-for-Drupal-Buildathon.jpg) and [transcript](Transcript.md).
+[Download the 1080p film](https://raw.githubusercontent.com/ronaldtebrake/drupal_mcp_apps/main/docs/buildathon/OpenUI-for-Drupal-Buildathon.mp4) with English subtitles and chapter markers. This directory also includes the [WebM](OpenUI-for-Drupal-Buildathon.webm), [captions](OpenUI-for-Drupal-Buildathon.en.vtt), [chapter list](OpenUI-for-Drupal-Buildathon.chapters.vtt), [cover](OpenUI-for-Drupal-Buildathon.jpg) and [transcript](Transcript.md).
 
-[Watch the 17-second teaser](https://raw.githubusercontent.com/ronaldtebrake/drupal_mcp_apps/main/docs/buildathon/OpenUI-for-Drupal-Teaser.mp4) with the two opening lines and the project link. Separate [teaser captions](OpenUI-for-Drupal-Teaser.en.vtt) are included for publishing.
+[Download the 17-second teaser](https://raw.githubusercontent.com/ronaldtebrake/drupal_mcp_apps/main/docs/buildathon/OpenUI-for-Drupal-Teaser.mp4) with the two opening lines and the project link. Separate [teaser captions](OpenUI-for-Drupal-Teaser.en.vtt) are included for publishing.
 
 [Listen to the first 27 seconds](OpenUI-for-Drupal-intro.m4a). For a quick look, [watch the 35-second follow-up sequence](ToAssistant-in-Drupal.mp4). It runs from 00:27.40 to 01:02.40 in the full film. To see the original conversations without narration, watch the [Drupal AI Chatbot take](evidence/Drupal-AI-continuous.mp4) or the [MCP App take](evidence/MCP-App-continuous.mp4).
 
@@ -126,6 +126,8 @@ The user entered this question in the AI client.
 At 01:19 a blue outline draws attention to the integration status that the client displays below the reply. The recording shows the tool name and its result. The tool arguments remain collapsed. The implementation notes on the left explain the interaction separately.
 
 ### Presentation
+
+The [chatbot excerpt](chatbot.webp) and [MCP App excerpt](picker.webp) in the repository README are silent loops from 00:42–00:56 and 01:24–01:40.8 of the finished film. They run at the original speed, sampled at 10 frames per second.
 
 The introduction and conclusion show stills from the two recordings side by side, before the first favourite selection. The left frame is from 00:25.00 in the Drupal take and the right frame is from 00:21.76 in the MCP App take. The finished film adds framing, explanatory diagrams, highlights, music and an English voiceover generated with ElevenLabs. The Drupal module contains the reusable renderer and adapters. The demo recipes, recording setup and film are separate.
 
