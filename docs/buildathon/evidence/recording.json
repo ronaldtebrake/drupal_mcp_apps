@@ -1,0 +1,405 @@
+{
+  "flags": {
+    "editing": "1",
+    "focusMode": true,
+    "buttons": "1"
+  },
+  "layout": {
+    "before": [
+      {
+        "title": "Super easy vegetarian pasta bake",
+        "classes": "contextual-region node node--type-recipe node--promoted node--view-mode-card umami-card",
+        "hearts": 1,
+        "position": 4,
+        "height": 357,
+        "titleAfterImage": true,
+        "background": "rgb(250, 248, 240)",
+        "radius": "16px"
+      },
+      {
+        "title": "Watercress soup",
+        "classes": "contextual-region node node--type-recipe node--promoted node--view-mode-card umami-card",
+        "hearts": 1,
+        "position": 4,
+        "height": 357,
+        "titleAfterImage": true,
+        "background": "rgb(250, 248, 240)",
+        "radius": "16px"
+      }
+    ],
+    "after": [
+      {
+        "title": "Garlic mushrooms on toast",
+        "classes": "contextual-region node node--type-recipe node--promoted node--view-mode-card umami-card",
+        "hearts": 1,
+        "position": 4,
+        "height": 357,
+        "titleAfterImage": true,
+        "background": "rgb(250, 248, 240)",
+        "radius": "16px"
+      },
+      {
+        "title": "Watercress soup",
+        "classes": "contextual-region node node--type-recipe node--promoted node--view-mode-card umami-card",
+        "hearts": 1,
+        "position": 4,
+        "height": 357,
+        "titleAfterImage": true,
+        "background": "rgb(250, 248, 240)",
+        "radius": "16px"
+      }
+    ]
+  },
+  "screen": {
+    "frames": 2227,
+    "rectangles": [
+      {
+        "ms": 0.2999999523162842,
+        "frameX": 588,
+        "frameY": 323.9375,
+        "width": 788,
+        "height": 369,
+        "visible": true,
+        "top": 78.203125,
+        "bottom": 859.703125,
+        "scrollTop": 0
+      },
+      {
+        "ms": 11017.899999856949,
+        "frameX": 588,
+        "frameY": 307.9375,
+        "width": 788,
+        "height": 369,
+        "visible": true,
+        "top": 78.203125,
+        "bottom": 851.703125,
+        "scrollTop": 0
+      },
+      {
+        "ms": 11026.5,
+        "frameX": 588,
+        "frameY": 307.9375,
+        "width": 788,
+        "height": 369,
+        "visible": true,
+        "top": 78.203125,
+        "bottom": 902.171875,
+        "scrollTop": 0
+      },
+      {
+        "ms": 16844.89999985695,
+        "frameX": 588,
+        "frameY": 307.9375,
+        "width": 788,
+        "height": 369,
+        "visible": true,
+        "top": 78.203125,
+        "bottom": 912.625,
+        "scrollTop": 0
+      },
+      {
+        "ms": 17321.700000047684,
+        "frameX": 588,
+        "frameY": 307.9375,
+        "width": 788,
+        "height": 369,
+        "visible": true,
+        "top": 78.203125,
+        "bottom": 929.125,
+        "scrollTop": 0,
+        "status": "Receiving an update…"
+      },
+      {
+        "ms": 17428.299999952316,
+        "frameX": 588,
+        "frameY": 307.9375,
+        "width": 788,
+        "height": 369,
+        "visible": true,
+        "top": 78.203125,
+        "bottom": 929.125,
+        "scrollTop": 0,
+        "status": "Updating the previous preview…"
+      },
+      {
+        "ms": 17544.099999904633,
+        "frameX": 588,
+        "frameY": 307.9375,
+        "width": 788,
+        "height": 369,
+        "visible": true,
+        "top": 78.203125,
+        "bottom": 929.125,
+        "scrollTop": 0,
+        "status": "Preview updated."
+      }
+    ],
+    "events": []
+  },
+  "clickProof": {
+    "clickedByBrowser": true,
+    "correctButton": true,
+    "correctlySubmitted": true,
+    "firstUserPreserved": true,
+    "firstReplyPreserved": true,
+    "expired": true,
+    "sameGrammar": true
+  },
+  "buttonProof": {
+    "label": "Ask AI — Find a quicker main",
+    "events": [
+      {
+        "type": "pointerenter",
+        "at": 32.498,
+        "trusted": true,
+        "action": "continue_conversation",
+        "enabled": true,
+        "text": "Ask AI — Find a quicker main",
+        "x": 1266.991943359375,
+        "y": 310.8653564453125
+      },
+      {
+        "type": "pointerdown",
+        "at": 33.088,
+        "trusted": true,
+        "action": "continue_conversation",
+        "enabled": true,
+        "text": "Ask AI — Find a quicker main",
+        "x": 1294.670654296875,
+        "y": 298.25250244140625
+      },
+      {
+        "type": "pointerup",
+        "at": 33.088,
+        "trusted": true,
+        "action": "continue_conversation",
+        "enabled": true,
+        "text": "Ask AI — Find a quicker main",
+        "x": 1294.670654296875,
+        "y": 298.25250244140625
+      },
+      {
+        "type": "click",
+        "at": 33.088,
+        "trusted": true,
+        "action": "continue_conversation",
+        "enabled": true,
+        "text": "Ask AI — Find a quicker main",
+        "x": 1294,
+        "y": 298
+      }
+    ]
+  },
+  "turns": [
+    {
+      "input": "Compare the pasta bake and watercress soup. How long do they take?",
+      "historyRoles": [
+        "system"
+      ],
+      "output": "The Super easy vegetarian pasta bake takes 25 minutes to prepare and cook, while the Watercress soup takes 30 minutes to prepare and cook.\n\n```openui-lang\nroot = Page([pair, ask])\nask = Button(\"Find a quicker main\", @ToAssistant(\"Find a quicker main\"))\npair = DrupalComponent(\"openui_content:columns\", {}, {\"first\":[main],\"second\":[soup]})\nmain = DrupalComponent(\"openui_content:entity\", {\"entity_type\":\"node\",\"entity_id\":\"3\",\"view_mode\":\"card\"}, {})\nsoup = DrupalComponent(\"openui_content:entity\", {\"entity_type\":\"node\",\"entity_id\":\"4\",\"view_mode\":\"card\"}, {})\n```"
+    },
+    {
+      "input": "Find a quicker main",
+      "historyRoles": [
+        "system",
+        "user",
+        "assistant"
+      ],
+      "output": "Try the Garlic mushrooms on toast, which takes only 10 minutes to prepare and cook.\n\n```openui-lang\nmain = DrupalComponent(\"openui_content:entity\", {\"entity_type\":\"node\",\"entity_id\":\"20\",\"view_mode\":\"card\"}, {})\n```"
+    }
+  ],
+  "calls": [
+    {
+      "at": 12.327,
+      "path": "/en/openui/deepchat"
+    },
+    {
+      "at": 33.094,
+      "path": "/en/openui/deepchat"
+    }
+  ],
+  "operations": [
+    {
+      "path": "/en/openui/assistant/recipe_assistant/render",
+      "operation": "start",
+      "at": 19.707,
+      "status": 200,
+      "received": 19.723
+    },
+    {
+      "path": "/en/openui/assistant/recipe_assistant/render",
+      "operation": "preview",
+      "at": 19.723,
+      "composition": [
+        {
+          "component": "openui_content:columns",
+          "props": {},
+          "slots": {
+            "first": [],
+            "second": []
+          }
+        }
+      ],
+      "status": 200,
+      "received": 19.765
+    },
+    {
+      "path": "/en/openui/assistant/recipe_assistant/render",
+      "operation": "asset",
+      "at": 19.77,
+      "status": 200,
+      "received": 19.78
+    },
+    {
+      "path": "/en/openui/assistant/recipe_assistant/render",
+      "operation": "asset",
+      "at": 19.77,
+      "status": 200,
+      "received": 19.781
+    },
+    {
+      "path": "/en/openui/assistant/recipe_assistant/render",
+      "operation": "preview",
+      "at": 20.392,
+      "composition": [
+        {
+          "component": "openui_content:columns",
+          "props": {},
+          "slots": {
+            "first": [
+              {
+                "component": "openui_content:entity",
+                "props": {
+                  "entity_type": "node",
+                  "entity_id": "3",
+                  "view_mode": "card"
+                },
+                "slots": {}
+              }
+            ],
+            "second": []
+          }
+        }
+      ],
+      "status": 200,
+      "received": 20.446
+    },
+    {
+      "path": "/en/openui/assistant/recipe_assistant/render",
+      "operation": "preview",
+      "at": 20.981,
+      "composition": [
+        {
+          "component": "openui_content:columns",
+          "props": {},
+          "slots": {
+            "first": [
+              {
+                "component": "openui_content:entity",
+                "props": {
+                  "entity_type": "node",
+                  "entity_id": "3",
+                  "view_mode": "card"
+                },
+                "slots": {}
+              }
+            ],
+            "second": [
+              {
+                "component": "openui_content:entity",
+                "props": {
+                  "entity_type": "node",
+                  "entity_id": "4",
+                  "view_mode": "card"
+                },
+                "slots": {}
+              }
+            ]
+          }
+        }
+      ],
+      "status": 200,
+      "received": 21.038
+    },
+    {
+      "path": "/en/openui/assistant/recipe_assistant/render",
+      "operation": "preview",
+      "at": 39.498,
+      "composition": [
+        {
+          "component": "openui_content:columns",
+          "props": {},
+          "slots": {
+            "first": [
+              {
+                "component": "openui_content:entity",
+                "props": {
+                  "entity_type": "node",
+                  "entity_id": "20",
+                  "view_mode": "card"
+                },
+                "slots": {}
+              }
+            ],
+            "second": [
+              {
+                "component": "openui_content:entity",
+                "props": {
+                  "entity_type": "node",
+                  "entity_id": "4",
+                  "view_mode": "card"
+                },
+                "slots": {}
+              }
+            ]
+          }
+        }
+      ],
+      "status": 200,
+      "received": 39.547
+    },
+    {
+      "path": "/en/openui/assistant/recipe_assistant/render",
+      "operation": "asset",
+      "at": 39.558,
+      "status": 200,
+      "received": 39.57
+    }
+  ],
+  "navigations": [
+    {
+      "at": 18.796,
+      "url": "about:blank"
+    },
+    {
+      "at": 19.824,
+      "url": "about:srcdoc"
+    },
+    {
+      "at": 20.491,
+      "url": "about:srcdoc"
+    }
+  ],
+  "initial": [
+    "Super easy vegetarian pasta bake",
+    "Watercress soup"
+  ],
+  "updated": [
+    "Garlic mushrooms on toast",
+    "Watercress soup"
+  ],
+  "dom": {
+    "heartsOnBothCards": true,
+    "imageAboveTitle": true,
+    "retainedSoupHeart": true,
+    "singlePreview": true,
+    "samePreview": true,
+    "sameFrameElement": true,
+    "sameFrame": true,
+    "sameDocument": true,
+    "removedPriorMain": true,
+    "changedMain": true,
+    "retainedSoup": true,
+    "noFrameNavigationDuringEdit": true
+  }
+}

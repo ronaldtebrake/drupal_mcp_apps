@@ -1,0 +1,10 @@
+root ::= description "\n\n```openui-lang\n" (comparison | update) "\n```"
+description ::= ("The " | "Try " | "For ") [^\n`#<>.?!\r]{10,180} "."
+comparison ::= "root = Page([pair, ask])\nask = Button(\"Find a quicker main\", @ToAssistant(\"Find a quicker main\"))\npair = DrupalComponent(\"openui_content:columns\", {}, {\"first\":[main],\"second\":[soup]})\n" (left0 | left1 | left2)
+update ::= "main = DrupalComponent(\"openui_content:entity\", {\"entity_type\":\"node\",\"entity_id\":\"3\",\"view_mode\":\"card\"}, {})" | "soup = DrupalComponent(\"openui_content:entity\", {\"entity_type\":\"node\",\"entity_id\":\"3\",\"view_mode\":\"card\"}, {})" | "main = DrupalComponent(\"openui_content:entity\", {\"entity_type\":\"node\",\"entity_id\":\"4\",\"view_mode\":\"card\"}, {})" | "soup = DrupalComponent(\"openui_content:entity\", {\"entity_type\":\"node\",\"entity_id\":\"4\",\"view_mode\":\"card\"}, {})" | "main = DrupalComponent(\"openui_content:entity\", {\"entity_type\":\"node\",\"entity_id\":\"20\",\"view_mode\":\"card\"}, {})" | "soup = DrupalComponent(\"openui_content:entity\", {\"entity_type\":\"node\",\"entity_id\":\"20\",\"view_mode\":\"card\"}, {})"
+left0 ::= "main = DrupalComponent(\"openui_content:entity\", {\"entity_type\":\"node\",\"entity_id\":\"3\",\"view_mode\":\"card\"}, {})\n" (right1 | right2)
+right0 ::= "soup = DrupalComponent(\"openui_content:entity\", {\"entity_type\":\"node\",\"entity_id\":\"3\",\"view_mode\":\"card\"}, {})"
+left1 ::= "main = DrupalComponent(\"openui_content:entity\", {\"entity_type\":\"node\",\"entity_id\":\"4\",\"view_mode\":\"card\"}, {})\n" (right0 | right2)
+right1 ::= "soup = DrupalComponent(\"openui_content:entity\", {\"entity_type\":\"node\",\"entity_id\":\"4\",\"view_mode\":\"card\"}, {})"
+left2 ::= "main = DrupalComponent(\"openui_content:entity\", {\"entity_type\":\"node\",\"entity_id\":\"20\",\"view_mode\":\"card\"}, {})\n" (right0 | right1)
+right2 ::= "soup = DrupalComponent(\"openui_content:entity\", {\"entity_type\":\"node\",\"entity_id\":\"20\",\"view_mode\":\"card\"}, {})"

@@ -32,7 +32,8 @@ final class CompositionTest extends KernelTestBase {
     'mcp_server',
     'mcp_server_tool_bridge',
     'mcp_apps',
-    'mcp_apps_openui',
+    'openui',
+    'openui_mcp',
     'mcp_apps_test',
   ];
 
@@ -42,7 +43,7 @@ final class CompositionTest extends KernelTestBase {
   protected function setUp(): void {
     parent::setUp();
     $this->installEntitySchema('user');
-    $this->installConfig(['system', 'user', 'mcp_server', 'mcp_apps_openui']);
+    $this->installConfig(['system', 'user', 'mcp_server', 'openui', 'openui_mcp']);
     $this->container->get('theme_installer')->install(['stark']);
     $this->setCurrentUser($this->createUser(['use mcp apps composer']));
   }
@@ -63,7 +64,7 @@ final class CompositionTest extends KernelTestBase {
         ],
       ],
     ];
-    $composer = $this->container->get('mcp_apps_openui.composer');
+    $composer = $this->container->get('openui.composer');
     $opened = $composer->open('Standalone', 'stark', '');
     $id = $opened['data']['session_id'];
     $preview = $composer->preview($id, $tree);
@@ -77,7 +78,7 @@ final class CompositionTest extends KernelTestBase {
     $asset = array_key_first($preview['ui']['assets']);
     $this->assertNotEmpty($composer->asset($id, $asset, 0)['ui']['base64']);
     $this->assertArrayNotHasKey('html', $preview['data']);
-    $catalog = $this->container->get('mcp_apps_openui.catalog')->list('mcp_apps_test');
+    $catalog = $this->container->get('openui.catalog')->list('mcp_apps_test');
     $this->assertFalse($catalog['mcp_apps_test:object']['supported']);
     $invalid = [
       [['component' => 'mcp_apps_test:panel', 'props' => ['tone' => 'wrong']]],
@@ -94,7 +95,7 @@ final class CompositionTest extends KernelTestBase {
       catch (\InvalidArgumentException) {
       }
     }
-    $this->assertSame($tree, $this->container->get('mcp_apps_openui.sessions')->get($id)['tree']);
+    $this->assertSame($tree, $this->container->get('openui.sessions')->get($id)['tree']);
     try {
       $composer->asset($id, str_repeat('a', 64), 0);
       $this->fail('Unattached asset accepted.');
@@ -116,6 +117,7 @@ final class CompositionTest extends KernelTestBase {
       $account = $this->createUser($permissions);
       $this->setCurrentUser($account);
       $this->assertSame((bool) $permissions, $manager->createInstance('component_composer_open')->access());
+      $this->assertSame((bool) $permissions, $manager->createInstance('component_composer_start')->access());
       $this->assertSame((bool) $permissions, $provider->checkAccess('ui://drupal/component-composer', $account)->isAllowed());
       if ($permissions) {
         $result = $manager->createInstance('component_composer_open')->execute()->getResult();
@@ -135,7 +137,7 @@ final class CompositionTest extends KernelTestBase {
     $resolver = $this->createMock(AssetResolverInterface::class);
     $resolver->method('getCssAssets')->willReturn([['data' => $path]]);
     $this->container->set('asset.resolver', $resolver);
-    $composer = $this->container->get('mcp_apps_openui.composer');
+    $composer = $this->container->get('openui.composer');
     $opened = $composer->open('Asset access', 'stark', '');
     $this->expectException(\InvalidArgumentException::class);
     $this->expectExceptionMessage('Unsupported or missing preview asset:');

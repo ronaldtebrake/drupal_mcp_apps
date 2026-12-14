@@ -35,7 +35,7 @@ final class CommerceShopTest extends OrderKernelTestBase {
   protected static $modules = [
     'commerce_cart', 'commerce_payment', 'commerce_checkout', 'token',
     'serialization', 'tool', 'mcp_server', 'mcp_server_tool_bridge',
-    'mcp_apps', 'mcp_apps_openui', 'mcp_apps_commerce_demo',
+    'mcp_apps', 'openui', 'openui_mcp', 'mcp_apps_commerce_demo',
     'mcp_apps_commerce_test',
   ];
 
@@ -50,7 +50,8 @@ final class CommerceShopTest extends OrderKernelTestBase {
       'commerce_payment',
       'commerce_checkout',
       'mcp_server',
-      'mcp_apps_openui',
+      'openui',
+      'openui_mcp',
       'mcp_apps_commerce_demo',
     ]);
     $this->container->get('theme_installer')->install(['stark']);
@@ -87,7 +88,7 @@ final class CommerceShopTest extends OrderKernelTestBase {
     $this->assertCount(6, $seed['product_ids']);
     $this->assertSame($this->store->id(), $this->container->get('entity_type.manager')->getStorage('commerce_store')->loadDefault()->id());
     $choosing = $shop->open('', 'grinders', 150);
-    $choosingPreview = $this->container->get('mcp_apps_openui.composer')->preview($choosing['data']['session_id'], $choosing['ui']['tree']);
+    $choosingPreview = $this->container->get('openui.composer')->preview($choosing['data']['session_id'], $choosing['ui']['tree']);
     $this->assertSame(2, substr_count($choosingPreview['ui']['html'], 'class="shop-specs" open'));
     $this->assertStringContainsString('Filter &amp; espresso', $choosingPreview['ui']['html']);
     $this->assertStringNotContainsString('data-shop-compare', $choosingPreview['ui']['html']);
@@ -97,15 +98,26 @@ final class CommerceShopTest extends OrderKernelTestBase {
     $this->assertSame(0, $opened['ui']['cart']['id']);
     $this->assertSame(0, $this->countEntities('commerce_order'));
     $tree = $opened['ui']['tree'];
-    $preview = $this->container->get('mcp_apps_openui.composer')->preview($opened['data']['session_id'], $tree);
+    $preview = $this->container->get('openui.composer')->preview($opened['data']['session_id'], $tree);
     $this->assertStringContainsString('Atelier electric grinder', $preview['ui']['html']);
     $this->assertStringContainsString('data-shop-form="cart"', $preview['ui']['html']);
     $this->assertStringNotContainsString('data-shop-review', $preview['ui']['html']);
     $this->assertStringNotContainsString('shop-basket-card', $preview['ui']['html']);
     $this->assertStringNotContainsString('GOOD THINGS, EVERY DAY.', $preview['ui']['html']);
     $this->assertStringNotContainsString('DEMO STORE', $preview['ui']['html']);
-    $assets = $this->container->get('mcp_apps_openui.sessions')->get($opened['data']['session_id'])['assets'];
+    $assets = $this->container->get('openui.sessions')->get($opened['data']['session_id'])['assets'];
     $this->assertNotEmpty(array_filter($assets, static fn($asset) => $asset['mime'] === 'image/svg+xml'));
+    $transportPreview = $shop->invoke('component_composer_preview', [
+      'session_id' => $opened['data']['session_id'],
+      'composition' => json_encode($tree),
+    ]);
+    $this->assertStringContainsString('Atelier electric grinder', $transportPreview['_meta']['ui']['html']);
+    $transportAsset = $shop->invoke('component_composer_asset', [
+      'session_id' => $opened['data']['session_id'],
+      'asset_id' => array_key_first($transportPreview['_meta']['ui']['assets']),
+      'offset' => 0,
+    ]);
+    $this->assertNotEmpty($transportAsset['_meta']['ui']['base64']);
     $this->assertArrayNotHasKey('html', $preview['data']);
     $comparison = $shop->filter($opened['data']['session_id'], '', 'grinders', 150, [
       $seed['product_ids'][0],
@@ -120,7 +132,7 @@ final class CommerceShopTest extends OrderKernelTestBase {
     $this->assertSame('mcp_apps_commerce_demo:basket_summary', $added['ui']['tree'][0]['slots']['summary'][0]['component']);
     $basket = $shop->filter($session, '', 'grinders', 150, $added['ui']['compare'], 'basket');
     $this->assertSame([], $basket['ui']['tree'][0]['slots']['products']);
-    $basketPreview = $this->container->get('mcp_apps_openui.composer')->preview($session, $basket['ui']['tree']);
+    $basketPreview = $this->container->get('openui.composer')->preview($session, $basket['ui']['tree']);
     $this->assertStringContainsString('Your basket', $basketPreview['ui']['html']);
     $this->assertStringNotContainsString('data-shop-form="filter"', $basketPreview['ui']['html']);
     $returned = $shop->filter($session, '', 'grinders', 150, $added['ui']['compare'], 'catalog');

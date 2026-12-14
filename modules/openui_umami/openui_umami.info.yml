@@ -1,0 +1,9 @@
+name: OpenUI Umami
+type: module
+description: 'Explore a Drupal Umami site through native content rendering, with optional Drupal AI generation.'
+package: AI
+core_version_requirement: ^11.4
+dependencies:
+  - openui:openui_content
+  - drupal:node
+  - drupal:block

@@ -1,0 +1,19 @@
+<?php
+
+/**
+ * @file
+ * Theme integration for the Umami demo.
+ */
+
+use Drupal\openui\Composition;
+
+/**
+ * Implements hook_openui_component_build_alter().
+ */
+function openui_umami_openui_component_build_alter(array &$build, array $node, Composition $composition): void {
+  // The generic MCP viewer goes through the same bindings as the site block
+  // but does not call UmamiRenderer. Bubble the library from the layout itself.
+  if ($node['component'] === 'openui_content:columns' && \Drupal::theme()->getActiveTheme()->getName() === 'umami') {
+    $build['#attached']['library'][] = 'openui_umami/columns';
+  }
+}

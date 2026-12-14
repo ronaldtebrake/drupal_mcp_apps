@@ -1,0 +1,3 @@
+Dinner for four in 25 minutes. Which dish takes less prep?
+
+Use the connected Umami MCP server only. Call openui_umami_catalog. Compare two matching main courses side by side, quickest prep on the left. Write your own multiline static OpenUI program using the real IDs. Start with root, then the columns layout, then declare the first card before its fields and the second card before its fields. Put each serving, prep and cooking field above its card in display order. Call openui_umami_open once with your full program and only the opening question. Return a short sentence answering it and the exact local preview link. No shell, no files, no other tools.

@@ -1,0 +1,57 @@
+{
+  "text": "Dinner for four in 25 minutes",
+  "blocks": [
+    {
+      "type": "header",
+      "text": {
+        "type": "plain_text",
+        "text": "Dinner for four in 25 minutes"
+      }
+    },
+    {
+      "type": "section",
+      "text": {
+        "type": "mrkdwn",
+        "text": "*Super easy vegetarian pasta bake* saves 5 minutes of prep time."
+      }
+    },
+    {
+      "type": "divider"
+    },
+    {
+      "type": "section",
+      "fields": [
+        {
+          "type": "mrkdwn",
+          "text": "*Super easy vegetarian pasta bake*\n5 min prep · 20 min cook"
+        },
+        {
+          "type": "mrkdwn",
+          "text": "*Thai green curry*\n10 min prep · 15 min cook"
+        }
+      ]
+    },
+    {
+      "type": "context",
+      "elements": [
+        {
+          "type": "mrkdwn",
+          "text": "Drupal · Umami recipes"
+        }
+      ]
+    },
+    {
+      "type": "actions",
+      "elements": [
+        {
+          "type": "button",
+          "text": {
+            "type": "plain_text",
+            "text": "Compare cooking time"
+          },
+          "action_id": "el_0"
+        }
+      ]
+    }
+  ]
+}

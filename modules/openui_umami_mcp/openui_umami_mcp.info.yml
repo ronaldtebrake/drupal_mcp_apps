@@ -1,0 +1,8 @@
+name: OpenUI Umami MCP App
+type: module
+description: 'Compose existing Umami recipes from an MCP agent and render them through MCP Apps.'
+package: AI
+core_version_requirement: ^11.4
+dependencies:
+  - mcp_apps:openui_umami
+  - openui:openui_mcp

@@ -1,0 +1,24 @@
+{
+  "answer": {
+    "question": "Dinner for four in 25 minutes. Which dish takes less prep?",
+    "program": "root = Page([layout])\nlayout = DrupalComponent(\"openui_content:columns\", {}, {\"first\":[firstServings,firstPrep,firstCooking,firstCard],\"second\":[secondServings,secondPrep,secondCooking,secondCard]})\nfirstCard = DrupalComponent(\"openui_content:entity\", {\"entity_type\":\"node\",\"entity_id\":\"3\",\"view_mode\":\"card\"}, {})\nfirstServings = DrupalComponent(\"openui_content:field\", {\"entity_type\":\"node\",\"entity_id\":\"3\",\"field_name\":\"field_number_of_servings\",\"view_mode\":\"full\"}, {})\nfirstPrep = DrupalComponent(\"openui_content:field\", {\"entity_type\":\"node\",\"entity_id\":\"3\",\"field_name\":\"field_preparation_time\",\"view_mode\":\"full\"}, {})\nfirstCooking = DrupalComponent(\"openui_content:field\", {\"entity_type\":\"node\",\"entity_id\":\"3\",\"field_name\":\"field_cooking_time\",\"view_mode\":\"full\"}, {})\nsecondCard = DrupalComponent(\"openui_content:entity\", {\"entity_type\":\"node\",\"entity_id\":\"7\",\"view_mode\":\"card\"}, {})\nsecondServings = DrupalComponent(\"openui_content:field\", {\"entity_type\":\"node\",\"entity_id\":\"7\",\"field_name\":\"field_number_of_servings\",\"view_mode\":\"full\"}, {})\nsecondPrep = DrupalComponent(\"openui_content:field\", {\"entity_type\":\"node\",\"entity_id\":\"7\",\"field_name\":\"field_preparation_time\",\"view_mode\":\"full\"}, {})\nsecondCooking = DrupalComponent(\"openui_content:field\", {\"entity_type\":\"node\",\"entity_id\":\"7\",\"field_name\":\"field_cooking_time\",\"view_mode\":\"full\"}, {})"
+  },
+  "catalog": {
+    "recipes": [
+      {
+        "entity_id": "3",
+        "title": "Super easy vegetarian pasta bake",
+        "servings": 4,
+        "preparation_minutes": 5,
+        "cooking_minutes": 20
+      },
+      {
+        "entity_id": "7",
+        "title": "Thai green curry",
+        "servings": 4,
+        "preparation_minutes": 10,
+        "cooking_minutes": 15
+      }
+    ]
+  }
+}

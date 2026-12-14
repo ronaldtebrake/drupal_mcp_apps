@@ -1,0 +1,1 @@
+main = DrupalComponent("openui_content:entity", {"entity_type":"node","entity_id":"20","view_mode":"card"}, {})

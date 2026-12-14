@@ -1,0 +1,5 @@
+root = Page([pair, ask])
+ask = Button("Find a quicker main", @ToAssistant("Find a quicker main"))
+pair = DrupalComponent("openui_content:columns", {}, {"first":[main],"second":[soup]})
+main = DrupalComponent("openui_content:entity", {"entity_type":"node","entity_id":"3","view_mode":"card"}, {})
+soup = DrupalComponent("openui_content:entity", {"entity_type":"node","entity_id":"4","view_mode":"card"}, {})

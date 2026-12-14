@@ -1,0 +1,19 @@
+services:
+  openui_umami.access:
+    class: Drupal\openui_umami\UmamiAccess
+    arguments: ['@current_user']
+  openui_umami.catalog:
+    class: Drupal\openui_umami\UmamiCatalog
+    arguments: ['@entity_type.manager', '@entity.repository', '@current_user', '@config.factory', '@file_url_generator', '@openui_umami.access']
+  openui_umami.model:
+    class: Drupal\openui_umami\DrupalAiModel
+    arguments: ['@?ai.provider']
+  openui_umami.examples:
+    class: Drupal\openui_umami\UmamiExamples
+    arguments: ['@openui_umami.access']
+  openui_umami.generator:
+    class: Drupal\openui_umami\UmamiGenerator
+    arguments: ['@openui_umami.model', '@openui_umami.catalog', '@openui.catalog', '@openui_umami.access', '@lock', '@current_user']
+  openui_umami.renderer:
+    class: Drupal\openui_umami\UmamiRenderer
+    arguments: ['@openui.composer', '@openui.sessions', '@openui.catalog', '@openui_umami.catalog', '@openui_umami.access', '@openui_umami.model', '@config.factory', '@openui_umami.examples']

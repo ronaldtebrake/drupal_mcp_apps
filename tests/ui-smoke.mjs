@@ -1,96 +1,108 @@
 import { strict as assert } from 'node:assert';
 import { readFile } from 'node:fs/promises';
-import { JSDOM, VirtualConsole } from 'jsdom';
-import { makeLibrary, parseComposition, toProgram, updateProp, flatten } from '../modules/mcp_apps_openui/ui/library.js';
+import { makeLibrary, parseComposition, toProgram, updateProp, flatten } from '@drupal/openui/library';
+import { createDrupalRenderer } from '@drupal/openui/renderer';
+import { createMcpTransport } from '@drupal/openui/mcp';
 import { serializeCalls } from '../ui/host.js';
 
+const delay = (milliseconds) => new Promise((resolve) => setTimeout(resolve, milliseconds));
 const order = [];
+let activeQueued = 0, maximumQueued = 0;
 const queued = serializeCalls(async (value) => {
   order.push(value);
-  await new Promise((resolve) => setTimeout(resolve, 10));
-  if (value === 'denied') throw new Error('Denied');
-  return value;
+  maximumQueued = Math.max(maximumQueued, ++activeQueued);
+  try {
+    await delay(5);
+    if (value === 'denied') throw new Error('Denied');
+    return value;
+  } finally { activeQueued--; }
 });
 const calls = await Promise.allSettled([queued('first'), queued('denied'), queued('last')]);
 assert.deepEqual(order, ['first', 'denied', 'last']);
+assert.equal(maximumQueued, 1, 'Concurrent host calls must run sequentially.');
 assert.equal(calls[1].status, 'rejected');
 assert.equal(calls[2].value, 'last', 'A rejected call must not block later calls.');
 
 const fixture = JSON.parse(await readFile(process.env.MCP_APPS_UI_FIXTURE || '/tmp/mcp-composer-fixture.json', 'utf8'));
 const library = makeLibrary(() => null);
 const source = toProgram(fixture.boot.ui.tree, library);
-assert.equal(toProgram(parseComposition(source, library), library), source);
+const tree = parseComposition(source, library);
+assert.equal(toProgram(tree, library), source, 'The legacy library export must round-trip native compositions.');
+assert.equal(flatten(tree).length, flatten(fixture.boot.ui.tree).length);
 assert.throws(() => parseComposition('root = UnknownComponent()', library));
-const requests = [], errors = [];
-let rejectPreview = false;
+
+const requests = [], contexts = [], previews = [];
+let rejectPreview = false, state;
 let activeCalls = 0, maximumActiveCalls = 0;
-const logs = new VirtualConsole();
-logs.on('jsdomError', (error) => errors.push(error));
+const envelope = (ui) => ({ content: [], _meta: { ui } });
+const host = {
+  call: serializeCalls(async (name, args) => {
+    requests.push({ name, args });
+    maximumActiveCalls = Math.max(maximumActiveCalls, ++activeCalls);
+    try {
+      await delay(5);
+      if (name === 'tool_api__component_composer_start') return envelope(fixture.boot.ui);
+      assert.equal(args.session_id, fixture.boot.ui.session_id);
+      if (name === 'tool_api__component_composer_preview') {
+        assert.equal(typeof args.composition, 'string', 'The MCP adapter retains the tool JSON-string contract.');
+        assert.ok(Array.isArray(JSON.parse(args.composition)));
+        return rejectPreview
+          ? { isError: true, content: [{ type: 'text', text: 'Rejected composition for testing.' }] }
+          : envelope(fixture.preview.ui);
+      }
+      if (name === 'tool_api__component_composer_asset') {
+        assert.ok(Object.hasOwn(fixture.bytes, args.asset_id), 'Only native fixture assets may be retrieved.');
+        const bytes = Buffer.from(fixture.bytes[args.asset_id], 'base64').subarray(args.offset, args.offset + 196608);
+        return envelope({ base64: bytes.toString('base64') });
+      }
+      throw new Error('Unexpected tool: ' + name);
+    } finally { activeCalls--; }
+  }),
+  context: async (data) => { contexts.push(data); },
+};
 const waitFor = async (predicate, label) => {
   for (let attempt = 0; attempt < 200; attempt++) {
     if (predicate()) return;
-    await new Promise((resolve) => setTimeout(resolve, 25));
+    await delay(25);
   }
-  throw new Error('Timed out: ' + label);
+  throw new Error('Timed out: ' + label + (state?.error ? ' (' + state.error + ')' : ''));
 };
-const dom = new JSDOM(await readFile(new URL('../modules/mcp_apps_openui/dist/composer.html', import.meta.url), 'utf8'), {
-  url: 'https://mcp-app.invalid/', runScripts: 'dangerously', pretendToBeVisual: true, virtualConsole: logs,
-  beforeParse(window) {
-    window.TextEncoder = TextEncoder; window.TextDecoder = TextDecoder; window.structuredClone = structuredClone;
-    window.Blob = Blob;
-    window.ResizeObserver = class { observe() {} disconnect() {} };
-    const reply = (value) => queueMicrotask(() => window.dispatchEvent(new window.MessageEvent('message', { data: value, source: window.parent })));
-    window.postMessage = (request) => {
-      requests.push(request);
-      if (request.method === 'ui/initialize') {
-        reply({ jsonrpc: '2.0', id: request.id, result: { protocolVersion: request.params.protocolVersion, hostInfo: { name: 'Test host', version: '1' }, hostCapabilities: { serverTools: {}, updateModelContext: { text: {} } }, hostContext: { theme: 'light', displayMode: 'inline' } } });
-      } else if (request.method === 'ui/notifications/initialized') {
-        reply({ jsonrpc: '2.0', method: 'ui/notifications/tool-result', params: { structuredContent: { data: fixture.boot.data }, _meta: { ui: fixture.boot.ui } } });
-      } else if (request.method === 'tools/call') {
-        activeCalls++;
-        maximumActiveCalls = Math.max(maximumActiveCalls, activeCalls);
-        let result;
-        const args = request.params.arguments;
-        if (request.params.name.endsWith('component_composer_preview')) {
-          result = rejectPreview ? { isError: true, content: [{ type: 'text', text: 'Rejected composition for testing.' }] } : { structuredContent: { data: fixture.preview.data }, _meta: { ui: fixture.preview.ui } };
-        } else if (request.params.name.endsWith('component_composer_asset')) {
-          const bytes = Buffer.from(fixture.bytes[args.asset_id], 'base64').subarray(args.offset, args.offset + 196608);
-          result = { structuredContent: { data: { bytes: bytes.length } }, _meta: { ui: { base64: bytes.toString('base64') } } };
-        } else throw new Error('Unexpected tool: ' + request.params.name);
-        setTimeout(() => {
-          activeCalls--;
-          reply({ jsonrpc: '2.0', id: request.id, result });
-        }, 20);
-      } else if (request.id !== undefined) reply({ jsonrpc: '2.0', id: request.id, result: {} });
-    };
-  },
+const renderer = createDrupalRenderer({
+  transport: createMcpTransport(host), library,
+  onState: (value) => { state = value; },
+  onPreview: (html) => { previews.push(html); },
 });
 try {
-  const document = dom.window.document;
-  await waitFor(() => document.querySelector('iframe')?.getAttribute('srcdoc'), 'SDK handshake and native preview');
-  const frame = document.querySelector('iframe');
-  assert.equal(frame.getAttribute('sandbox'), 'allow-scripts');
-  assert(frame.getAttribute('srcdoc').includes('data:text/css;base64,'));
-  assert(frame.getAttribute('srcdoc').includes('data:image/svg+xml;base64,'));
-  assert.equal(document.querySelectorAll('.component-row').length, flatten(fixture.boot.ui.tree).length);
-  assert(requests.some((request) => request.method === 'ui/initialize'));
-  assert(requests.some((request) => request.method === 'ui/update-model-context'));
-  [...document.querySelectorAll('button')].find((button) => button.textContent === 'Mobile').click();
-  await waitFor(() => document.querySelector('.preview-stage.mobile'), 'mobile width');
-  const previous = frame.getAttribute('srcdoc');
+  await renderer.update(source, { theme: fixture.boot.ui.theme });
+  await waitFor(() => previews.length === 1 && !state.busy, 'native preview and assets');
+  const previous = previews[0];
+  assert.match(previous, /data:text\/css;base64,/);
+  assert.match(previous, /data:image\/svg\+xml;base64,/);
+  assert.doesNotMatch(previous, /mcp-asset:[a-f0-9]{64}/);
+  for (const part of fixture.preview.ui.html.split(/mcp-asset:[a-f0-9]{64}/g)) {
+    assert.ok(previous.includes(part), 'The native Drupal markup must survive asset materialization.');
+  }
+  const image = Object.entries(fixture.preview.ui.assets).find(([, asset]) => asset.mime === 'image/svg+xml');
+  assert.ok(previous.includes('data:image/svg+xml;base64,' + fixture.bytes[image[0]]), 'Use the actual native image bytes.');
+  assert.ok(requests.some(({ name }) => name.endsWith('_start')));
+  assert.ok(requests.some(({ name }) => name.endsWith('_asset')));
+  assert.equal(contexts.length, 1);
+  assert.equal(flatten(state.tree).length, flatten(tree).length);
+
   rejectPreview = true;
-  const changed = updateProp(fixture.boot.ui.tree, [0], 'query', 'Coffee');
-  [...document.querySelectorAll('button')].find((button) => button.textContent === 'OpenUI source').click();
-  await waitFor(() => document.querySelector('.source-dialog textarea'), 'source editor');
-  const textarea = document.querySelector('.source-dialog textarea');
-  Object.getOwnPropertyDescriptor(dom.window.HTMLTextAreaElement.prototype, 'value').set.call(textarea, toProgram(changed, library));
-  textarea.dispatchEvent(new dom.window.Event('input', { bubbles: true }));
-  textarea.dispatchEvent(new dom.window.Event('change', { bubbles: true }));
-  [...document.querySelectorAll('button')].find((button) => button.textContent === 'Preview composition').click();
-  await waitFor(() => document.querySelector('[role="alert"]')?.textContent.includes('Rejected composition'), 'failed server preview');
-  assert.equal(frame.getAttribute('srcdoc'), previous, 'Keep the last valid preview on errors.');
-  assert(requests.filter((request) => request.method === 'tools/call').every((request) => /component_composer_(preview|asset)$/.test(request.params.name)));
-  assert.equal(errors.length, 0, errors.map((error) => error.message).join('\n'));
-  assert.equal(maximumActiveCalls, 1, 'Tool calls must share the MCP session sequentially.');
-  console.log('PASS: official OpenUI parser, SDK handshake, serialized calls and error recovery, local assets, nested components, widths and last-valid-preview behavior.');
-} finally { dom.window.close(); }
+  const changed = updateProp(tree, [0], 'query', 'Coffee');
+  renderer.edit(changed);
+  await waitFor(() => state.error.includes('Rejected composition') && !state.busy, 'rejected native preview');
+  assert.equal(previews.length, 1, 'Keep the last valid preview on errors.');
+  assert.equal(previews.at(-1), previous);
+  assert.equal(contexts.length, 1, 'A rejected preview must not update model context.');
+
+  rejectPreview = false;
+  renderer.edit(changed);
+  await waitFor(() => previews.length === 2 && !state.busy, 'recovery after rejected preview');
+  assert.equal(state.error, '');
+  assert.equal(state.tree[0].props.query, 'Coffee');
+  assert.equal(contexts.length, 2);
+  assert.equal(maximumActiveCalls, 1, 'Native render and asset calls must share the MCP session sequentially.');
+  console.log('PASS: shared renderer, legacy library round-trip, MCP transport, serialized host calls, native HTML/assets and last-valid-preview error recovery.');
+} finally { renderer.dispose(); }

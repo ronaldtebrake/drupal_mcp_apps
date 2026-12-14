@@ -1,0 +1,13 @@
+.openui-example-panel {
+  box-sizing: border-box;
+  margin: 1rem;
+  padding: clamp(1.25rem, 3vw, 2rem);
+  border: 1px solid #cbd5e1;
+  border-radius: 1rem;
+  color: #172335;
+  background: #fff;
+  font-family: system-ui, sans-serif;
+}
+.openui-example-panel--accent { background: #f0f7ff; border-color: #b7cde8; }
+.openui-example-panel h2 { margin: 0 0 1rem; font-size: 1.5rem; line-height: 1.3; }
+.openui-example-panel__content { display: grid; gap: 1rem; }

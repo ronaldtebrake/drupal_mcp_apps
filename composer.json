@@ -1,22 +1,23 @@
 {
   "name": "drupal/mcp_apps",
-  "description": "Reusable Drupal MCP Apps resources with optional OpenUI component composition.",
+  "description": "Shared Drupal MCP Apps infrastructure with Commerce and OpenUI examples.",
   "type": "drupal-module",
   "license": "GPL-2.0-or-later",
   "require": {
     "php": ">=8.3",
     "drupal/core": "^11.4",
-    "drupal/mcp_server": "dev-2.x#53e08bccf3722c08d17e192c0607e14bd1447e27",
+    "drupal/mcp_server": "dev-2.x#e624631e2b1ce5f214878eaeb94f49c72ebd8bc6",
     "mcp/sdk": "^0.8.1",
-    "drupal/tool": "dev-1.0.x#4c5809cd3d7c8dba0d71a55729a29c4695dca595",
-    "drupal/mcp_server_tool_bridge": "dev-1.x#38aebe6431a48b33471adfeb909038af427007ca",
+    "drupal/tool": "dev-1.0.x#b067931dbc6e1e0e1bb4ff4d1903312ab5d4de82",
+    "drupal/mcp_server_tool_bridge": "dev-1.x#31d7f4fac7bbc9a8de5afff94f96e75d871c3a86",
     "drupal/mcp_server_oauth-mcp_server_oauth": "^1.0@alpha",
     "drupal/simple_oauth": "^6.1",
     "e0ipso/simple_oauth_21": "^1.13",
     "cweagans/composer-patches": "^2.0"
   },
   "suggest": {
-    "drupal/commerce": "Commerce 3.3+ for the optional shopping demo and its tests."
+    "drupal/commerce": "Commerce 3.3+ for the optional shopping demo and its tests.",
+    "drupal/openui": "Standalone native Drupal OpenUI renderer, required by the Commerce and OpenUI examples."
   },
   "extra": {
     "patches": {
@@ -24,7 +25,7 @@
         {
           "description": "MCP Apps contribution: drupal/mcp_server MR !89",
           "url": "https://git.drupalcode.org/api/v4/projects/197156/merge_requests/89/raw_diffs",
-          "sha256": "00d09ded39790600357a2b5901bc03e201cf7767e3d62a46c1c74d36ea011b36",
+          "sha256": "56306031e7162da7cf9652d5ca6b86adebb3cfc6c90035dc7a65623e28b4a0f7",
           "depth": 1
         }
       ],
@@ -32,7 +33,7 @@
         {
           "description": "MCP Apps contribution: drupal/tool MR !206",
           "url": "https://git.drupalcode.org/api/v4/projects/188284/merge_requests/206/raw_diffs",
-          "sha256": "0aca91f91abef52377c6be1afa85a820efb4eda9702d8036d3bac4823af6f95e",
+          "sha256": "6b7f6e519ca75d544d454a7bd6ec79c161438a983007fb8543f39a5929bf8de1",
           "depth": 1
         }
       ],
@@ -40,7 +41,7 @@
         {
           "description": "MCP Apps contribution: drupal/mcp_server_tool_bridge MR !28",
           "url": "https://git.drupalcode.org/api/v4/projects/216267/merge_requests/28/raw_diffs",
-          "sha256": "98603c761a5e5157db8bbb3f2c606d56d6df1e5731cf2cafc609f21aa2f2e25c",
+          "sha256": "1ab06dc96809d2c12adade1abf0b90a62b1d6e7e122eb63880fd1d1e4f09d7f7",
           "depth": 1
         }
       ]

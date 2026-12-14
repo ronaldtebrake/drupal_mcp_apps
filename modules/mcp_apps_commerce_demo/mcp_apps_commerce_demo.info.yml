@@ -4,7 +4,8 @@ description: 'A shared Drupal shopping interface and MCP App using Commerce and 
 package: MCP
 core_version_requirement: ^11.4
 dependencies:
-  - mcp_apps:mcp_apps_openui
+  - mcp_apps:mcp_apps
+  - openui:openui_mcp
   - commerce:commerce_product
   - commerce:commerce_cart
   - commerce:commerce_checkout

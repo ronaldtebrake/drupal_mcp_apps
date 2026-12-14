@@ -1,17 +1,83 @@
+diff --git a/docs/developers/creating-a-tool.md b/docs/developers/creating-a-tool.md
+index 073f22c5a67b1134eee29401f153e2bff53bc96a..b2974bf1f82c7587aa31baf9b2fed1db8e8b7410 100644
+--- a/docs/developers/creating-a-tool.md
++++ b/docs/developers/creating-a-tool.md
+@@ -80,6 +80,7 @@ final class GreetingTool extends ToolBase {
+ | `input_definitions` | no | Inputs the tool accepts. See [Input and output definitions](input-output-definitions.md). |
+ | `input_definition_refiners` | no | Config for dynamically refining inputs. Requires the class to implement `InputDefinitionRefinerInterface`. |
+ | `output_definitions` | no | Outputs the tool returns. |
++| `meta` | no | Metadata keyed by consumer; each consumer reads only its own entry. Defaults to `[]`. |
+ | `deriver` | no | A deriver class, to produce many tools from one definition. |
+ | `forms` | no | Form class overrides keyed by operation. Defaults are provided for `configure` and `execute`. |
+ | `icon` | no | An icon representing the tool, as a core Icon API full icon ID (`pack_id:icon_id`). See below. |
+@@ -106,6 +107,28 @@ back to the operation icon for tools that declare no icon of their own, and othe
+ UIs may reuse the pack the same way. The fallback is presentation-only: it never
+ appears on the definition, so machine consumers see exactly what the tool declared.
+ 
++### Consumer metadata
++
++Definition and result metadata are keyed by consumer, for example
++`meta: ['mcp' => ['ui' => ['resourceUri' => 'ui://example/media-picker']]]`.
++Each consumer reads only its own entry; MCP key rules apply inside `mcp`.
++Tool API stores metadata unchanged, without validation or
++`ToolOutputTransformEvent`. Values must be JSON-encodable scalars, nulls,
++and arrays. Put entities in typed outputs so output transforms can convert
++them to handles. `ToolDefinition::setMeta()` replaces the whole map; `[]`
++clears it. `getMeta()` returns the map on definitions and results.
++
++Both result factories accept optional metadata:
++
++```php
++ExecutableResult::success($message, $outputValues, meta: ['example' => ['label' => 'Preview']]);
++ExecutableResult::failure($message, meta: ['example' => ['retryable' => FALSE]]);
++```
++
++Implementations and decorators of `ToolResultInterface` must implement
++`getMeta(): array`, returning `[]` when unused. This is an intentional
++interface change before 1.0.0-rc1.
++
+ ## Operations
+ 
+ The `operation` describes the nature of the tool. It drives whether the tool modifies
+diff --git a/docs/usage/drush.md b/docs/usage/drush.md
+index f4390e3646e4a33b1c12087851554b0c823f63ff..975525b744d8d1ac30eddb5199e83be00f2a75b1 100644
+--- a/docs/usage/drush.md
++++ b/docs/usage/drush.md
+@@ -37,7 +37,7 @@ drush tool:list --unmet=only
+ The `json` format prints one document: a list with one summary per tool, or
+ `[]` when nothing matches. Each summary carries the same fields as
+ `tool:info --format=json` minus the permission and the input and output
+-definitions and schemas:
++definitions, schemas, and consumer metadata:
+ 
+ ```json
+ [
+@@ -101,7 +101,8 @@ Options:
+ The `json` format is useful for feeding a tool definition into other tooling.
+ It carries the tool's JSON Schema as `input_schema` and `output_schema`, its
+ declared permission as `permission` (`null` when it declares none), and its
+-requirement status as `requirements`:
++requirement status as `requirements`. Consumer metadata is included as
++`meta`, with an empty map encoded as `{}`:
+ 
+ ```json
+ "requirements": {"met": false, "message": "Test API key is not configured."}
 diff --git a/src/Attribute/Tool.php b/src/Attribute/Tool.php
-index c6ed2a4ae032f2ec7e1466b68cc392a4b4887f13..bed894510d795f1fb3619d5114a349d036509ec3 100644
+index c6ed2a4ae032f2ec7e1466b68cc392a4b4887f13..5fd5ea77bba43d68ddc2c47536a1a2e413d39fbb 100644
 --- a/src/Attribute/Tool.php
 +++ b/src/Attribute/Tool.php
-@@ -62,6 +62,8 @@ final class Tool extends Plugin {
+@@ -62,6 +62,10 @@ final class Tool extends Plugin {
     *   overrides can impose additional restrictions. NULL or an empty string
     *   means no declared permission, so the tool must override checkAccess()
     *   to grant access. Input validation still applies in either case.
 +   * @param array<string, mixed> $meta
-+   *   Optional metadata, separate from input and output definitions.
++   *   Optional metadata keyed by consumer (e.g. mcp). Each consumer reads
++   *   only its own entry. Stored unchanged, separate from typed definitions;
++   *   values must be JSON-encodable scalars, NULL, and arrays.
     */
    public function __construct(
      public readonly string $id,
-@@ -76,6 +78,7 @@ final class Tool extends Plugin {
+@@ -76,6 +80,7 @@ final class Tool extends Plugin {
      public readonly ?array $forms = [],
      public readonly ?string $icon = NULL,
      public readonly ?string $permission = NULL,
@@ -19,25 +85,42 @@ index c6ed2a4ae032f2ec7e1466b68cc392a4b4887f13..bed894510d795f1fb3619d5114a349d0
    ) {}
  
    /**
+diff --git a/src/Drush/Commands/ToolInfoCommand.php b/src/Drush/Commands/ToolInfoCommand.php
+index 3b89ab18eefea2c2e9a4290e41cb9f2af4599a3f..ac730a896c7a431995ba49682d7a4f3fb78db380 100644
+--- a/src/Drush/Commands/ToolInfoCommand.php
++++ b/src/Drush/Commands/ToolInfoCommand.php
+@@ -258,6 +258,7 @@ final class ToolInfoCommand extends DrushCommands {
+   private function outputInfoAsJson(string $tool_id, ToolDefinition $definition, RequirementStatus $requirements, ?array $schemas): void {
+     $data = $this->buildToolSummary($tool_id, $definition, $requirements);
+     $data['permission'] = $definition->getPermission();
++    $data['meta'] = $definition->getMeta() ?: new \ArrayObject();
+ 
+     $inputDefinitions = $definition->getInputDefinitions(TRUE);
+     $inputs = [];
 diff --git a/src/ExecutableResult.php b/src/ExecutableResult.php
-index bf87a590c7d64a7f8daccf3651807388807caee0..32af58f3cce29d2fa0ed63d85c84bb50a21d27e9 100644
+index a8a06905040006b457da429b83be1db8c860bc19..be743dabe909a440f9aed589eaacab6f39c96cf5 100644
 --- a/src/ExecutableResult.php
 +++ b/src/ExecutableResult.php
-@@ -29,16 +29,26 @@ final readonly class ExecutableResult implements ToolResultInterface {
-    *   Input so a caller that constructs a failure directly, without
-    *   thinking about categorization, keeps the schema-attached behavior
-    *   that existed before #3582993 introduced this parameter.
+@@ -39,6 +39,11 @@ final readonly class ExecutableResult implements ToolResultInterface {
+    * @param \Symfony\Component\Validator\ConstraintViolationListInterface|null $violations
+    *   The violations behind an input failure, each carrying the input's
+    *   name on its property path (#3583085). NULL when there are none.
 +   * @param array<string, mixed> $meta
-+   *   Optional metadata, separate from output context values.
++   *   Optional metadata keyed by consumer (e.g. mcp). Each consumer reads
++   *   only its own entry. Stored unchanged, without output validation or
++   *   ToolOutputTransformEvent; values must be JSON-encodable scalars,
++   *   NULL, and arrays.
     */
    public function __construct(
      private bool $success,
-     private TranslatableMarkup $message,
+@@ -46,11 +51,19 @@ final readonly class ExecutableResult implements ToolResultInterface {
      ?array $contextValues = [],
      private FailureCategory $failureCategory = FailureCategory::Input,
+     ?ConstraintViolationListInterface $violations = NULL,
 +    private array $meta = [],
    ) {
      $this->contextValues = $contextValues ?? [];
+     $this->violations = $violations ?? new ConstraintViolationList();
    }
  
 +  /**
@@ -50,12 +133,15 @@ index bf87a590c7d64a7f8daccf3651807388807caee0..32af58f3cce29d2fa0ed63d85c84bb50
    /**
     * Indicates if the operation was successful.
     *
-@@ -83,11 +93,13 @@ final readonly class ExecutableResult implements ToolResultInterface {
+@@ -102,11 +115,16 @@ final readonly class ExecutableResult implements ToolResultInterface {
     *   A message or description.
     * @param ?array $context_values
     *   Optional array of values keyed by context name.
 +   * @param array<string, mixed> $meta
-+   *   Optional metadata, separate from output context values.
++   *   Optional metadata keyed by consumer (e.g. mcp). Each consumer reads
++   *   only its own entry. Stored unchanged, without output validation or
++   *   ToolOutputTransformEvent; values must be JSON-encodable scalars,
++   *   NULL, and arrays.
     *
     * @return static
     */
@@ -66,27 +152,30 @@ index bf87a590c7d64a7f8daccf3651807388807caee0..32af58f3cce29d2fa0ed63d85c84bb50
    }
  
    /**
-@@ -99,11 +111,13 @@ final readonly class ExecutableResult implements ToolResultInterface {
-    *   Optional array of values keyed by context name.
-    * @param \Drupal\tool\FailureCategory $category
+@@ -120,11 +138,16 @@ final readonly class ExecutableResult implements ToolResultInterface {
     *   The failure category. See the constructor for the default.
+    * @param \Symfony\Component\Validator\ConstraintViolationListInterface|null $violations
+    *   The violations behind an input failure, if any.
 +   * @param array<string, mixed> $meta
-+   *   Optional metadata, separate from output context values.
++   *   Optional metadata keyed by consumer (e.g. mcp). Each consumer reads
++   *   only its own entry. Stored unchanged, without output validation or
++   *   ToolOutputTransformEvent; values must be JSON-encodable scalars,
++   *   NULL, and arrays.
     *
     * @return static
     */
--  public static function failure(TranslatableMarkup $message, ?array $context_values = [], FailureCategory $category = FailureCategory::Input): static {
--    return new self(FALSE, $message, $context_values, $category);
-+  public static function failure(TranslatableMarkup $message, ?array $context_values = [], FailureCategory $category = FailureCategory::Input, array $meta = []): static {
-+    return new self(FALSE, $message, $context_values, $category, $meta);
+-  public static function failure(TranslatableMarkup $message, ?array $context_values = [], FailureCategory $category = FailureCategory::Input, ?ConstraintViolationListInterface $violations = NULL): static {
+-    return new self(FALSE, $message, $context_values, $category, $violations);
++  public static function failure(TranslatableMarkup $message, ?array $context_values = [], FailureCategory $category = FailureCategory::Input, ?ConstraintViolationListInterface $violations = NULL, array $meta = []): static {
++    return new self(FALSE, $message, $context_values, $category, $violations, $meta);
    }
  
  }
 diff --git a/src/FormattedExecutableResult.php b/src/FormattedExecutableResult.php
-index 71ab136a2bd7f1da00e88b50f00099295763c746..2e47b98dd0d08f2b6f83373f8a1bd0c245bee528 100644
+index da6f8b685809912f6ef243406e0d8a6f9bd86ebe..030f148778d01d65b3c7382e7b79c64fdb8107c1 100644
 --- a/src/FormattedExecutableResult.php
 +++ b/src/FormattedExecutableResult.php
-@@ -31,6 +31,13 @@ final readonly class FormattedExecutableResult implements FormattedToolResultInt
+@@ -32,6 +32,13 @@ final readonly class FormattedExecutableResult implements FormattedToolResultInt
    ) {
    }
  
@@ -101,27 +190,29 @@ index 71ab136a2bd7f1da00e88b50f00099295763c746..2e47b98dd0d08f2b6f83373f8a1bd0c2
     * Indicates if the operation was successful.
     *
 diff --git a/src/Tool/ToolDefinition.php b/src/Tool/ToolDefinition.php
-index bb08511947bc6e206182445a8571157ddcf4f8c8..4a98480b63caa35a2b18f5cbe5030e93c4a50369 100644
+index 96037a2f06b7fde0bbb0599a5f1335ff968c4798..b660570ad9d65ce55d33f1b26ac0a4cf86245621 100644
 --- a/src/Tool/ToolDefinition.php
 +++ b/src/Tool/ToolDefinition.php
-@@ -71,6 +71,11 @@ class ToolDefinition extends PluginDefinition implements DerivablePluginDefiniti
+@@ -72,6 +72,13 @@ class ToolDefinition extends PluginDefinition implements DerivablePluginDefiniti
     */
    protected bool $destructive = FALSE;
  
 +  /**
-+   * Metadata separate from input and output definitions.
++   * Metadata keyed by consumer; each consumer reads only its own entry.
++   *
++   * Stored unchanged; values must be JSON-encodable scalars, NULL, and arrays.
 +   */
 +  protected array $meta = [];
 +
    /**
     * Input definition refiners configuration for dynamic input refinement.
     *
-@@ -141,6 +146,21 @@ class ToolDefinition extends PluginDefinition implements DerivablePluginDefiniti
+@@ -151,6 +158,21 @@ class ToolDefinition extends PluginDefinition implements DerivablePluginDefiniti
      }
    }
  
 +  /**
-+   * Gets metadata separate from input and output definitions.
++   * Gets metadata keyed by consumer, separate from typed definitions.
 +   */
 +  public function getMeta(): array {
 +    return $this->meta;
@@ -139,15 +230,18 @@ index bb08511947bc6e206182445a8571157ddcf4f8c8..4a98480b63caa35a2b18f5cbe5030e93
     * Gets any arbitrary property.
     *
 diff --git a/src/ToolResultInterface.php b/src/ToolResultInterface.php
-index 845d25f783f8db24073f3f9089a74c4a92ab0028..407391d00a5c7fa631ba23e43dee4e6298e842eb 100644
+index c0d662865f9c1b071c3d2dab5b957a2ac192cb37..9c76439a6fe7f67f14c2cde601aa51441285a1be 100644
 --- a/src/ToolResultInterface.php
 +++ b/src/ToolResultInterface.php
-@@ -13,6 +13,11 @@ use Drupal\Core\StringTranslation\TranslatableMarkup;
+@@ -14,6 +14,14 @@ use Symfony\Component\Validator\ConstraintViolationListInterface;
   */
  interface ToolResultInterface {
  
 +  /**
-+   * Gets metadata separate from output context values.
++   * Gets metadata keyed by consumer; each consumer reads only its own entry.
++   *
++   * Values are JSON-encodable scalars, NULL, and arrays, separate from
++   * output context values and their validation and transforms.
 +   */
 +  public function getMeta(): array;
 +
@@ -155,19 +249,73 @@ index 845d25f783f8db24073f3f9089a74c4a92ab0028..407391d00a5c7fa631ba23e43dee4e62
     * Indicates if the operation was successful.
     *
 diff --git a/tests/modules/tool_test/src/Plugin/tool/Tool/GreetingTool.php b/tests/modules/tool_test/src/Plugin/tool/Tool/GreetingTool.php
-index 50f880bcf33ec57bf5841367c15ca01234bf3593..662918bffe93fcbe6d5741c7db1c6edcaf178ba3 100644
+index 50f880bcf33ec57bf5841367c15ca01234bf3593..d9038b6d2844e9a8dce67b38c75ac44dcce9d3c7 100644
 --- a/tests/modules/tool_test/src/Plugin/tool/Tool/GreetingTool.php
 +++ b/tests/modules/tool_test/src/Plugin/tool/Tool/GreetingTool.php
 @@ -44,6 +44,7 @@ use Drupal\tool\TypedData\OutputDefinition;
        description: new TranslatableMarkup('The generated greeting message.'),
      ),
    ],
-+  meta: ['ui' => ['resourceUri' => 'ui://test/greeting'], 'test/custom' => 7],
++  meta: ['mcp' => ['ui' => ['resourceUri' => 'ui://test/greeting']], 'example' => ['label' => 'Greeting']],
  )]
  final class GreetingTool extends ToolBase {
  
+@@ -58,6 +59,7 @@ final class GreetingTool extends ToolBase {
+     return ExecutableResult::success(
+       new TranslatableMarkup('Greeting generated.'),
+       ['message' => $message],
++      meta: ['mcp' => ['test/presentation' => ['image' => 'preview']], 'example' => ['value' => NULL]],
+     );
+   }
+ 
+diff --git a/tests/src/Kernel/Drush/ToolInfoCommandTest.php b/tests/src/Kernel/Drush/ToolInfoCommandTest.php
+index af4d22de56a4bd38caf46b7f3f829d05f028b59a..befd75372af3cc0b3fc65a19a1dcde85cc66dd2c 100644
+--- a/tests/src/Kernel/Drush/ToolInfoCommandTest.php
++++ b/tests/src/Kernel/Drush/ToolInfoCommandTest.php
+@@ -68,6 +68,7 @@ class ToolInfoCommandTest extends DrushCommandTestBase {
+     // JSON keeps inputs and outputs as maps when there are none.
+     $command->toolInfo('no_requirements_tool', ['format' => 'json']);
+     $content = $output->fetch();
++    $this->assertStringContainsString('"meta":{}', $content);
+     $this->assertStringContainsString('"inputs":{}', $content);
+     $this->assertStringContainsString('"outputs":{}', $content);
+     $this->assertStringContainsString('"output_schema":{}', $content);
+@@ -100,6 +101,10 @@ class ToolInfoCommandTest extends DrushCommandTestBase {
+     // Output definitions.
+     $this->assertStringContainsString('Output Definitions:', $content);
+     $this->assertStringContainsString('message', $content);
++
++    $command->toolInfo('greeting_tool', ['format' => 'json']);
++    $data = Json::decode($output->fetch());
++    $this->assertSame(['mcp' => ['ui' => ['resourceUri' => 'ui://test/greeting']], 'example' => ['label' => 'Greeting']], $data['meta']);
+   }
+ 
+   /**
+diff --git a/tests/src/Kernel/Tool/ToolBaseTest.php b/tests/src/Kernel/Tool/ToolBaseTest.php
+index 5a7d14f5c5888df8b109f8039290d6a27ce1071d..13d8351c58c2e30004937ec87d6f931dcd20cf46 100644
+--- a/tests/src/Kernel/Tool/ToolBaseTest.php
++++ b/tests/src/Kernel/Tool/ToolBaseTest.php
+@@ -377,6 +377,18 @@ class ToolBaseTest extends KernelTestBase {
+     $this->assertNotInstanceOf(ExecutableInterface::class, $tool);
+   }
+ 
++  /**
++   * Tests execution preserves consumer metadata in the formatted result.
++   */
++  public function testResultMetadata(): void {
++    $tool = $this->toolManager->createInstance('greeting_tool');
++    $tool->setInputValue('name', 'Drupal');
++    $tool->execute();
++
++    $this->assertSame(['mcp' => ['test/presentation' => ['image' => 'preview']], 'example' => ['value' => NULL]], $tool->getFormattedResult()->getMeta());
++    $this->assertSame(['message' => 'Hello, Drupal!'], $tool->getFormattedResult()->getContextValues());
++  }
++
+   /**
+    * Tests that getResult() throws an exception when called before execute().
+    *
 diff --git a/tests/src/Kernel/Tool/ToolDefinitionTest.php b/tests/src/Kernel/Tool/ToolDefinitionTest.php
-index a7c2692211f78e493519f9054488731596983062..8bbe3c1df0991119ece15fba1b533ba666a041c7 100644
+index a7c2692211f78e493519f9054488731596983062..e299963151534f5b9eb7a5ee56356d58b03a4436 100644
 --- a/tests/src/Kernel/Tool/ToolDefinitionTest.php
 +++ b/tests/src/Kernel/Tool/ToolDefinitionTest.php
 @@ -51,4 +51,26 @@ class ToolDefinitionTest extends KernelTestBase {
@@ -180,7 +328,7 @@ index a7c2692211f78e493519f9054488731596983062..8bbe3c1df0991119ece15fba1b533ba6
 +  public function testMetadata(): void {
 +    $definition = $this->container->get('plugin.manager.tool')->getDefinition('greeting_tool');
 +    $this->assertInstanceOf(ToolDefinition::class, $definition);
-+    $meta = ['ui' => ['resourceUri' => 'ui://test/greeting'], 'test/custom' => 7];
++    $meta = ['mcp' => ['ui' => ['resourceUri' => 'ui://test/greeting']], 'example' => ['label' => 'Greeting']];
 +    $this->assertSame($meta, $definition->getMeta());
 +    $this->assertSame(['name', 'greeting'], array_keys($definition->getInputDefinitions()));
 +    $this->assertSame(['message'], array_keys($definition->getOutputDefinitions()));
@@ -188,7 +336,7 @@ index a7c2692211f78e493519f9054488731596983062..8bbe3c1df0991119ece15fba1b533ba6
 +
 +    $derivative = clone $definition;
 +    $this->assertSame($meta, $derivative->getMeta());
-+    $replacement = ['test/custom' => 'replacement'];
++    $replacement = ['example' => ['label' => 'Replacement']];
 +    $this->assertSame($derivative, $derivative->setMeta($replacement));
 +    $this->assertSame($replacement, $derivative->getMeta());
 +    $derivative->setMeta([]);
@@ -198,7 +346,7 @@ index a7c2692211f78e493519f9054488731596983062..8bbe3c1df0991119ece15fba1b533ba6
 +
  }
 diff --git a/tests/src/Unit/ExecutableResultTest.php b/tests/src/Unit/ExecutableResultTest.php
-index c6ffda334c773bdd70ed759a40be6b002e31af23..70efda178cd0addabb435e4f2ec8bf39ac146b1b 100644
+index c6ffda334c773bdd70ed759a40be6b002e31af23..bf5b9e92b942597f116b00adfa1d6a1fb5555293 100644
 --- a/tests/src/Unit/ExecutableResultTest.php
 +++ b/tests/src/Unit/ExecutableResultTest.php
 @@ -8,6 +8,7 @@ use Drupal\Core\StringTranslation\TranslatableMarkup;
@@ -220,7 +368,7 @@ index c6ffda334c773bdd70ed759a40be6b002e31af23..70efda178cd0addabb435e4f2ec8bf39
 +    $message = new TranslatableMarkup('Done.');
 +    $values = ['result' => 'original'];
 +    $transformed = ['result' => 'formatted'];
-+    $meta = ['test/presentation' => ['image' => 'preview']];
++    $meta = ['mcp' => ['test/presentation' => ['image' => 'preview']], 'example' => ['value' => NULL]];
 +    $results = [
 +      new ExecutableResult(TRUE, $message, $values, meta: $meta),
 +      ExecutableResult::success($message, $values, meta: $meta),

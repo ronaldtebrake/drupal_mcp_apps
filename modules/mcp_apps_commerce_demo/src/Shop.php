@@ -7,8 +7,8 @@ namespace Drupal\mcp_apps_commerce_demo;
 use Drupal\Component\Plugin\PluginManagerInterface;
 use Drupal\Core\Config\ConfigFactoryInterface;
 use Drupal\Core\Url;
-use Drupal\mcp_apps_openui\Composer;
-use Drupal\mcp_apps_openui\ComposerSessions;
+use Drupal\openui\Composer;
+use Drupal\openui\ComposerSessions;
 
 /**
  * Maps reusable Commerce tools to a shared native SDC shopping interface.

@@ -1,0 +1,261 @@
+/* Only the isolated OpenUI preview loads this library. Drupal supplies the
+   cards, translated labels, responsive images, fields and canonical links. */
+@font-face {
+  font-family: UmamiDisplay;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url(../dist/fraunces.woff2) format("woff2");
+}
+@font-face {
+  font-family: UmamiText;
+  font-weight: 100 1000;
+  font-display: swap;
+  src: url(../dist/dm.woff2) format("woff2");
+}
+
+main:has(> [data-openui-region] .node--type-recipe.umami-card) {
+  --umami-ink: #153b32;
+  --umami-muted: #52695e;
+  --umami-paper: #faf8f0;
+  --umami-rule: #dce1d4;
+  --umami-accent: #ae391e;
+  --umami-space: clamp(.875rem, 2.7vw, 1.375rem);
+  background: white;
+  padding: .25rem .25rem .5rem;
+  font: 500 .9375rem/1.45 UmamiText, system-ui, sans-serif;
+  color: var(--umami-ink);
+
+  & ::selection {
+    color: var(--umami-ink);
+    background: #f7d8a8;
+  }
+  .layout--twocol {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+  }
+  .layout--twocol > .layout__region {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  .layout--twocol > .layout__region > .field {
+    margin-inline: 1rem;
+  }
+  .layout--twocol > .layout__region > .field:where(:first-of-type) {
+    margin-top: .75rem;
+  }
+  .layout--twocol > .layout__region > .field:where(:last-child) {
+    margin-bottom: 1rem;
+  }
+  .layout--twocol > .layout__region > .field + .umami-card {
+    margin-top: .75rem;
+  }
+
+  @media (min-width: 33rem) {
+    /* Keep both footers still when a shorter title replaces a two-line one. */
+    .node--type-recipe .umami-card__title {
+      box-sizing: content-box;
+      min-block-size: 2lh;
+    }
+    .layout--twocol {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      row-gap: 0;
+    }
+    .layout--twocol > .layout__region--second {
+      grid-column: 2;
+    }
+    /* Share the card row and the five optional field rows. Different title
+       lengths, wrapping and font swaps cannot displace the neighboring card. */
+    @supports (grid-template-rows: subgrid) {
+      .layout--twocol:not(:has(> .layout__region > :nth-child(7))) > .layout__region {
+        display: grid;
+        grid-template-rows: subgrid;
+        grid-row: 1 / span 6;
+      }
+      .layout--twocol:not(:has(> .layout__region > :nth-child(7))) > .layout__region > .umami-card:last-child {
+        grid-row: 6;
+      }
+    }
+  }
+
+  .node--type-recipe.umami-card {
+    min-width: 0;
+    padding: 0;
+    border: 1px solid var(--umami-rule);
+    border-radius: 1rem;
+    background: var(--umami-paper);
+    overflow: clip;
+  }
+  .node--type-recipe .umami-card__wrapper {
+    grid-template-columns: minmax(0, 1fr) fit-content(55%);
+    grid-template-rows: auto 1fr auto;
+    position: relative;
+    gap: 0;
+    align-items: center;
+  }
+  .node--type-recipe .umami-card__content {
+    display: contents;
+  }
+  .umami-card__content > .field--name-field-media-image {
+    grid-area: 1 / 1 / 2 / -1;
+    overflow: clip;
+  }
+  .node--type-recipe.umami-card img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1.97;
+    object-fit: cover;
+  }
+  .node--type-recipe .umami-card__title {
+    grid-area: 2 / 1 / 3 / -1;
+    align-self: start;
+    padding: var(--umami-space);
+    margin: 0;
+    color: var(--umami-ink);
+    font: 560 clamp(1.35rem, 3.55vw, 1.9rem)/1.13 UmamiDisplay, Georgia, serif;
+    letter-spacing: -.025em;
+    text-wrap: balance;
+    overflow-wrap: anywhere;
+  }
+  .node--type-recipe .umami-card__label-items {
+    grid-area: 3 / 1;
+    display: flex;
+    gap: 0 .28rem;
+    margin: 0 0 .75rem var(--umami-space);
+    color: var(--umami-muted);
+    font: 500 .875rem/1.4 UmamiText, system-ui, sans-serif;
+  }
+  .umami-card__label-items .field__label {
+    font-weight: 500;
+    margin: 0;
+    padding: 0;
+  }
+  .umami-card__label-items .field__item {
+    color: var(--umami-ink);
+    font-weight: 700;
+  }
+  .node--type-recipe .umami-card__read-more {
+    grid-area: 3 / 2;
+    min-height: 2.75rem;
+    display: inline-flex;
+    align-items: center;
+    justify-self: end;
+    margin: 0 var(--umami-space) .75rem .5rem;
+    color: var(--umami-accent);
+    font: 700 .9rem/1.35 UmamiText, system-ui, sans-serif;
+    text-transform: none;
+    border: 0;
+    text-underline-offset: .24em;
+  }
+  .umami-card__read-more .read-more__icon path:last-child {
+    fill: currentColor;
+  }
+  .umami-card__read-more:is(:hover, :focus-visible) {
+    text-decoration: underline;
+  }
+  .umami-card__read-more:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
+    border-radius: .2rem;
+  }
+
+  /* The optional second region can be inserted independently of the cards. */
+  .layout--twocol > .layout__region > .field--name-field-ingredients {
+    margin: 0;
+    padding: 0 var(--umami-space) .5rem;
+    background: transparent;
+    align-self: start;
+  }
+  .field--name-field-ingredients > .field__label {
+    margin: .75rem 0 .15rem;
+    padding: 0 0 .5rem;
+    border-color: var(--umami-rule);
+    color: var(--umami-ink);
+    font: 560 1.35rem/1.2 UmamiDisplay, Georgia, serif;
+  }
+  .field--name-field-ingredients .field__item {
+    display: flex;
+    align-items: baseline;
+    gap: .75rem;
+    margin: 0;
+    padding: .16rem 0;
+    border-bottom: 1px solid var(--umami-rule);
+    font-size: .9375rem;
+  }
+  .field--name-field-ingredients .field__item::before {
+    content: "";
+    flex: 0 0 .34rem;
+    height: .34rem;
+    border-radius: 50%;
+    align-self: flex-start;
+    margin-top: .53em;
+    background-color: var(--umami-accent);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .layout__region[data-openui-slot] .node--type-recipe.umami-card {
+      animation: umami-reveal .22s ease-out;
+    }
+    .field--name-field-ingredients {
+      animation: umami-reveal .32s cubic-bezier(.16, 1, .3, 1);
+    }
+  }
+
+  /* When stacked, pair each list with its card, even across update regions. */
+  @media (width < 33rem) {
+    &:has(> [data-openui-region="0"] .umami-card):has(> [data-openui-region="1"]:last-child .field--name-field-ingredients) {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+
+      > [data-openui-region] > .layout--twocol {
+        display: contents;
+      }
+      > [data-openui-region="0"] > .layout--twocol > .layout__region--second {
+        grid-row: 3;
+        margin-top: 1rem;
+      }
+    }
+  }
+
+  .umami-shortlist {
+    display: grid;
+    place-items: center;
+    position: absolute;
+    inset-block-start: .75rem;
+    inset-inline-end: .75rem;
+    width: 2.75rem;
+    height: 2.75rem;
+    padding: 0;
+    background: var(--umami-paper);
+    color: var(--umami-ink);
+    border: 0;
+    border-radius: 50%;
+    box-shadow: 0 2px 6px #153b3226;
+    cursor: pointer;
+  }
+  .umami-shortlist svg {
+    width: 1.4rem;
+    height: 1.4rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linejoin: round;
+  }
+  .umami-shortlist:hover {
+    color: var(--umami-accent);
+  }
+  .umami-shortlist[aria-pressed="true"] {
+    background: var(--umami-accent);
+    color: white;
+  }
+  .umami-shortlist[aria-pressed="true"] svg {
+    fill: currentColor;
+  }
+  .umami-shortlist:focus-visible {
+    outline: 3px solid white;
+    box-shadow: 0 0 0 6px var(--umami-ink);
+  }
+}
+
+@keyframes umami-reveal {
+  from { opacity: 0; transform: translateY(-.45rem); }
+}

@@ -1,0 +1,14 @@
+openui_playground.page:
+  path: '/admin/content/openui/playground'
+  defaults:
+    _controller: '\Drupal\openui_playground\Controller\PlaygroundController::page'
+  requirements:
+    _permission: 'use mcp apps composer'
+    _user_is_logged_in: 'TRUE'
+openui.preview:
+  path: '/admin/content/mcp-apps/composer'
+  defaults:
+    _controller: '\Drupal\openui_playground\Controller\PlaygroundController::legacy'
+  requirements:
+    _permission: 'use mcp apps composer'
+    _user_is_logged_in: 'TRUE'

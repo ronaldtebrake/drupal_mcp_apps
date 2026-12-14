@@ -1,0 +1,21 @@
+columns:
+  css:
+    theme:
+      ui/columns.css: {}
+  js:
+    ui/shortlist.js: {}
+  dependencies:
+    - core/drupal
+    - core/once
+
+ask:
+  version: 1.x
+  css:
+    theme:
+      dist/ask.css: {}
+  js:
+    dist/ask.js: {}
+  dependencies:
+    - core/drupal
+    - core/drupalSettings
+    - core/once

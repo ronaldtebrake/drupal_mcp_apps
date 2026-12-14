@@ -1,0 +1,6 @@
+root = Root([Header("Dinner for four in 25 minutes"), summary, Divider(), recipes, source, compare])
+$cook = false
+summary = Section($cook ? "*Thai green curry* saves 5 minutes of cooking time." : "*Super easy vegetarian pasta bake* saves 5 minutes of prep time.")
+recipes = Fields([Field("Super easy vegetarian pasta bake", "5 min prep · 20 min cook"), Field("Thai green curry", "10 min prep · 15 min cook")])
+source = Context("Drupal · Umami recipes")
+compare = Actions([Button($cook ? "Compare prep time" : "Compare cooking time", Action([@Set($cook, !$cook)]))])

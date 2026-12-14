@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OpenUI for Drupal · Local MCP Apps host</title>
+  <style>
+    * { box-sizing: border-box }
+    :root { font: 18px/1.45 system-ui; color: #162946; background: #f1f5f8 }
+    body { margin: 0 }
+    header, nav, header small, .line, dl div { display: flex; align-items: center }
+    header, dl div { justify-content: space-between }
+    header { background: #11263d; color: white; padding: 23px 42px; font-size: 23px; font-weight: 625 }
+    header small { gap: 12px; color: #c3d6e8; font-size: 18px; font-weight: 500 }
+    header small::before { content: ''; background: #8adfb5; border-radius: 50%; width: 10px; height: 10px }
+    nav { gap: 20px; font-size: 15px; font-weight: 500; flex-wrap: wrap }
+    nav a { color: #e2eefc; text-decoration: none }
+    nav a:hover, nav [aria-current] { text-decoration: underline; text-underline-offset: .35em }
+    main { display: grid; grid-template-columns: 320px 1fr; gap: 34px; padding: 36px 42px; max-width: 1460px; margin: auto }
+    article, aside { min-width: 0; overflow-wrap: anywhere }
+    h1 { font-size: 35px; line-height: 1.13; letter-spacing: -.04em; margin: 12px 0 18px; font-weight: 680 }
+    aside small { font-size: 14px; color: #11619c; font-weight: 700; letter-spacing: .04em }
+    aside p { color: #3f556a; margin: 15px 0 }
+    code { font: .9em/1.5 ui-monospace, Menlo, monospace }
+    ul { list-style: none; padding: 0; font-size: 15px; color: #3f556a }
+    li { margin: 6px 0 }
+    li strong { color: #162946 }
+    dl { border-top: 1px solid #c5d2de }
+    dl div { border-bottom: 1px solid #c5d2de; padding: 12px 0 }
+    dd { font-weight: 700; color: #11619c; font-variant-numeric: tabular-nums }
+    dt { font-weight: 550 }
+    #receipt { background: #dfe9f3; color: #254d6a; border-radius: 13px; padding: 18px }
+    #received { display: block; font-weight: 600; margin: 6px 0; font-size: 20px }
+    #receipt.active { background: #d5f3e7; color: #155d44 }
+    footer { margin-top: 18px; font-size: 15px; color: #435b72 }
+    .line { flex-wrap: wrap; gap: 10px; margin-bottom: 14px; font-size: 14px; color: #40546a }
+    .line strong { color: #162946; font-size: 16px }
+    #app { background: white; border: 1px solid #d6dee7; border-radius: 12px; box-shadow: 0 6px 12px #00285a0a; width: 100%; height: 690px }
+    details { margin-top: 12px; font-size: 15px }
+    summary { color: #11619c; font-weight: 600; cursor: pointer }
+    pre { overflow: auto; padding: 16px; background: #11263d; color: white; border-radius: 8px; font-size: 14px }
+    button { font: 600 16px system-ui; background: #11619c; color: white; padding: 12px 20px; margin-top: 18px; border: 0; border-radius: 8px; cursor: pointer }
+    button:disabled { opacity: .7; cursor: progress }
+    #notice { padding: 15px; color: #633d0a; background: #fff0d6; border-radius: 8px }
+    .partial main { max-width: 856px; grid-template-columns: 384px 332px; gap: 55px }
+    .partial #app { height: 842px }
+    .edits { color: #153b32; background: #faf8f0; min-height: 100vh }
+    .edits header, .edits button { background: #153b32 }
+    .edits header small, .edits nav a { color: #e8f3e8 }
+    .edits h1 { font-family: Georgia, serif; font-weight: 500; letter-spacing: -.025em }
+    .edits aside p, .edits footer, .edits .line { color: #425f52 }
+    .edits dl { display: none }
+    .edits button { padding: .9rem 1.4rem; margin: .4rem 0 1rem; border-radius: 2rem }
+    .edits button:hover:enabled { background: #25604e }
+    .edits button:focus-visible { outline: 3px solid #ae391e; outline-offset: 3px }
+    .edits #receipt { background: transparent; padding: 0; color: inherit }
+    .edits #received { font-size: 16px }
+    .edits .line strong, .edits summary { color: #153b32 }
+    .edits #app { border-color: #dce1d4; box-shadow: none; height: 910px }
+    .picker #app { height: 460px }
+    .picker dl { display: block }
+    .picker aside small, .picker dd { color: #962e19 }
+    .picker dl div { padding: .4rem 0 }
+    @media (max-width: 980px) {
+      main, .partial main { padding: 18px 22px; gap: 22px; grid-template-columns: 252px 1fr }
+      header { padding: 18px 22px; flex-wrap: wrap; gap: 10px }
+      header small { display: none }
+      h1 { font-size: 29px }
+      aside { font-size: 16px }
+    }
+    @media (max-width: 740px) {
+      header { padding: 14px 15px; font-size: 18px }
+      nav { font-size: 13px }
+      main, .partial main { display: flex; flex-direction: column; padding: 17px }
+      h1 { font-size: 23px; margin: 6px 0 }
+      .line { font-size: 12px }
+      aside p, ul { margin: 8px 0 }
+      dl { display: flex; border: 0; gap: 15px; justify-content: space-between; margin: 9px 0 }
+      dl div { flex-direction: column; padding: 0; align-items: start; border: 0; font-size: 13px }
+      dd { margin: 0 }
+      #receipt { margin-top: 11px; padding: 8px 12px }
+      #received { font-size: 16px }
+      footer { margin-top: 8px; font-size: 14px }
+      #app { height: 950px }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <span>OpenUI for Drupal</span>
+    <nav aria-label="Examples"><a href="/">Compare recipes</a><a href="/picker">Dinner picker</a><a href="/partial">Incremental rendering</a><a href="/edits">Swap a recipe</a></nav>
+    <small>Local MCP Apps host</small>
+  </header>
+  <main>
+    <aside>
+      <small id="kind">INTERACTIVE REPLY</small>
+      <h1 id="title">Compare recipes</h1>
+      <p id="info">Mark a heart, then choose Show ingredients. <code>@Set</code> updates the lists while the cards keep your selection. <code>@ToAssistant</code> sends a message to this local host.</p>
+      <ul id="recipes" aria-label="Recipes from Drupal" hidden></ul>
+      <dl>
+        <div><dt>Drupal previews</dt><dd id="preview">0</dd></div>
+        <div><dt>Assets fetched</dt><dd id="asset">0</dd></div>
+        <div><dt>Host messages</dt><dd id="message">0</dd></div>
+      </dl>
+      <button type="button" id="swap" hidden disabled>Swap for quiche</button>
+      <div id="receipt" role="status">
+        <code id="source">ui/message receipt</code>
+        <strong id="received">Waiting for a click</strong>
+      </div>
+      <button type="button" id="complete" hidden>Send complete input</button>
+      <footer id="note">This local host shows a receipt. To continue a conversation, connect Drupal to an AI client that accepts MCP Apps messages.</footer>
+    </aside>
+    <article>
+      <div class="line"><strong>Drupal viewer</strong> · <code>tool_api__component_composer_open</code></div>
+      <p id="notice" role="alert">Connecting to the local host… If the host has expired, restart it and open the new address.</p>
+      <iframe sandbox="allow-scripts" referrerpolicy="no-referrer" title="Drupal MCP Apps viewer" id="app"></iframe>
+      <details hidden id="input"><summary>OpenUI input</summary><pre id="program"></pre></details>
+    </article>
+  </main>
+  <script src="/host.js"></script>
+</body>
+</html>

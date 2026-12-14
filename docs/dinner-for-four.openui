@@ -1,0 +1,14 @@
+root = Page([layout, toggle])
+$compact = false
+layout = $compact? cards : details
+toggle = Button($compact? "Compare timings" : "Show cards only", @Set($compact,!$compact))
+details = DrupalComponent("openui_content:columns", {}, {"first": [firstServes, firstPrep, firstCook, firstCard], "second": [secondServes, secondPrep, secondCook, secondCard]})
+firstCard = DrupalComponent("openui_content:entity", {"entity_type": "node", "entity_id": "3", "view_mode": "card"}, {})
+firstServes = DrupalComponent("openui_content:field", {"entity_type": "node", "entity_id": "3", "field_name": "field_number_of_servings", "view_mode": "full"}, {})
+firstPrep = DrupalComponent("openui_content:field", {"entity_type": "node", "entity_id": "3", "field_name": "field_preparation_time", "view_mode": "full"}, {})
+firstCook = DrupalComponent("openui_content:field", {"entity_type": "node", "entity_id": "3", "field_name": "field_cooking_time", "view_mode": "full"}, {})
+secondCard = DrupalComponent("openui_content:entity", {"entity_type": "node", "entity_id": "7", "view_mode": "card"}, {})
+secondServes = DrupalComponent("openui_content:field", {"entity_type": "node", "entity_id": "7", "field_name": "field_number_of_servings", "view_mode": "full"}, {})
+secondPrep = DrupalComponent("openui_content:field", {"entity_type": "node", "entity_id": "7", "field_name": "field_preparation_time", "view_mode": "full"}, {})
+secondCook = DrupalComponent("openui_content:field", {"entity_type": "node", "entity_id": "7", "field_name": "field_cooking_time", "view_mode": "full"}, {})
+cards = DrupalComponent("openui_content:columns", {}, {"first": [firstCard], "second": [secondCard]})

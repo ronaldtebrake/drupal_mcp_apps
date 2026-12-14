@@ -24,7 +24,7 @@ final class ComposerAccessTest extends BrowserTestBase {
   /**
    * {@inheritdoc}
    */
-  protected static $modules = ['mcp_apps_openui', 'mcp_apps_test', 'media', 'image'];
+  protected static $modules = ['openui', 'openui_mcp', 'openui_playground', 'mcp_apps_test', 'media', 'image'];
   /**
    * {@inheritdoc}
    */
@@ -48,20 +48,21 @@ final class ComposerAccessTest extends BrowserTestBase {
     $this->drupalLogin($allowed);
     $this->drupalGet('/admin/content/mcp-apps/composer');
     $this->assertSession()->statusCodeEquals(200);
+    $this->assertSession()->addressEquals('/admin/content/openui/playground');
     $this->assertSession()->responseContains('__DRUPAL_BROWSER_PREVIEW__');
     preg_match('/window\.__DRUPAL_BROWSER_PREVIEW__=(.+?);<\/script>/', $this->getSession()->getPage()->getContent(), $matches);
     $boot = json_decode($matches[1], TRUE, 512, JSON_THROW_ON_ERROR);
     $client = $this->getSession()->getDriver()->getClient();
     $input = json_encode([
-      'name' => 'component_composer_preview',
+      'operation' => 'preview',
       'arguments' => [
-        'session_id' => $boot['result']['structuredContent']['data']['session_id'],
-        'composition' => json_encode([['component' => 'mcp_apps_test:text', 'props' => ['text' => 'Browser preview']]]),
+        'session_id' => $boot['boot']['session_id'],
+        'composition' => [['component' => 'mcp_apps_test:text', 'props' => ['text' => 'Browser preview']]],
       ],
     ]);
-    $client->request('POST', $this->buildUrl('/admin/content/mcp-apps/composer/call'), [], [], ['CONTENT_TYPE' => 'application/json'], $input);
+    $client->request('POST', $this->buildUrl($boot['endpoint']), [], [], ['CONTENT_TYPE' => 'application/json'], $input);
     $this->assertSession()->statusCodeEquals(403);
-    $client->request('POST', $this->buildUrl('/admin/content/mcp-apps/composer/call'), [], [], [
+    $client->request('POST', $this->buildUrl($boot['endpoint']), [], [], [
       'CONTENT_TYPE' => 'application/json',
       'HTTP_X_CSRF_TOKEN' => $boot['token'],
     ], $input);
@@ -79,7 +80,7 @@ final class ComposerAccessTest extends BrowserTestBase {
     ]);
     $media->save();
     $switcher = $this->container->get('account_switcher');
-    $composition = $this->container->get('mcp_apps_openui.composition');
+    $composition = $this->container->get('openui.composition');
     $switcher->switchTo($allowed);
     try {
       $this->assertSame('Example', $composition->image((int) $media->id())['alt']);

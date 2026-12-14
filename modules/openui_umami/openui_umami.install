@@ -1,0 +1,25 @@
+<?php
+
+/**
+ * @file
+ * Provides the explicit content binding policy for the optional Umami demo.
+ */
+
+/** Implements hook_install(). */
+function openui_umami_install(): void {
+  $config = \Drupal::configFactory()->getEditable('openui_content.settings');
+  $bindings = $config->get('bindings') ?? [];
+  foreach ($bindings as $binding) {
+    // An existing site policy is authoritative; never widen it automatically.
+    if (($binding['entity_type'] ?? '') === 'node' && ($binding['bundle'] ?? '') === 'recipe') {
+      return;
+    }
+  }
+  $bindings[] = [
+    'entity_type' => 'node',
+    'bundle' => 'recipe',
+    'view_modes' => ['card', 'full'],
+    'fields' => \Drupal\openui_umami\UmamiCatalog::FIELDS,
+  ];
+  $config->set('bindings', $bindings)->save();
+}

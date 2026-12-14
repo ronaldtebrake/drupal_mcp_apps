@@ -1,0 +1,4 @@
+generate openui umami:
+  title: 'Explore published recipes with OpenUI'
+  description: 'Use native recipe previews and optional generation through a configured Drupal AI chat provider.'
+  restrict access: true

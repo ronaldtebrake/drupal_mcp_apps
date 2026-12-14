@@ -129,10 +129,10 @@ index ba44f64d5e6bcedd24b97b3eec3d2bc9555c66c0..898a1513253c42c378a85c74a3bc96b8
      $clone->setClass($this->getClass());
      $clone->setProvider($this->provider);
 diff --git a/src/McpServerFactory.php b/src/McpServerFactory.php
-index fc218055b6cb5261668b0393dd8b1a0ffb086617..6f75e21e628be799f727e05bce94e2845479d227 100644
+index b9be6b29a8fc1d7eb049d31fea898e1efd26da4d..589387d50653b8184c2e6e7291262624631e3ee3 100644
 --- a/src/McpServerFactory.php
 +++ b/src/McpServerFactory.php
-@@ -30,6 +30,7 @@ use Mcp\Capability\Discovery\Discoverer;
+@@ -33,6 +33,7 @@ use Mcp\Capability\Discovery\Discoverer;
  use Mcp\Capability\Registry\Loader\DiscoveryLoader;
  use Mcp\Capability\Registry\ReferenceHandler;
  use Mcp\Capability\Tool\NameValidator;
@@ -140,16 +140,16 @@ index fc218055b6cb5261668b0393dd8b1a0ffb086617..6f75e21e628be799f727e05bce94e284
  use Mcp\Schema\Prompt;
  use Mcp\Schema\PromptArgument;
  use Mcp\Schema\ResourceDefinition;
-@@ -192,6 +193,8 @@ final class McpServerFactory {
-         new ShieldedReferenceHandler(new ReferenceHandler($this->container)),
-       );
+@@ -204,6 +205,8 @@ final class McpServerFactory {
+       $builder->setRequestState($this->requestStateKey());
+     }
  
 +    $builder->enableExtension(new McpApps());
 +
      $this->registerTools($builder);
      $this->registerPrompts($builder);
      $this->registerResources($builder);
-@@ -298,6 +301,7 @@ final class McpServerFactory {
+@@ -324,6 +327,7 @@ final class McpServerFactory {
            description: (string) $definition->description,
            annotations: $annotations,
            outputSchema: $definition->outputSchema,
@@ -157,7 +157,7 @@ index fc218055b6cb5261668b0393dd8b1a0ffb086617..6f75e21e628be799f727e05bce94e284
          );
          $builder->add($tool, $plugin);
        }
-@@ -657,6 +661,7 @@ final class McpServerFactory {
+@@ -683,6 +687,7 @@ final class McpServerFactory {
            name: $resource_data['name'],
            description: $resource_data['description'] ?? '',
            mimeType: $resource_data['mimeType'] ?? 'application/json',
@@ -165,7 +165,7 @@ index fc218055b6cb5261668b0393dd8b1a0ffb086617..6f75e21e628be799f727e05bce94e284
          );
          $builder->add($template, $handler, $completion_providers);
        }
-@@ -727,6 +732,7 @@ final class McpServerFactory {
+@@ -753,6 +758,7 @@ final class McpServerFactory {
            description: $resource_data['description'] ?? '',
            mimeType: $resource_data['mimeType'] ?? 'application/json',
            size: $resource_data['size'] ?? NULL,
@@ -238,10 +238,10 @@ index 4f12adf1635940f73f6ef05fe7d9ca14ae1b3be6..bba17bcf9130dc3abec564f6715072a8
    }
  
 diff --git a/tests/modules/mcp_server_test/src/Plugin/mcp_server/Tool/EchoTool.php b/tests/modules/mcp_server_test/src/Plugin/mcp_server/Tool/EchoTool.php
-index 4595a5883b299143ce1d4d564d53cf438f5a14b8..e8f96849f234714e04ddf716d9357ff1125c8a14 100644
+index da0cb4490a6ada474a27b035be48a72193102546..e2a726adcbb75b4ad764288f385db577d5e061a9 100644
 --- a/tests/modules/mcp_server_test/src/Plugin/mcp_server/Tool/EchoTool.php
 +++ b/tests/modules/mcp_server_test/src/Plugin/mcp_server/Tool/EchoTool.php
-@@ -47,6 +47,7 @@ use Mcp\Server\ClientGateway;
+@@ -60,6 +60,7 @@ use Mcp\Server\ClientGateway;
    destructive: FALSE,
    idempotent: TRUE,
    openWorld: FALSE,
@@ -250,18 +250,18 @@ index 4595a5883b299143ce1d4d564d53cf438f5a14b8..e8f96849f234714e04ddf716d9357ff1
  final class EchoTool extends ToolPluginBase {
  
 diff --git a/tests/src/Functional/McpServerFunctionalTest.php b/tests/src/Functional/McpServerFunctionalTest.php
-index 13c4ca2b805eb69c54e3fb448a80476c99e95fd3..f595d38f8f7f0e1ddabc385ff3f9dc963ae23f13 100644
+index 7851b7812d4aa84cf6d01c3661a9b2efbe18aefe..e8d691b89dda3fbffa686bd993ba8ba89419933a 100644
 --- a/tests/src/Functional/McpServerFunctionalTest.php
 +++ b/tests/src/Functional/McpServerFunctionalTest.php
-@@ -6,6 +6,7 @@ namespace Drupal\Tests\mcp_server\Functional;
- 
+@@ -7,6 +7,7 @@ namespace Drupal\Tests\mcp_server\Functional;
  use Drupal\Component\Serialization\Json;
  use Drupal\Tests\BrowserTestBase;
+ use GuzzleHttp\Psr7\Utils;
 +use Mcp\Schema\Extension\Apps\McpApps;
+ use Mcp\Server\Transport\StreamableHttpTransport;
  use PHPUnit\Framework\Attributes\Group;
  use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
- 
-@@ -172,6 +173,10 @@ final class McpServerFunctionalTest extends BrowserTestBase {
+@@ -177,6 +178,10 @@ final class McpServerFunctionalTest extends BrowserTestBase {
      $this->assertNotNull($echo_tool, 'Core tool should be discoverable');
      $this->assertArrayHasKey('inputSchema', $echo_tool);
      $this->assertArrayHasKey('message', $echo_tool['inputSchema']['properties'] ?? []);
@@ -272,7 +272,7 @@ index 13c4ca2b805eb69c54e3fb448a80476c99e95fd3..f595d38f8f7f0e1ddabc385ff3f9dc96
    }
  
    /**
-@@ -283,6 +288,7 @@ final class McpServerFunctionalTest extends BrowserTestBase {
+@@ -288,6 +293,7 @@ final class McpServerFunctionalTest extends BrowserTestBase {
      $uri_template = NULL;
      foreach ($templates['result']['resourceTemplates'] as $template) {
        if ($template['name'] === 'Fruit') {
@@ -280,7 +280,7 @@ index 13c4ca2b805eb69c54e3fb448a80476c99e95fd3..f595d38f8f7f0e1ddabc385ff3f9dc96
          $uri_template = $template['uriTemplate'];
          break;
        }
-@@ -306,6 +312,10 @@ final class McpServerFunctionalTest extends BrowserTestBase {
+@@ -311,6 +317,10 @@ final class McpServerFunctionalTest extends BrowserTestBase {
      );
      $this->assertSame(2, $body['result']['completion']['total']);
      $this->assertFalse($body['result']['completion']['hasMore']);
@@ -291,7 +291,7 @@ index 13c4ca2b805eb69c54e3fb448a80476c99e95fd3..f595d38f8f7f0e1ddabc385ff3f9dc96
    }
  
    /**
-@@ -379,6 +389,10 @@ final class McpServerFunctionalTest extends BrowserTestBase {
+@@ -523,6 +533,10 @@ final class McpServerFunctionalTest extends BrowserTestBase {
  
      $this->assertEquals(200, $response->getStatusCode());
      $this->assertTrue($response->hasHeader('Mcp-Session-Id'));
@@ -352,10 +352,10 @@ index 731f179bae6dc29bfdc3b3d746c871cdb312926a..ba492d0eba41c553cab71284ac4c7ce4
        ->get('test_resource.get_content_call_count', 0);
 diff --git a/tests/src/Unit/Capability/Handler/ResourceProviderHandlerTest.php b/tests/src/Unit/Capability/Handler/ResourceProviderHandlerTest.php
 new file mode 100644
-index 0000000000000000000000000000000000000000..e9816ce3da3a705f4e6f0f93d2d7eb2eecd00450
+index 0000000000000000000000000000000000000000..fa522211e19954d2aeafc9694a6c216048173f3b
 --- /dev/null
 +++ b/tests/src/Unit/Capability/Handler/ResourceProviderHandlerTest.php
-@@ -0,0 +1,94 @@
+@@ -0,0 +1,90 @@
 +<?php
 +
 +declare(strict_types=1);
@@ -378,7 +378,6 @@ index 0000000000000000000000000000000000000000..e9816ce3da3a705f4e6f0f93d2d7eb2e
 +use Mcp\Schema\Content\BlobResourceContents;
 +use Mcp\Schema\Content\TextResourceContents;
 +use Mcp\Server\ClientGateway;
-+use PHPUnit\Framework\Attributes\DataProvider;
 +use PHPUnit\Framework\Attributes\Group;
 +
 +/**
@@ -391,14 +390,23 @@ index 0000000000000000000000000000000000000000..e9816ce3da3a705f4e6f0f93d2d7eb2e
 +
 +  /**
 +   * Both handlers convert text and blobs without losing content metadata.
++   */
++  public function testContentMetadata(): void {
++    $this->assertContentMetadata(FALSE, FALSE);
++    $this->assertContentMetadata(FALSE, TRUE);
++    $this->assertContentMetadata(TRUE, FALSE);
++    $this->assertContentMetadata(TRUE, TRUE);
++  }
++
++  /**
++   * Checks content metadata on fresh and cached reads for one handler.
 +   *
 +   * @param bool $template
 +   *   Whether to use the resource template handler.
 +   * @param bool $blob
 +   *   Whether to supply blob content.
 +   */
-+  #[DataProvider('contentProvider')]
-+  public function testContentMetadata(bool $template, bool $blob): void {
++  private function assertContentMetadata(bool $template, bool $blob): void {
 +    $uri = 'ui://test/app';
 +    $content = [
 +      'uri' => $uri,
@@ -435,18 +443,6 @@ index 0000000000000000000000000000000000000000..e9816ce3da3a705f4e6f0f93d2d7eb2e
 +      $this->assertInstanceOf($blob ? BlobResourceContents::class : TextResourceContents::class, $result);
 +      $this->assertEquals($content, $result->jsonSerialize());
 +    }
-+  }
-+
-+  /**
-+   * Covers both content types in both resource handlers.
-+   */
-+  public static function contentProvider(): array {
-+    return [
-+      'resource text' => [FALSE, FALSE],
-+      'resource blob' => [FALSE, TRUE],
-+      'template text' => [TRUE, FALSE],
-+      'template blob' => [TRUE, TRUE],
-+    ];
 +  }
 +
 +}

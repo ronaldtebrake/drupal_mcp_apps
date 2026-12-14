@@ -1,0 +1,16 @@
+[
+  {
+    "entity_id": "3",
+    "title": "Super easy vegetarian pasta bake",
+    "servings": 4,
+    "preparation_minutes": 5,
+    "cooking_minutes": 20
+  },
+  {
+    "entity_id": "7",
+    "title": "Thai green curry",
+    "servings": 4,
+    "preparation_minutes": 10,
+    "cooking_minutes": 15
+  }
+]

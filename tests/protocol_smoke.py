@@ -50,6 +50,8 @@ try:
         params = {'cursor': page['nextCursor']}
     uri = 'ui://drupal/component-composer'
     assert tools['tool_api__component_composer_open']['_meta']['ui']['resourceUri'] == uri
+    assert tools['tool_api__component_composer_start']['_meta']['ui'] == {'resourceUri': uri, 'visibility': ['app']}
+    assert tools['tool_api__component_composer_start']['annotations']['readOnlyHint'] is True
     assert tools['tool_api__component_composer_preview']['_meta']['ui']['visibility'] == ['app']
     assert tools['tool_api__component_composer_open']['annotations']['readOnlyHint'] is True
     assert not any(name in tools for name in ['tool_api__media_picker_open', 'tool_api__media_picker_save_hero', 'canvas_composer_open', 'content_atlas_open'])
@@ -69,6 +71,10 @@ try:
     opened = call('component_composer_open', {'theme': theme})
     ui = opened['_meta']['ui']
     assert ui['catalog']
+    started = call('component_composer_start', {'theme': theme})
+    assert started['_meta']['ui']['session_id'] != ui['session_id']
+    assert started['_meta']['ui']['tree'] == []
+    assert started['_meta']['ui']['catalog']
     shopping = call('commerce_shop_open', {'category': 'grinders', 'budget': 150})['_meta']['ui']
     assert shopping['tree'][0]['props']['comparing'] is True
     assert all(node['props']['show_details'] for node in shopping['tree'][0]['slots']['products'])

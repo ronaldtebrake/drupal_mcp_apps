@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>OpenUI for Drupal · MCP Apps</title>
+  <style>
+    :root{--ink:#153b32;--paper:#faf8f0;--accent:#bc4025;--line:#d2d6c6}
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--paper);font:14px/1.5 system-ui,sans-serif;color:var(--ink)}
+    header{border-bottom:1px solid var(--line)}
+    nav,footer{width:min(90%,1290px);margin:auto;display:flex;align-items:center;gap:32px}
+    nav{min-height:70px}
+    .brand{display:flex;align-items:center;gap:9px;margin-right:auto;font-size:21px;font-weight:720;letter-spacing:-.04em;line-height:1.1}
+    .brand small{font-size:.87em;font-weight:400;letter-spacing:-.035em}
+    .brand svg{width:34px;height:40px}
+    button,summary,a{font:inherit;color:inherit;cursor:pointer}
+    button,summary{display:inline-flex;align-items:center;gap:9px;padding:8px 0;border:0;background:none;font-weight:560;font-size:13px}
+    summary{list-style:none}summary::-webkit-details-marker{display:none}
+    button:hover,summary:hover,a:hover{color:var(--accent)}
+    :focus-visible{outline:3px solid #de6d37;outline-offset:3px}
+    [hidden]{display:none!important}
+    details{position:relative}
+    button:disabled{opacity:.55;cursor:wait}
+    .action{justify-content:center;line-height:1.35;padding:12px 19px;background:var(--ink);border-radius:26px;color:white}
+    .action:hover{background:#27574b;color:white}
+    .minor{font-weight:550;text-decoration:underline;text-underline-offset:3px}
+    #local{width:min(90%,1290px);margin:14px auto 0;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+    #local label{flex:1;min-width:min(100%,290px)}
+    #local input{margin:0;border-color:var(--line);font-size:16px;background:#fffef9}
+    #local [role=status]{font-size:13px;font-weight:600}
+    #local button{min-height:44px}
+    .row{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+    #context{width:min(90%,1290px);margin:10px auto 0;justify-content:space-between;font-size:13px;font-weight:500}
+    #context span{color:var(--accent)}
+    #warning{max-width:90%;width:680px;margin:12px auto;padding:10px 15px;border:1px solid #debfae;border-radius:10px;background:#fff2e4;color:#802914}
+    #editor{width:min(775px,94%)}
+    #editor form{display:grid;gap:16px}
+    #editor h2{margin-bottom:0}
+    p{margin:0 0 12px}
+    .hint{font-size:14px;line-height:1.55;color:#45574f;margin:0}
+    .tip{font-size:13px;color:#516258}
+    label{display:block;font:600 13px/1.5 system-ui}
+    input,textarea,select{font:400 15px/1.45 system-ui;color:inherit;min-width:0;max-width:100%;border:1px solid #bac6bb;background:var(--paper);border-radius:8px;padding:10px;margin-top:5px;width:100%}
+    input[type=checkbox]{width:auto;accent-color:var(--ink);margin:0 5px 0 0}
+    textarea{display:block;min-height:145px;background:#14372e;color:#fbf6e1;resize:vertical;font:13px/1.5 ui-monospace,monospace;padding:14px}
+    .choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+    .tools{display:flex;align-items:center;gap:15px;justify-content:space-between;flex-wrap:wrap}
+    .tools .hint{color:#8f2d13}
+    .snippet{margin-top:11px;padding:11px 14px;font-size:13px;border-radius:9px;background:var(--paper);overflow-wrap:anywhere;white-space:pre-wrap}
+    #connect{width:min(585px,94%)}
+    #manual-prompt{height:150px;min-height:80px}
+    dialog .notice{font-size:13px;color:var(--accent)}
+    @media(max-width:515px){.choices{grid-template-columns:minmax(0,1fr);gap:10px}.tools{gap:8px}.action{padding:10px 13px}.row{gap:9px}h2{max-width:93%}}
+    summary::before{content:"";width:8px;height:8px;border-radius:50%;background:#c58c53}
+    details[data-state="ready"] summary::before{background:#408063}
+    details[data-state="error"] summary::before{background:#bf350c}
+    details[open] svg{transform:rotate(180deg)}
+    .popover,dialog{background:#fffef9;color:var(--ink);border:1px solid var(--line);border-radius:16px;box-shadow:0 12px 50px #1934231a}
+    .popover{position:absolute;z-index:1;right:0;width:min(330px,90vw);padding:20px;top:calc(100% + 10px)}
+    #status{font-weight:650}#capability{margin:6px 0 12px}
+    #app{display:block;width:100%;height:675px;border:0}
+    footer{border-top:1px solid var(--line);padding:24px 0 36px;justify-content:space-between;font-size:14px}
+    footer strong{font-size:11px;text-transform:uppercase;letter-spacing:.14em;color:var(--accent);white-space:nowrap}
+    dialog{padding:clamp(23px,5vw,47px);width:min(520px,92%);font-size:16px}
+    dialog::backdrop{background:#0d281fb3}
+    dialog .close{position:absolute;top:13px;right:18px;padding:6px}
+    h2{font:550 36px/1.05 Georgia,serif;letter-spacing:-.03em;margin:0 0 24px}
+    ol{list-style:none;counter-reset:step;padding:0;margin:0}
+    li{position:relative;counter-increment:step;padding:16px 0 16px 34px;border-top:1px solid var(--line)}
+    li::before{content:counter(step,decimal-leading-zero);font:italic 20px/1.2 Georgia,serif;color:var(--accent);position:absolute;left:0}
+    li b{display:block;margin-bottom:4px}li:last-child{padding-bottom:0}
+    @media(max-height:780px){
+      dialog{padding:23px 26px}
+      #editor form{gap:11px}
+      li{padding-block:11px}
+      h2{font-size:32px;margin-bottom:16px}
+      #program{height:150px}
+    }
+    @media(max-width:990px){nav,footer{width:92%}}
+    @media(max-width:640px){nav{min-height:65px;gap:16px}.brand{font-size:16px;gap:6px}.brand small{display:block;font-size:13px}.brand svg{width:26px}button,summary{font-size:12px;gap:5px}footer{display:grid;gap:8px}#try svg,.action svg{display:none}nav{gap:12px;flex-wrap:wrap;padding:10px 0}nav .action{padding:9px 13px}nav #try{white-space:nowrap}nav details[open] .popover{position:fixed;right:5%;top:70px}}
+    @media(max-width:470px){
+      nav{display:grid;grid-template-columns:1fr auto;gap:3px 12px;padding:12px 0 3px}
+      nav .action{grid-column:2;grid-row:1}
+      nav #try{grid-column:2;grid-row:2;justify-self:end}
+      nav details{grid-column:1;grid-row:2}
+      nav details[open] .popover{top:96px}
+      #editor form{gap:10px}
+      #editor h2{font-size:29px;max-width:none}
+      #editor .hint{font-size:13px}
+      #editor #program{height:clamp(105px,18vh,155px);min-height:105px}
+      #editor .eyebrow{margin-bottom:8px}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav aria-label="Demo">
+      <div class="brand">
+        <svg viewBox="0 0 36 42" aria-hidden="true"><path fill="currentColor" d="M17 0C17 10 1 17 1 26a17 16 0 0 0 34 0C35 14 21 10 17 0Z"/><path fill="#faf8f0" d="M18 13q1 11 11 12-10 1-11 12-1-11-11-12 10-1 11-12Z"/></svg>
+        <span>OpenUI <small>for Drupal</small></span>
+      </div>
+      <button id="try" type="button" aria-haspopup="dialog" disabled>
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 6-6 6 6 6m8-12 6 6-6 6m-2.5-15-3 18"/></svg>
+        Try OpenUI
+      </button>
+      <details>
+        <summary>MCP Apps <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="m3 6 5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></summary>
+        <div class="popover"><div id="status" role="status">Connecting to Drupal…</div>
+          <div id="capability"></div><a id="progress" href="?progress=off">Test final results only</a>
+        </div>
+      </details>
+      <button id="about" class="action" type="button" aria-haspopup="dialog">Connect agent
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 13 13 3M4 3h9v9"/></svg>
+      </button>
+    </nav>
+  </header>
+  <form id="local" hidden>
+    <label><input id="ask" aria-label="Compare two recipes with a local model" maxlength="300" required value="Pasta bake or Thai green curry for four in 30 minutes? Which takes less prep?"></label>
+    <span role="status" id="model-status"></span>
+    <button class="action" id="generate" disabled>Ask local model</button>
+  </form>
+  <div id="warning" role="alert" hidden></div>
+  <div id="context" class="row" hidden>
+    <span role="status" id="source-name"></span>
+    <div class="row">
+      <button id="again" hidden>Ask again</button>
+      <button id="replay" class="minor">Replay source</button>
+      <button id="edit" aria-haspopup="dialog">Edit source</button>
+      <button id="reset">Back to example</button>
+    </div>
+  </div>
+  <main><iframe id="app" title="Drupal umami MCP App" sandbox="allow-scripts"></iframe></main>
+  <footer>
+    <strong>OpenUI renderer</strong>
+    <span>The agent writes OpenUI Lang. Drupal renders Umami’s own components as the answer arrives.</span>
+  </footer>
+  <dialog id="connect" aria-labelledby="how">
+    <form method="dialog"><button class="close" aria-label="Close"><svg width="22" height="22" viewBox="0 0 22 22" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m5 5 12 12M5 17 17 5"/></svg></button></form>
+    <h2 id="how">Use your agent’s model</h2>
+    <ol>
+      <li><b>Add a local MCP server</b>Use Streamable HTTP in a client on this computer. The demo supplies the Drupal session.
+        <div class="snippet"><code id="endpoint"></code></div>
+        <button class="minor" data-copy="endpoint">Copy endpoint</button>
+      </li>
+      <li><b>Give your agent a task</b>
+        <div class="snippet" id="request">Dinner for four in 30 minutes. Which of two mains takes less prep? Use openui_umami_catalog. Write multiline OpenUI Lang for two matching recipes side by side. Show servings, prep and cooking time above each card. Declare the first card before its fields, then the second card and its fields. Call openui_umami_open with the program and my question.</div>
+        <button class="minor" data-copy="request">Copy request</button>
+      </li>
+      <li><b>Open the result</b>Compatible hosts display the MCP App inline. Other clients can follow the one-use local link returned by the tool.</li>
+    </ol>
+    <p class="notice" role="status"></p>
+    <button id="offline" class="action" disabled>Try without an agent</button>
+  </dialog>
+  <dialog id="editor" aria-labelledby="try-title">
+    <form method="dialog"><button class="close" aria-label="Close"><svg width="22" height="22" viewBox="0 0 22 22" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m5 5 12 12M5 17 17 5"/></svg></button></form>
+    <form id="source-form">
+      <h2 id="try-title">Try OpenUI Lang</h2>
+      <p class="hint" id="editor-hint">Pick two recipes from Drupal or edit the OpenUI source. Playback makes no model call.</p>
+      <div id="picker">
+        <div class="choices"><label>First recipe<select id="first"></select></label><label>Second recipe<select id="second"></select></label></div>
+        <div class="tools"><label><input id="timings" type="checkbox" checked> Include servings, prep and cooking times</label><button id="restore" type="button" class="minor">Reset source</button></div>
+      </div>
+      <label>Question<input id="question" maxlength="4000" required value="How long would each recipe take?"></label>
+      <label>OpenUI Lang<textarea id="program" maxlength="65536" required rows="8" spellcheck="false" autocapitalize="off"></textarea></label>
+      <div class="tools"><button id="stream" class="action" type="submit">Stream to MCP App →</button><button id="prompt" class="minor" type="button">Get prompt for another model</button></div>
+      <div id="prompt-area" hidden><p class="hint">This prompt uses OpenUI’s component library and your local recipe catalog. Copy it to a model you choose, then paste its answer above.</p><textarea id="manual-prompt" aria-label="OpenUI prompt" readonly></textarea><button type="button" class="minor" data-copy="manual-prompt">Copy prompt</button></div>
+      <div class="notice" role="status" hidden></div>
+    </form>
+  </dialog>
+  <script type="module" src="/host.js"></script>
+</body>
+</html>

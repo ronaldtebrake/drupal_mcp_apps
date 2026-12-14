@@ -1,0 +1,58 @@
+{
+    "scope": "Active configuration and installed files on the two local Drupal sites checked for this release. The original AI client recording shows the tool result with the arguments collapsed.",
+    "config_hash": "SHA-256 of PHP serialized active configuration after removing uuid and _core.",
+    "sites": {
+        "chatbot": {
+            "theme": "umami",
+            "view_mode": "node.card",
+            "display": "node.recipe.card",
+            "enabled": true,
+            "recipe_cards_allowed": true,
+            "demo_module_enabled": true,
+            "fields": [
+                "field_difficulty",
+                "field_media_image"
+            ],
+            "config_sha256": {
+                "view_mode": "02d377d753caee957034555eedb7ba0da6e68b07cd11b58e0c461c1c269ec1d9",
+                "display": "4404e6e8958ffca21104900f3830601209cc63fa20ac5512ded43c4ced68c287"
+            },
+            "files_sha256": {
+                "umami/templates/content/node--card.html.twig": "91b07696b324f44a582af1e0d87b12ca595e01f5afd49bc39b24e16efb6b2e04",
+                "umami/components/card/card.twig": "b1c4dc6cea792edabec317a1f9d7f56814a393cadaf06e8a550b6c325b525225",
+                "openui_umami/openui_umami.module": "e74bfa214f4d0bef8ccaf775012c46e90f5776faa5cee8a78eb127c8f796c27a",
+                "openui_umami/openui_umami.libraries.yml": "989f4a5f8ee40b9cca3f2e3eef0ba1be7ee6558f4e0f840cada0efc3e6cb8fac",
+                "openui_umami/ui/columns.css": "026a44f27e6846cb06a67bab2838ebaf3fd73991f9a2ee2cb9ec44c4083d0e2c",
+                "openui_umami/ui/shortlist.js": "4baf56ad4ea7b5ead1dbace7999bd516cc3efe5fc04ee4036d508622bd8eea02",
+                "openui_umami/dist/dm.woff2": "9fea608a947e67020c33cad9a6fe3d60c54119dfb8cff87768a8117a15ed7543",
+                "openui_umami/dist/fraunces.woff2": "7f9d191d999336d3b9790afa72e1358e50a13b06d4f289341e92a311967a80f9"
+            }
+        },
+        "mcp": {
+            "theme": "umami",
+            "view_mode": "node.card",
+            "display": "node.recipe.card",
+            "enabled": true,
+            "recipe_cards_allowed": true,
+            "demo_module_enabled": true,
+            "fields": [
+                "field_difficulty",
+                "field_media_image"
+            ],
+            "config_sha256": {
+                "view_mode": "02d377d753caee957034555eedb7ba0da6e68b07cd11b58e0c461c1c269ec1d9",
+                "display": "4404e6e8958ffca21104900f3830601209cc63fa20ac5512ded43c4ced68c287"
+            },
+            "files_sha256": {
+                "umami/templates/content/node--card.html.twig": "91b07696b324f44a582af1e0d87b12ca595e01f5afd49bc39b24e16efb6b2e04",
+                "umami/components/card/card.twig": "b1c4dc6cea792edabec317a1f9d7f56814a393cadaf06e8a550b6c325b525225",
+                "openui_umami/openui_umami.module": "e74bfa214f4d0bef8ccaf775012c46e90f5776faa5cee8a78eb127c8f796c27a",
+                "openui_umami/openui_umami.libraries.yml": "989f4a5f8ee40b9cca3f2e3eef0ba1be7ee6558f4e0f840cada0efc3e6cb8fac",
+                "openui_umami/ui/columns.css": "026a44f27e6846cb06a67bab2838ebaf3fd73991f9a2ee2cb9ec44c4083d0e2c",
+                "openui_umami/ui/shortlist.js": "4baf56ad4ea7b5ead1dbace7999bd516cc3efe5fc04ee4036d508622bd8eea02",
+                "openui_umami/dist/dm.woff2": "9fea608a947e67020c33cad9a6fe3d60c54119dfb8cff87768a8117a15ed7543",
+                "openui_umami/dist/fraunces.woff2": "7f9d191d999336d3b9790afa72e1358e50a13b06d4f289341e92a311967a80f9"
+            }
+        }
+    }
+}

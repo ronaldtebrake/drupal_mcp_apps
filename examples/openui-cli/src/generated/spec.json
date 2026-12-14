@@ -1,0 +1,91 @@
+{
+  "root": "Page",
+  "components": {
+    "Page": {
+      "signature": "Page(children: DrupalComponent[])",
+      "description": "An ordered composition of native Drupal components."
+    },
+    "DrupalComponent": {
+      "signature": "DrupalComponent(component: string, props: Record<string, any>, slots: Record<string, any[]>)",
+      "description": "An installed Drupal SDC. Drupal renders its original template and assets."
+    }
+  },
+  "schema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+      "Page": {
+        "$ref": "#/$defs/Page"
+      },
+      "DrupalComponent": {
+        "$ref": "#/$defs/DrupalComponent"
+      }
+    },
+    "required": [
+      "Page",
+      "DrupalComponent"
+    ],
+    "additionalProperties": false,
+    "$defs": {
+      "Page": {
+        "type": "object",
+        "properties": {
+          "children": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/DrupalComponent"
+            }
+          }
+        },
+        "required": [
+          "children"
+        ],
+        "additionalProperties": false,
+        "description": "An ordered composition of native Drupal components."
+      },
+      "DrupalComponent": {
+        "type": "object",
+        "properties": {
+          "component": {
+            "type": "string"
+          },
+          "props": {
+            "type": "object",
+            "propertyNames": {
+              "type": "string"
+            },
+            "additionalProperties": {}
+          },
+          "slots": {
+            "type": "object",
+            "propertyNames": {
+              "type": "string"
+            },
+            "additionalProperties": {
+              "type": "array",
+              "items": {}
+            }
+          }
+        },
+        "required": [
+          "component",
+          "props",
+          "slots"
+        ],
+        "additionalProperties": false,
+        "description": "An installed Drupal SDC. Drupal renders its original template and assets."
+      }
+    }
+  },
+  "id": "drupal-components",
+  "promptOptions": {
+    "toolCalls": false,
+    "bindings": false,
+    "builtinFunctions": false,
+    "additionalRules": [
+      "Use only Page and DrupalComponent. Props must be static JSON; named slots contain ordered DrupalComponent lists.",
+      "Use only supported component IDs, props and slots from the supplied Drupal catalog.",
+      "Do not use state, bindings, functions, Query, Mutation, JavaScript or raw HTML. Rendering does not save content."
+    ]
+  }
+}

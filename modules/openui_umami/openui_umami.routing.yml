@@ -1,0 +1,24 @@
+openui_umami.generate:
+  path: '/openui/umami/generate'
+  defaults:
+    _controller: '\Drupal\openui_umami\Controller\UmamiController::generate'
+    _format: 'json'
+  methods: [POST]
+  options:
+    _auth: ['basic_auth', 'cookie']
+  requirements:
+    _permission: 'generate openui umami,use mcp apps composer,render openui content'
+    _user_is_logged_in: 'TRUE'
+    _csrf_request_header_token: 'TRUE'
+openui_umami.render:
+  path: '/openui/umami/render'
+  defaults:
+    _controller: '\Drupal\openui_umami\Controller\UmamiController::render'
+    _format: 'json'
+  methods: [POST]
+  options:
+    _auth: ['basic_auth', 'cookie']
+  requirements:
+    _permission: 'generate openui umami,use mcp apps composer,render openui content'
+    _user_is_logged_in: 'TRUE'
+    _csrf_request_header_token: 'TRUE'

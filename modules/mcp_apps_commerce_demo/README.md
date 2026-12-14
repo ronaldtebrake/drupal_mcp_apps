@@ -1,6 +1,6 @@
 # Fieldwork Supply Commerce showcase
 
-See [the project README](../../README.md) for installation on Agent Access, explicit Commerce dependencies, seeding, role permissions, rendering and checkout boundaries.
+See [the Commerce guide](../../docs/commerce.md) for module installation, explicit Commerce dependencies, seeding, role permissions, rendering and checkout boundaries.
 
 The demo owns six ordinary SDCs and four reusable Commerce Tool API operations. The website at `/shop` and MCP App at `ui://drupal/commerce-shop` use the same components and customer cart.
 

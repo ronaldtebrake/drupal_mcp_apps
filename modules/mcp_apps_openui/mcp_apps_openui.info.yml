@@ -1,9 +1,9 @@
-name: MCP Apps OpenUI
+name: MCP Apps OpenUI (compatibility)
 type: module
-description: 'OpenUI composition and native Drupal SDC previews.'
+description: 'Compatibility module for sites moving to the standalone OpenUI for Drupal project.'
 package: MCP
 core_version_requirement: ^11.4
+lifecycle: deprecated
+lifecycle_link: https://github.com/ronaldtebrake/drupal_mcp_apps
 dependencies:
-  - mcp_apps:mcp_apps
-  - tool:tool
-  - mcp_server_tool_bridge:mcp_server_tool_bridge
+  - openui:openui

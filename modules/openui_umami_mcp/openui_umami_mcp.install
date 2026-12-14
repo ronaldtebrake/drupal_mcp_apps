@@ -1,0 +1,26 @@
+<?php
+
+/**
+ * @file
+ * Registers the optional umami app resource.
+ */
+
+/**
+ * Implements hook_install().
+ */
+function openui_umami_mcp_install(): void {
+  $config = \Drupal::configFactory()->getEditable('mcp_server.resource_providers');
+  $plugins = $config->get('plugins') ?? [];
+  $plugins['openui_umami'] ??= ['id' => 'openui_umami', 'enabled' => TRUE, 'configuration' => []];
+  $config->set('plugins', $plugins)->save();
+}
+
+/**
+ * Implements hook_uninstall().
+ */
+function openui_umami_mcp_uninstall(): void {
+  $config = \Drupal::configFactory()->getEditable('mcp_server.resource_providers');
+  $plugins = $config->get('plugins') ?? [];
+  unset($plugins['openui_umami']);
+  $config->set('plugins', $plugins)->save();
+}

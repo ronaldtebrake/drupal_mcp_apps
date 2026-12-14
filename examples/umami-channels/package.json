@@ -1,0 +1,13 @@
+{
+  "name": "drupal-openui-channels-preview",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "start": "node preview.mjs",
+    "test": "node --test preview.test.mjs"
+  },
+  "dependencies": {
+    "@openuidev/channels": "0.3.0"
+  }
+}

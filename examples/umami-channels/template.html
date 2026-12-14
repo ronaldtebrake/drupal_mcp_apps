@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Dinner for four · OpenUI for Drupal</title>
+<style>
+:root { --ink:#123c34; --dim:#5b6b64; --rule:#cdd3c8; --tomato:#d94b2c; --paper:#faf8f0; --slack:#1d1c1d; }
+* { box-sizing:border-box }
+body { margin:auto; width:min(1220px,89%); background:var(--paper); color:var(--ink); font:normal 16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif; -webkit-font-smoothing:antialiased }
+button { cursor:pointer; font:inherit; color:inherit; border:0; background:none }
+button:focus-visible, pre:focus-visible { outline:3px solid var(--tomato); outline-offset:4px }
+header,footer,.row,.brand,#inspect,.local { display:flex; align-items:center; justify-content:space-between; gap:12px }
+header { min-height:92px; border-bottom:1px solid var(--rule) }
+.brand { font-size:21px; font-weight:700; letter-spacing:-.7px }
+.brand span span { font-weight:430 }
+.local { font-size:14px; font-weight:540; gap:9px }
+.local:before { content:''; width:8px; height:8px; border-radius:50%; background:var(--tomato); box-shadow:0 0 0 4px #d94b2c15 }
+main { display:grid; grid-template-columns: minmax(0, 0.81fr) minmax(0, 1.25fr); gap:clamp(34px,6.6vw,112px); align-items:center; min-height:calc(100svh - 172px); padding:44px 0 55px }
+.art { width:clamp(181px,18vw,252px); aspect-ratio:1.55; object-fit:contain; object-position:left center; display:block; margin:0 0 20px -4px; transform:rotate(-5deg) }
+h1 { margin:0; font:normal clamp(68px,7vw,100px)/.94 Georgia,serif; letter-spacing:-.063em }
+h1 em { font-size:1.1em; color:var(--tomato) }
+.intro { font-size:clamp(17px,1.35vw,21px); letter-spacing:-.03em; line-height:1.52; margin:28px 0 0; max-width:32ch; color:#405c51 }
+.label { font-size:12px; font-weight:730; line-height:1.3; letter-spacing:.14em; text-transform:uppercase; display:flex; gap:10px; align-items:center }
+.row { min-height:32px; margin:0 0 15px }
+#inspect { gap:8px; font-size:14px; font-weight:630; padding:6px 0 }
+#inspect:hover,#inspect[aria-expanded=true] { color:#b6381b }
+article { background:white; color:var(--slack); border:1px solid #d5d9d2; border-radius:20px; box-shadow:0 10px 24px #30493607; padding:clamp(22px,2.7vw,42px); font-size:clamp(16px,1.25vw,19px); line-height:1.42; letter-spacing:-.015em }
+h2 { font-size:clamp(23px,2vw,29px); margin:0 0 12px; line-height:1.25; letter-spacing:-.036em }
+#answer { margin:0; min-height:2.84em; text-wrap:pretty }
+hr { margin:10px 0 23px; border:0; border-top:1px solid #e1e2e0 }
+.grid { display:grid; grid-template-columns:1fr 1fr; gap:24px; align-items:start }
+.grid strong { display:block; max-width:22ch; margin-bottom:6px; min-height:2.84em }
+.grid span { color:#4d4d4e; font-size:.94em }
+.source { font-size:14px; color:#646464; margin:25px 0 20px }
+#action { border:1px solid #939995; background:white; border-radius:7px; color:#252825; font-weight:620; font-size:16px; padding:8px 17px; line-height:1.42; transition:background .15s, color .15s }
+#action:hover { background:#f3f5f2; border-color:#49594f }
+#action:active { background:#e9ede9 }
+#payload { border-radius:16px; overflow:hidden; background:#123c34; color:#fffbee; align-self:center }
+#payload .row { padding:18px 22px; background:#194940; margin:0; font-size:13px }
+#payload strong { font-family:ui-monospace,Menlo,monospace; color:#ffb998; font-weight:600 }
+pre { margin:0; padding:20px 22px; font:13px/1.7 ui-monospace,Menlo,monospace; white-space:pre-wrap; overflow-wrap:anywhere; max-height:clamp(300px,53vh,515px); overflow:auto; scrollbar-color:#619286 #123c34 }
+footer { min-height:80px; border-top:1px solid var(--rule); font-size:14px; color:var(--dim) }
+footer b { color:var(--ink); font-weight:620 }
+[hidden] { display:none !important }
+@media(max-height:760px) and (min-width:951px){
+header { min-height:72px } footer{min-height:62px} main{min-height:calc(100svh - 134px);padding:28px 0 38px}
+.art{width:180px} h1{font-size:76px} .intro{font-size:18px;margin-top:22px}
+}
+@media(max-width:950px){
+body{width:min(650px,89%)}
+header{min-height:76px}main{display:flex;flex-direction:column;align-items:stretch;min-height:auto;gap:32px;padding:35px 0}
+.art {float:right;width:38%;margin:12px 0 0 14px} h1{font-size:clamp(47px,9vw,67px)}.intro{max-width:100%;margin-top:22px}
+#payload {order:3;max-width:100%}footer{min-height:72px}
+}
+@media(max-width:560px){
+header .brand{font-size:17px;gap:7px}header .brand svg {width:24px} .local{font-size:12px}
+.label{font-size:10px;letter-spacing:.1em;gap:6px}#inspect{font-size:13px;gap:6px}
+footer{display:block;padding:18px 0;font-size:13px}footer b{display:block;margin-bottom:2px}
+.grid{grid-template-columns:1fr;gap:17px}.grid strong{min-height:0;max-width:none;margin-bottom:2px}
+#answer{min-height:0}hr{margin:20px 0}.source{margin:18px 0}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><svg width="32" height="38" viewBox="0 0 36 42" aria-hidden="true"><path fill="currentColor" d="M17 0C17 10 1 17 1 26a17 16 0 0 0 34 0C35 14 21 10 17 0Z"/><path fill="#faf8f0" d="M18 13q1 11 11 12-10 1-11 12-1-11-11-12 10-1 11-12Z"/></svg><span>OpenUI <span>for Drupal</span></span></div>
+  <span class="local">Local preview</span>
+</header>
+<main>
+  <section id="story">
+    <img class="art" src="data:image/webp;base64,ARTWORK_BASE64" alt="">
+    <h1>What’s for<br><em>dinner?</em></h1>
+    <p class="intro">Codex picked two recipes from Drupal’s Umami site. OpenUI Channels turns the same recipe data into a Slack message.</p>
+  </section>
+  <section id="payload" aria-label="Block Kit JSON" hidden>
+    <div class="row"><strong id="file"></strong><span>Block Kit JSON</span></div>
+    <pre tabindex="0" aria-label="Generated message JSON"></pre>
+  </section>
+  <section id="demo" aria-label="Local Slack Block Kit preview">
+    <div class="row">
+      <span class="label"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="16" height="16" rx="3"/><path d="M2 8h16M9 8v10"/></svg>Slack Block Kit</span>
+      <button id="inspect" aria-expanded="false" aria-controls="payload">
+        <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m7 6-6 6 6 6m10-12 6 6-6 6M14 4l-4 16"/></svg>
+        <span>Show JSON</span>
+      </button>
+    </div>
+    <article aria-labelledby="heading">
+      <h2 id="heading"></h2>
+      <p id="answer" aria-live="polite" aria-atomic="true"></p>
+      <hr>
+      <div class="grid"></div>
+      <p class="source"></p>
+      <button id="action"></button>
+    </article>
+    <noscript>Please enable JavaScript for the local preview.</noscript>
+  </section>
+</main>
+<footer><b>OpenUI Channels</b><span>Runs offline. Nothing is sent to Slack.</span></footer>
+<script id="data" type="application/json"><!--PAYLOAD--></script>
+<script>
+const messages = JSON.parse(document.querySelector('#data').textContent);
+const get = s => document.querySelector(s);
+let view = 'prep';
+function render() {
+  const {blocks} = messages[view];
+  get('#heading').textContent = blocks[0].text.text;
+  const summary = blocks[1].text.text;
+  const match = summary.match(/^\*([^*]+)\*(.*)$/);
+  if (match) {
+    const title = document.createElement('strong');
+    title.textContent = match[1];
+    get('#answer').replaceChildren(title, match[2]);
+  } else {
+    get('#answer').textContent = summary;
+  }
+  get('.grid').replaceChildren(...blocks[3].fields.map(field => {
+    const [label, content] = field.text.split('\n');
+    const div = document.createElement('div');
+    const strong = document.createElement('strong');
+    const value = document.createElement('span');
+    strong.textContent = label.replaceAll('*', '');
+    value.textContent = content;
+    div.append(strong, value);
+    return div;
+  }));
+  get('.source').textContent = blocks[4].elements[0].text;
+  get('#action').textContent = blocks[5].elements[0].text.text;
+  get('#file').textContent = 'slack-' + view + '.json';
+  get('pre').textContent = JSON.stringify(messages[view], null, 2);
+}
+get('#action').onclick = () => {
+  view = view === 'prep' ? 'cook' : 'prep';
+  render();
+};
+get('#inspect').onclick = () => {
+  const show = get('#payload').hidden;
+  get('#payload').hidden = !show;
+  get('#story').hidden = show;
+  get('#inspect').setAttribute('aria-expanded', String(show));
+  get('#inspect span').textContent = show ? 'Hide JSON' : 'Show JSON';
+  if (show) get('pre').scrollTop = 0;
+  if (matchMedia('(max-width:950px)').matches) get('#demo').scrollIntoView();
+};
+render();
+</script>
+</body>
+</html>

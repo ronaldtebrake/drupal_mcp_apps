@@ -11,7 +11,7 @@ use Drupal\Core\Render\RendererInterface;
 use Drupal\Core\Url;
 use Drupal\mcp_apps\AppResourceBuilder;
 use Drupal\mcp_apps_commerce_demo\Shop;
-use Drupal\mcp_apps_openui\Composition;
+use Drupal\openui\Composition;
 use Symfony\Component\DependencyInjection\ContainerInterface;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
@@ -35,7 +35,7 @@ final class ShopController extends ControllerBase {
    * {@inheritdoc}
    */
   public static function create(ContainerInterface $container): static {
-    return new static($container->get('mcp_apps_commerce_demo.shop'), $container->get('mcp_apps_openui.composition'), $container->get('renderer'), $container->get('csrf_token'), $container->get('mcp_apps.resource_builder'));
+    return new static($container->get('mcp_apps_commerce_demo.shop'), $container->get('openui.composition'), $container->get('renderer'), $container->get('csrf_token'), $container->get('mcp_apps.resource_builder'));
   }
 
   /**
