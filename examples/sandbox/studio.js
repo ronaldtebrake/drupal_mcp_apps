@@ -1,11 +1,10 @@
+import { displayMenu, menuProgram, printSheets } from './menu.js';
 import { createCompactLibrary, createDrupalRenderer, createPreviewFrame, createViewQuery } from './renderer.js';
 
 const el = id => document.getElementById(id);
 const all = selector => [...document.querySelectorAll(selector)];
 const bytes = source => new TextEncoder().encode(source).length;
 const edit = 'main = RecipeCard("20")';
-const query = 'root = Cards(recipes.ids)\n$minutes = 10\nrecipes = Query("quick_recipes", {minutes: $minutes}, {ids: []})';
-
 // A preview is an opaque document. Only resolve digests that Drupal supplied
 // with this exact preview, and only open entries in this session's catalog.
 export function matchRecipe(navigation, recipes, id) {
@@ -17,19 +16,20 @@ export function matchRecipe(navigation, recipes, id) {
   return recipes.find(item => new URL(item.url, url.origin).href === url.href);
 }
 
-export function setupStudio({ request, recipes }, { showRecipe, first, followUp, replay }) {
+export function setupStudio({ request, recipes }, { showRecipe, first, followUp, replay, pickedMain }) {
   const frame = el('work-frame');
   const status = el('work-status');
   const lines = [...first.program.split('\n').slice(0, 2), 'pair = Columns(main, soup)', 'main = RecipeCard("3")', 'soup = RecipeCard("4")'];
-  const source = () => lines.join('\n');
-  const buttons = all('#work button');
+  let programLines = lines, mainId = '3', draft, page, focusBlock, display = 'guest';
+  const source = () => programLines.join('\n');
   const receipt = el('receipt');
   let section, audience, session, preview, renderer, view, navigation, compact, state;
   let generation = 0, changed = false, token, ready = false;
   function busy(value) {
     ready = !value;
+    el('view-filters').disabled = value && !view;
     el('workspace').setAttribute('aria-busy', String(value));
-    for (const button of buttons) button.disabled = value;
+    for (const button of all('#work button')) button.disabled = value;
   }
   function report(message, code = '') {
     status.dataset.code = code;
@@ -39,7 +39,7 @@ export function setupStudio({ request, recipes }, { showRecipe, first, followUp,
     console.error('Studio', error);
     report('Unable to verify this result. Select a demo to start again.', 'error');
     busy(false);
-    for (const button of buttons) if (!button.dataset.audience) button.disabled = true;
+    for (const button of all('#work button')) if (!button.dataset.audience) button.disabled = true;
   }
   function run(action) {
     const current = generation;
@@ -49,6 +49,7 @@ export function setupStudio({ request, recipes }, { showRecipe, first, followUp,
   }
   function clear() {
     el('recipe').close();
+    el('native-editor').close();
     renderer?.dispose();
     view?.dispose();
     preview?.dispose();
@@ -57,6 +58,9 @@ export function setupStudio({ request, recipes }, { showRecipe, first, followUp,
     navigation = {};
     state = session = renderer = preview = view = null;
     receipt.hidden = true;
+    el('paper').replaceChildren();
+    el('blocks').replaceChildren();
+    el('membership').replaceChildren();
     for (const dialog of [el('collection'), el('editor')]) dialog.close();
   }
   window.addEventListener('message', event => {
@@ -75,7 +79,7 @@ export function setupStudio({ request, recipes }, { showRecipe, first, followUp,
     const expanded = compact.expand(text);
     const program = el('work-source');
     program.replaceChildren();
-    for (const [index, line] of lines.entries()) {
+    for (const [index, line] of programLines.entries()) {
       if (index) program.append('\n');
       if (line === edit || index === 4) {
         const mark = document.createElement('mark');
@@ -85,7 +89,7 @@ export function setupStudio({ request, recipes }, { showRecipe, first, followUp,
     }
     el('canonical').textContent = expanded;
     el('work-label').textContent = 'Compact OpenUI · ' + bytes(text) + ' B vs ' + bytes(expanded) + ' B';
-    el('quick').hidden = section !== 'studio' || audience !== 'en' || lines[3] === edit;
+    el('quick').hidden = section !== 'studio' || audience !== 'en' || mainId !== '3';
   }
 
   // Every new account or content revision must be authorized from scratch.
@@ -108,6 +112,7 @@ export function setupStudio({ request, recipes }, { showRecipe, first, followUp,
         rendered = true;
         navigation = metadata.navigation;
         frame.hidden = false;
+        if (section === 'menu' && display === 'print') printSheets(html);
         preview.render(html);
       },
       onState(snapshot) {
@@ -117,45 +122,76 @@ export function setupStudio({ request, recipes }, { showRecipe, first, followUp,
           rendered = false;
           report(message);
           busy(false);
+          if (focusBlock && section === 'canvas') {
+            all('#blocks li').find(row => row.dataset.block === focusBlock)?.querySelector('button').focus({ preventScroll: true });
+            focusBlock = null;
+          }
         }
       },
     });
   }
 
-  function runView() {
+  const query = (name, args) => request('query', { name, args });
+  function runView(schema) {
     view = createViewQuery({
-      query: (name, args) => request('query', { name, args }),
-      onState({ minutes, ids, loading, error, program }) {
+      ...schema, controls: el('view-filters'), query,
+      onState({ minutes, args, ids, loading, error, program }) {
         for (const button of all('[data-minutes]')) button.setAttribute('aria-pressed', Number(button.dataset.minutes) === minutes);
-        el('work-label').textContent = 'Drupal Views · $minutes = ' + minutes;
-        el('work-source').textContent = query;
+        el('work-label').textContent = 'Drupal Views · ' + Object.entries(args).map(([key, value]) => '$' + key + ' = ' + value).join(' · ');
+        el('work-source').textContent = view.source;
         frame.hidden = true;
         renderer?.dispose();
         busy(loading);
         if (loading) return report('Running the recipe View…');
         if (error) return report(error, 'error');
-        if (!ids.length) return report('No recipes within ' + minutes + ' minutes. Try a little longer.', 'empty');
+        if (!ids.length) return report('No recipes match. Try more time or a different filter.', 'empty');
         busy(true);
-        openRenderer(ids.length + ' recipes · Up to ' + minutes + ' minutes of preparation');
+        openRenderer(ids.length + (ids.length === 1 ? ' recipe' : ' recipes') + ' · Up to ' + minutes + ' minutes of preparation');
         void renderer.update(program);
       },
     });
-    view.update(query);
+    view.update(view.source);
   }
 
   async function load(current, message) {
-    const next = await request('start', { audience });
+    const context = section;
+    const mode = context === 'menu' ? 'openui_' + display : 'card';
+    const [next, schema, record] = await Promise.all([
+      request('start', { audience }),
+      ['views', 'menu'].includes(context) ? request('filters') : null,
+      context === 'canvas' ? request('canvas_open', { id: page.id })
+        : context === 'menu' && draft ? request('menu', { id: draft.id, mode }) : null,
+    ]);
     if (current !== generation) return;
     session = next;
     preview = createPreviewFrame(frame);
-    if (section === 'views') return runView();
+    if (section === 'views') return runView(schema);
+    if (context === 'canvas' || context === 'menu') {
+      const arranging = context === 'canvas';
+      if (arranging) page = record;
+      else if (record) draft = record;
+      const ids = arranging ? page.items.map(item => item.id) : draft?.ids || [mainId, '4'];
+      const dishes = ids.map(id => next.recipes.find(recipe => recipe.entity_id === id));
+      if (dishes.some(dish => !dish)) throw new Error('A recipe is no longer available.');
+      const defaults = schema && Object.fromEntries(schema.filters.map(filter => [filter.id, filter.value]));
+      const matches = arranging ? [] : (await query(schema.name, { ...defaults, minutes: 10 })).ids;
+      if (current !== generation) return;
+      const summary = displayMenu({ draft, page: arranging ? page : null, dishes, matches, mode: display, move });
+      message = message || summary;
+      programLines = menuProgram(ids, arranging || display === 'guest');
+    }
     compact = createCompactLibrary(session.catalog, {
       Columns: 'openui_content:columns',
-      RecipeCard: { component: 'openui_content:entity', props: ['entity_id'], fixed: { entity_type: 'node', view_mode: 'card' } },
+      RecipeCard: { component: 'openui_content:entity', props: ['entity_id'], fixed: { entity_type: 'node', view_mode: mode } },
     });
     showSource();
-    openRenderer(message);
+    openRenderer(message || languageMessage());
     await renderer.update(source());
+  }
+
+  function languageMessage() {
+    return audience === 'es' ? 'Spanish translation · Same OpenUI program'
+      : 'Two recipe IDs · Drupal supplies every title, image and link';
   }
 
   function select(name, language = 'en', message) {
@@ -164,9 +200,13 @@ export function setupStudio({ request, recipes }, { showRecipe, first, followUp,
     clear();
     section = name;
     audience = language;
+    programLines = lines;
     const dinner = section === 'dinner';
+    const menu = section === 'menu';
+    const studio = section === 'studio';
+    const views = section === 'views';
     for (const link of all('#sections a')) {
-      if (link.hash === '#' + section) link.setAttribute('aria-current', 'page');
+      if (link.hash === '#' + (dinner || views ? section : 'studio')) link.setAttribute('aria-current', 'page');
       else link.removeAttribute('aria-current');
     }
     el('dinner-page').hidden = !dinner;
@@ -178,13 +218,22 @@ export function setupStudio({ request, recipes }, { showRecipe, first, followUp,
     }
     busy(true);
     report('Asking Drupal…');
-    el('edit-guide').hidden = el('toolbar').hidden = section !== 'studio';
-    el('view-guide').hidden = section !== 'views';
-    el('expanded').hidden = section === 'views';
-    el('revise').hidden = el('draft').hidden = language !== 'en';
+    el('edit-guide').hidden = el('toolbar').hidden = !studio;
+    el('view-guide').hidden = !views;
+    el('menu-guide').hidden = el('displays').hidden = !menu;
+    el('canvas-guide').hidden = section !== 'canvas';
+    el('expanded').hidden = views;
+    el('print').hidden = !menu || display !== 'print';
+    el('menu-save').hidden = !!draft;
+    el('to-canvas').hidden = !draft;
+    el('to-canvas').textContent = page ? 'Open Canvas page' : 'Create Canvas page';
+    el('saved-link').hidden = !draft;
+    el('open-menu').textContent = draft ? 'Open ' + draft.title : 'Preview menu';
+    el('revise').hidden = el('draft').hidden = el('menu-access').hidden = language !== 'en';
     for (const button of all('[data-audience]')) button.setAttribute('aria-pressed', button.dataset.audience === language);
+    for (const button of all('[data-mode]')) button.setAttribute('aria-pressed', button.dataset.mode === display);
+    el('quick').hidden = !studio || language !== 'en' || mainId !== '3';
     if (language === 'limited') {
-      el('quick').hidden = true;
       run(async () => {
         const { session_id } = await request('start', { audience: language });
         const result = await request('preview', { session_id, composition, audience: language });
@@ -195,10 +244,52 @@ export function setupStudio({ request, recipes }, { showRecipe, first, followUp,
       });
       return;
     }
-    if (compact && section !== 'views') showSource();
-    else el('work-source').textContent = el('work-label').textContent = el('canonical').textContent = '';
-    run(() => load(current, message || (language === 'es' ? 'Spanish translation · Same OpenUI program'
-        : 'Two recipe IDs · Drupal supplies every title, image and link')));
+    el('work-source').textContent = el('work-label').textContent = el('canonical').textContent = '';
+    run(() => load(current, message));
+  }
+
+  el('take-to-studio').onclick = () => {
+    const id = pickedMain();
+    if (recipes.some(recipe => recipe.entity_id === id) && id !== '4') {
+      mainId = id;
+      lines[3] = 'main = RecipeCard("' + id + '")';
+    }
+  };
+  for (const button of all('[data-mode]')) {
+    button.onclick = () => {
+      if (!ready || display === button.dataset.mode) return;
+      display = button.dataset.mode;
+      select('menu');
+    };
+  }
+  el('print').onclick = () => window.print();
+
+  el('show-editor').onclick = () => el('native-editor').showModal();
+  el('to-canvas').onclick = () => {
+    if (!ready || !draft) return;
+    if (page) return void (location.hash = 'canvas');
+    const current = generation;
+    busy(true);
+    report('Creating an unpublished Canvas page…');
+    run(async () => {
+      const created = await request('canvas_create', { collection: draft.id });
+      if (current !== generation) return;
+      page = created;
+      location.hash = 'canvas';
+    });
+  };
+  function move(order, uuid) {
+    if (!ready || section !== 'canvas') return;
+    const current = generation;
+    busy(true);
+    report('Saving the new block order…');
+    run(async () => {
+      const saved = await request('canvas_reorder', { id: page.id, order, revision: page.revision });
+      if (current !== generation) return;
+      page = saved;
+      focusBlock = uuid;
+      select('canvas', 'en', 'Canvas revision ' + page.revision + ' saved · Same two recipe references');
+    });
   }
 
   for (const button of all('[data-audience]')) {
@@ -218,6 +309,7 @@ export function setupStudio({ request, recipes }, { showRecipe, first, followUp,
       await instance.triggerAction(0, state.actions);
       await instance.patch([edit]);
       if (current !== generation) return;
+      mainId = '20';
       lines[3] = edit;
       showSource();
       report('One line changed · ' + bytes(edit) + ' B edit instead of ' + bytes(compact.expand(edit)) + ' B');
@@ -228,27 +320,38 @@ export function setupStudio({ request, recipes }, { showRecipe, first, followUp,
   const editor = el('editor');
   const title = el('recipe-title');
   const difficulty = el('difficulty');
-  const soup = recipes.find(recipe => recipe.entity_id === '4');
-  el('revise').onclick = () => {
-    title.value = soup.title;
-    difficulty.value = soup.difficulty;
+  const dish = el('dish');
+  const prep = el('prep');
+  dish.onchange = () => {
+    const recipe = session.recipes.find(item => item.entity_id === dish.value);
+    title.value = recipe.title;
+    difficulty.value = recipe.difficulty;
+    prep.value = recipe.preparation_minutes;
+  };
+  el('menu-edit').onclick = el('revise').onclick = () => {
+    if (!ready) return;
+    const menu = section === 'menu';
+    const ids = menu && draft ? draft.ids : [mainId, '4'];
+    dish.replaceChildren(...ids.map(id => new Option(session.recipes.find(item => item.entity_id === id).title, id)));
+    dish.value = menu ? ids[0] : '4';
+    dish.onchange();
     editor.showModal();
-    title.select();
+    (menu ? prep : title).select();
   };
   el('edit-form').onsubmit = event => {
     event.preventDefault();
     if (!ready) return;
     if (!title.value.trim()) return title.focus();
     const current = generation;
-    const fields = { title: title.value.trim(), difficulty: difficulty.value };
+    const fields = { id: dish.value, title: title.value.trim(), minutes: prep.valueAsNumber, difficulty: difficulty.value };
     busy(true);
     editor.close();
     report('Saving a Drupal revision…');
     run(async () => {
       const saved = await request('revise', fields);
-      Object.assign(soup, fields);
+      Object.assign(recipes.find(item => item.entity_id === fields.id), saved.recipe);
       changed = true;
-      if (current === generation) select('studio', 'en', 'Revision ' + saved.revision + ' saved · OpenUI unchanged');
+      if (current === generation) select(section, 'en', 'Revision ' + saved.revision + ' saved · OpenUI unchanged');
       else if (section === 'dinner') replay();
     });
   };
@@ -263,7 +366,7 @@ export function setupStudio({ request, recipes }, { showRecipe, first, followUp,
     el('review').hidden = false;
     for (const control of collection.querySelectorAll('button, input')) control.disabled = false;
   }
-  el('draft').onclick = () => {
+  el('menu-save').onclick = el('draft').onclick = () => {
     resetReview();
     receipt.hidden = true;
     collection.showModal();
@@ -297,11 +400,11 @@ export function setupStudio({ request, recipes }, { showRecipe, first, followUp,
         } else {
           const saved = await request('create', { session_id, token });
           if (current !== generation) return;
-          const heading = document.createElement('strong');
-          heading.textContent = saved.title + ' · Unpublished';
-          receipt.replaceChildren(heading, 'Drupal node ' + saved.id + ' · Revision ' + saved.revision + ' · Recipe references ' + saved.ids.join(', '));
-          receipt.hidden = false;
+          draft = saved;
+          page = null;
           collection.close();
+          if (section === 'menu') select('menu');
+          else location.hash = 'menu';
         }
       } catch (error) {
         collection.close();
@@ -314,7 +417,8 @@ export function setupStudio({ request, recipes }, { showRecipe, first, followUp,
 
   function route() {
     const name = location.hash.slice(1);
-    select(['studio', 'views'].includes(name) ? name : 'dinner');
+    if (name === 'canvas' && !page) return select('studio');
+    select(['studio', 'views', 'menu', 'canvas'].includes(name) ? name : 'dinner');
   }
   window.addEventListener('hashchange', () => {
     window.scrollTo(0, 0);

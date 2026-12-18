@@ -98,7 +98,9 @@ final class UmamiRenderer {
       }
       $entity = $node['component'] === 'openui_content:entity';
       $keys = $entity ? ['entity_type', 'entity_id', 'view_mode'] : ['entity_type', 'entity_id', 'view_mode', 'field_name'];
-      if (array_diff(array_keys($props), $keys) || ($props['view_mode'] ?? NULL) !== ($entity ? 'card' : 'full') || (!$entity && !in_array($props['field_name'] ?? NULL, UmamiCatalog::FIELDS, TRUE))) {
+      // The optional displays must also be enabled in the site's bindings.
+      $modes = $entity ? ['card', 'openui_guest', 'openui_kitchen', 'openui_shopping', 'openui_print'] : ['full'];
+      if (array_diff(array_keys($props), $keys) || !in_array($props['view_mode'] ?? NULL, $modes, TRUE) || (!$entity && !in_array($props['field_name'] ?? NULL, UmamiCatalog::FIELDS, TRUE))) {
         throw new \InvalidArgumentException('Render recipe cards and approved native fields without model-authored facts.');
       }
       $ids[] = $props['entity_id'];

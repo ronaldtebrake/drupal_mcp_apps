@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Drupal\openui_umami\Controller;
 
 use Drupal\Core\Controller\ControllerBase;
+use Drupal\Core\Url;
 use Drupal\openui_umami\UmamiGenerator;
 use Drupal\openui_umami\UmamiRenderer;
 use Symfony\Component\DependencyInjection\ContainerInterface;
@@ -77,6 +78,12 @@ final class UmamiController extends ControllerBase {
           throw new \InvalidArgumentException('Use an installed theme name.');
         }
         $result = $this->renderer->start($args['theme'] ?? '');
+        if ($this->moduleHandler()->moduleExists('openui_drafts')) {
+          $review = Url::fromRoute('openui_drafts.review', ['session_id' => $result['session_id']]);
+          if ($review->access()) {
+            $result['collection_url'] = $review->toString();
+          }
+        }
       }
       else {
         if (!is_string($args['session_id'] ?? NULL)) {

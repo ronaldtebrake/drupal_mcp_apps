@@ -28,12 +28,17 @@ Open **Inspect OpenUI Lang** for the source, preview request count, first-card t
 | [Studio](https://ronaldtebrake.github.io/drupal_mcp_apps/#studio) | Choose **Find a quicker main**. Compact component calls reduce the first program from 406 to 170 UTF-8 bytes and the edit from 111 to 23. Expand the comparison to see the full program. |
 | **Edit in Drupal** | Rename the soup and save an English revision. The card updates. The OpenUI still says `soup = RecipeCard("4")`. |
 | **Español** and **Restricted** | Drupal serves the existing Spanish translation. A different demo account receives a permission denial and no preview HTML. |
-| **English** → **Save as draft** | Review the names, then explicitly create an unpublished Drupal collection. The receipt comes from reading the saved node and its ordered references. |
-| [Prep time](https://ronaldtebrake.github.io/drupal_mcp_apps/#views) | Set the preparation limit to 5 minutes. An OpenUI `Query` runs the approved Drupal View. Set it to 2 for an empty result. |
+| **English** → **Save as draft** | Review the names and create an unpublished collection. Drupal reads the saved references and opens your menu. |
+| **Edit a recipe** | Change the mushroom toast from 3 to 12 minutes of prep. It stays on your menu and drops out of the 10-minute View. The menu revision and OpenUI stay the same. |
+| **Guest menu**, **Kitchen**, **Shopping list** and **Print layout** | Four native Drupal displays use the same recipe references. Try ticking the ingredients or printing a sheet. |
+| **Create Canvas page** | Move one block, then return to the menu. The new Canvas revision stores its own order. The original collection keeps its order. |
+| [Drupal Views](https://ronaldtebrake.github.io/drupal_mcp_apps/#views) | Choose 15 minutes, Easy and Main courses. OpenUI discovers the controls from Drupal and runs the approved View as you change them. |
 
-Reload the page to discard the local revisions, drafts and favourites.
+The [sandbox](docs/sandbox.md) runs Drupal 11, Canvas and SQLite in your tab via WebAssembly (about 22 MB on first load). It combines the recorded Drupal AI Chatbot replies with the MCP App’s picker controls. Drupal checks access and renders the cards live. Reload to discard local changes. No model or MCP server runs in the sandbox.
 
-The [sandbox](docs/sandbox.md) runs Drupal 11 and SQLite in your tab via WebAssembly (about 21 MB on first load). It combines the recorded Drupal AI Chatbot replies with the MCP App’s picker controls. Drupal checks access and renders the cards live. No model or MCP server runs in the sandbox.
+The sandbox edits real unpublished Canvas pages through a small set of controls. [Try the full visual editor locally](examples/umami-site/README.md#drupal-studio-and-canvas) to choose a different recipe by title, switch a single block to Kitchen or arrange the page in Layers.
+
+[![Native Drupal Canvas showing two OpenUI blocks with Kitchen selected for the first recipe.](docs/buildathon/Canvas-editor.png)](docs/buildathon/Canvas-editor.png)
 
 **[Watch the two-minute demo (MP4, 24 MB)](https://raw.githubusercontent.com/ronaldtebrake/drupal_mcp_apps/main/docs/buildathon/OpenUI-for-Drupal-Buildathon.mp4)** for the original Drupal AI Chatbot and MCP App conversations · [17-second teaser](https://raw.githubusercontent.com/ronaldtebrake/drupal_mcp_apps/main/docs/buildathon/OpenUI-for-Drupal-Teaser.mp4) · [Transcript](docs/buildathon/Transcript.md) · [How the three operations work](docs/buildathon/README.md#the-three-operations) · [Verify the demo](#verify-the-demo)
 
@@ -103,7 +108,7 @@ setting up a Drupal database, model or API key.
 ```sh
 git clone https://github.com/ronaldtebrake/drupal_mcp_apps.git
 git clone --branch 1.0.x --single-branch https://git.drupalcode.org/project/openui.git drupal_openui
-git -C drupal_openui checkout --detach 9e861a28e12d7d8943f11b6b7a840de2dbdc945b
+git -C drupal_openui checkout --detach e62afcb9f0b4f1cbc017905843704fde88e21291
 cd drupal_mcp_apps
 npm run verify
 ```

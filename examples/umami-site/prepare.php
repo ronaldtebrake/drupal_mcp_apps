@@ -102,10 +102,10 @@ if ($operation === 'project') {
   foreach (['config', 'dist', 'patches', 'src', 'ui', 'composer.json', 'LICENSE.txt', 'THIRD_PARTY_NOTICES.md', 'README.md', 'modules/openui_content'] as $path) {
     copyPackage($openui . '/' . $path, $snapshot . '/' . $path);
   }
-  // Only the disposable browser application uses the Studio features.
-  // Keep the HTTP and MCP installers' minimal package snapshots intact.
-  if (getenv('OPENUI_BROWSER_SANDBOX') === '1') {
-    foreach (['openui_views', 'openui_drafts'] as $extension) {
+  // Keep the standard HTTP and MCP installers' minimal snapshots intact.
+  $studio = ($argv[6] ?? '') === '1';
+  if ($studio) {
+    foreach (['openui_views', 'openui_drafts', 'openui_canvas', 'openui_recipe_modes'] as $extension) {
       copyPackage("$openui/modules/$extension", "$snapshot/modules/$extension");
     }
   }
@@ -138,6 +138,9 @@ if ($operation === 'project') {
     }
   }
   $manifest['require']['drupal/openui'] = '1.0.x-dev';
+  if ($studio) {
+    $manifest['require']['drupal/canvas'] = '1.14.2';
+  }
   unset($manifest['require']['drupal/ai']);
   $manifest['require']['drush/drush'] = '^13.7';
   if ($mcp) {

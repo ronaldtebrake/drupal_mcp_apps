@@ -25,7 +25,7 @@ const liveSource = (mode = 'discovery') => {
 };
 const boot = (generation = { configured: false }) => ({ generation, example, tree: [] });
 
-function harness(t, { initialBoot = boot(), generate, markup = '<div id="app"></div>' } = {}) {
+function harness(t, { initialBoot = boot(), generate, reviewUrl, markup = '<div id="app"></div>' } = {}) {
   const dom = new JSDOM(markup, { url: 'https://drupal.invalid/recipes' });
   const previous = globalThis.window;
   globalThis.window = dom.window;
@@ -38,7 +38,7 @@ function harness(t, { initialBoot = boot(), generate, markup = '<div id="app"></
       yield* generate(args);
     },
     transport: {
-      start: async () => ({ session_id: `session-${++starts}`, theme: 'umami', catalog: {} }),
+      start: async () => ({ session_id: `session-${++starts}`, theme: 'umami', catalog: {}, collection_url: reviewUrl }),
       preview: async ({ composition }) => {
         requests.push(composition);
         const cards = recipeIds(composition).map((id) => `<article class="umami-card" data-component-id="umami:card">${id}</article>`).join('');
@@ -255,4 +255,21 @@ test('the source inspector treats markup-like text as text and preserves Drupal 
     assert.equal(second.promptInput, textarea);
     assert.equal(root.querySelectorAll('.oui-story').length, 1);
   } finally { dom.window.close(); }
+});
+
+test('the site offers review only for a completed preview with a local session URL', async (t) => {
+  const h = harness(t, { reviewUrl: '/openui/collection/example' });
+  assert(h.q('.oui-draft').hidden);
+  await h.settled();
+  assert.equal(h.q('.oui-draft').hidden, false);
+  assert.equal(h.q('.oui-draft').href, 'https://drupal.invalid/openui/collection/example');
+  h.app.cancel();
+  assert(h.q('.oui-draft').hidden);
+});
+
+test('the site cannot send draft review to another origin', async (t) => {
+  const h = harness(t, { reviewUrl: 'https://other.invalid/review' });
+  await h.settled();
+  assert(h.q('.oui-draft').hidden);
+  assert.equal(h.q('.oui-draft').getAttribute('href'), null);
 });

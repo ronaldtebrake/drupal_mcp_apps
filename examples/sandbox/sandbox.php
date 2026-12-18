@@ -93,27 +93,39 @@ switch ($call['method']) {
     $result = \Drupal::service('openui_views.query')->execute($call['name'], $call['args']);
     break;
 
+  case 'filters':
+    $result = \Drupal::service('openui_views.query')->describe('quick_recipes');
+    break;
+
   case 'revise':
-    // Only the explicit studio form edits the English soup fixture. Never
-    // interpret model output or accept arbitrary fields, IDs or HTML.
-    $soup = Node::load(4);
+    // Only the explicit studio form edits these local English fixtures.
+    // Never interpret model output or accept arbitrary fields, IDs or HTML.
+    $id = $call['id'];
+    $minutes = $call['minutes'];
     $name = trim($call['title']);
     $difficulty = $call['difficulty'];
-    if (!$soup->access('update') || !$soup->get('title')->access('edit') || !$soup->get('field_difficulty')->access('edit')
-      || !$account->hasPermission('use editorial transition publish') || $spanish
+    if ($spanish || !in_array($id, ['1', '3', '4', '6', '7', '20'], TRUE)
+      || !is_int($minutes) || $minutes < 1 || $minutes > 120
       || $name === '' || mb_strlen($name) > 65 || preg_match('/[<>\p{C}]/u', $name) !== 0
       || !in_array($difficulty, ['easy', 'medium', 'hard'], TRUE)) {
       throw new InvalidArgumentException('The local recipe change is not allowed.');
     }
-    $soup->setTitle($name)->set('field_difficulty', $difficulty);
-    $soup->setNewRevision(TRUE);
-    $soup->setRevisionUserId($account->id());
-    $soup->set('moderation_state', 'published');
-    if (count($soup->validate())) {
+    $catalog->select([$id]);
+    $recipe = Node::load($id);
+    if (!$recipe->access('update') || !$recipe->get('title')->access('edit')
+      || !$recipe->get('field_preparation_time')->access('edit') || !$recipe->get('field_difficulty')->access('edit')
+      || !$account->hasPermission('use editorial transition publish')) {
+      throw new InvalidArgumentException('Recipe editing is unavailable.');
+    }
+    $recipe->setTitle($name)->set('field_difficulty', $difficulty)->set('field_preparation_time', $minutes);
+    $recipe->setNewRevision(TRUE);
+    $recipe->setRevisionUserId($account->id());
+    $recipe->set('moderation_state', 'published');
+    if (count($recipe->validate())) {
       throw new InvalidArgumentException('The recipe could not be validated.');
     }
-    $soup->save();
-    $result = ['revision' => $soup->getRevisionId(), 'title' => $soup->label(), 'difficulty' => $difficulty];
+    $recipe->save();
+    $result = ['revision' => $recipe->getRevisionId(), 'recipe' => $catalog->select([$id])[$id]];
     break;
 
   case 'review':
@@ -121,15 +133,41 @@ switch ($call['method']) {
     break;
 
   case 'create':
-    $draft = \Drupal::service('openui_drafts.collection')->create($call['session_id'], $call['token']);
-    // Read the result back through Drupal storage before showing the receipt.
-    $saved = \Drupal::entityTypeManager()->getStorage('node')->loadUnchanged($draft->id());
-    if (!$saved || !$saved->access('view') || !$saved->access('update') || $saved->isPublished()) {
-      throw new RuntimeException('Draft verification failed.');
+    $drafts = \Drupal::service('openui_drafts.collection');
+    $draft = $drafts->create($call['session_id'], $call['token']);
+    $result = $drafts->snapshot((string) $draft->id());
+    break;
+
+  case 'menu':
+    $result = \Drupal::service('openui_drafts.collection')->snapshot($call['id'], $call['mode']);
+    break;
+
+  case 'canvas_create':
+  case 'canvas_open':
+  case 'canvas_reorder':
+    // An editor can move existing blocks. There is deliberately no field,
+    // component definition, arbitrary page payload or publish endpoint.
+    $pages = \Drupal::service('openui_canvas.pages');
+    $storage = \Drupal::entityTypeManager()->getStorage('canvas_page');
+    if ($call['method'] === 'canvas_create') {
+      $snapshot = \Drupal::service('openui_drafts.collection')->snapshot($call['collection']);
+      $page = $pages->create(Node::load($snapshot['id']));
     }
+    else {
+      $page = $storage->load($call['id']);
+      if (!$page || $page->isPublished() || !$page->access('update')) {
+        throw new RuntimeException('This page is unavailable.');
+      }
+      if ($call['method'] === 'canvas_reorder') {
+        $page = $pages->reorder($page, $call['order'], $call['revision']);
+      }
+    }
+    $page = $storage->loadUnchanged($page->id());
+    $items = $pages->items($page);
+    $catalog->select(array_column($items, 'id'));
     $result = [
-      'id' => $saved->id(), 'revision' => $saved->getRevisionId(), 'title' => $saved->label(),
-      'published' => $saved->isPublished(), 'ids' => array_column($saved->get('field_openui_items')->getValue(), 'target_id'),
+      'id' => (string) $page->id(), 'revision' => (int) $page->getRevisionId(),
+      'title' => $page->label(), 'published' => $page->isPublished(), 'items' => $items,
     ];
     break;
 

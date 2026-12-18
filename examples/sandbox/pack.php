@@ -37,7 +37,7 @@ try {
   $zip->addFile(__DIR__ . '/sandbox.php', 'web/sandbox.php');
   $zip->addFile("$root/web/autoload.php", 'web/autoload.php');
   $zip->addFile("$root/web/sites/default/default.services.yml", 'web/sites/default/default.services.yml');
-  foreach (['vendor', 'web/core', 'web/modules/custom/openui_umami', 'web/modules/contrib/openui', 'web/sites/default/files'] as $path) {
+  foreach (['vendor', 'web/core', 'web/modules/custom/openui_umami', 'web/modules/contrib/openui', 'web/modules/contrib/canvas', 'web/sites/default/files'] as $path) {
     $directory = "$root/$path";
     $files = new RecursiveIteratorIterator(new RecursiveDirectoryIterator($directory, FilesystemIterator::SKIP_DOTS));
     foreach ($files as $file) {
@@ -51,6 +51,7 @@ try {
       // Omit the editor, CLI tooling, screenshots, unused themes and test
       // data. Preserve core extension discovery, source and license files.
       if (preg_match('~^web/core/(?:assets/vendor/ckeditor5|modules/ckeditor5/js/build|themes/(?:olivero|starterkit_theme|default_admin))/' .
+        '|^web/modules/contrib/canvas/(?:ui|packages|docs|scripts|phpstan_rules|coding_standards|modules|themes)/' .
         '|^vendor/(?:bin|drush|consolidation|chi-teck|nikic|php-tuf)/' .
         '|^web/modules/(?:contrib/openui/dist/renderer[.]js|custom/openui_umami/(?:dist/ask[.]js|ui/tomatoes[.]webp))$' .
         '|/(?:screenshot[.]png|yarn[.]lock|composer[.]lock|package-lock[.]json|auth[.]json)$' .

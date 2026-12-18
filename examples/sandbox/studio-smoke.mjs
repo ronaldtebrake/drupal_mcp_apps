@@ -41,7 +41,7 @@ try {
   const proof = () => page.evaluate(() => window.proof);
   const open = async name => {
     // A six-card phone preview can be several screens tall.
-    const link = page.locator('a[href="#' + name + '"]');
+    const link = page.locator('#sections a[href="#' + name + '"]');
     await link.scrollIntoViewIfNeeded();
     await link.click();
     await page.waitForURL(new URL('#' + name, target).href);
@@ -142,6 +142,95 @@ try {
     await image.evaluate(node => node.decode());
   }
 
+  // Reopen actual references, edit one source node, and compare the stored
+  // selection with a fresh query against the very same Drupal database.
+  const waitReady = () => page.locator('#workspace[aria-busy="false"]').waitFor();
+  await page.locator('#saved-link').scrollIntoViewIfNeeded();
+  await page.locator('#saved-link').click();
+  await page.waitForURL(new URL('#menu', target).href, { waitUntil: 'commit' });
+  await frame.locator('.openui-recipe--guest').nth(1).waitFor();
+  const membership = page.locator('#membership tr').first();
+  assert.match(await membership.innerText(), /garlic mushrooms.*3 min.*yes/is);
+  const guestProgram = await source();
+  const savedReceipt = await page.locator('#receipt').innerText();
+  await click('#menu-edit');
+  assert.equal(await page.locator('#dish').inputValue(), '20');
+  await page.locator('#prep').fill('12');
+  await click('#save-recipe');
+  await membership.filter({ hasText: /12 min/ }).waitFor();
+  await waitReady();
+  assert.match(await membership.innerText(), /garlic mushrooms.*12 min.*no/is);
+  assert.match(await frame.locator('.openui-recipe--guest').first().innerText(), /12 minutes/i);
+  assert.equal(await source(), guestProgram);
+  assert.equal(await page.locator('#receipt').innerText(), savedReceipt);
+  assert.equal((await proof()).creates, 1, 'A recipe edit must not recreate its collection.');
+  await fits();
+  for (const display of ['kitchen', 'shopping', 'print']) {
+    await click('[data-mode="' + display + '"]');
+    const sheets = frame.locator('.openui-recipe--' + display);
+    await sheets.nth(1).waitFor();
+    assert.match(await sheets.first().innerText(), /300 g chestnut mushrooms/i);
+    assert.match(await page.locator('#canonical').textContent(), new RegExp('openui_' + display));
+    if (display === 'shopping') {
+      const item = sheets.first().locator('input[type="checkbox"]').first();
+      await item.focus();
+      await page.keyboard.press('Space');
+      assert(await item.isChecked());
+    }
+    if (display === 'kitchen') assert.match(await sheets.first().innerText(), /Slice the mushrooms/i);
+    if (display === 'print') {
+      assert(await page.locator('#print').isVisible());
+      await page.emulateMedia({ media: 'print' });
+      const paper = page.locator('#paper article');
+      assert.equal(await paper.count(), 2);
+      assert.match(await paper.first().innerText(), /12 minutes/i);
+      assert.match(await paper.first().innerText(), /slice the mushrooms/i);
+      assert.match(await paper.last().innerText(), /garden watercress soup/i);
+      assert(!await page.locator('#work-frame').isVisible());
+      await page.emulateMedia({ media: 'screen' });
+    }
+    await fits();
+  }
+  await click('#to-canvas');
+  await page.waitForURL(new URL('#canvas', target).href);
+  await card(soup);
+  const blocks = page.locator('#blocks li');
+  const order = async () => blocks.evaluateAll(items => items.map(item => item.dataset.block));
+  const initial = await order();
+  assert.equal(new Set(initial).size, 2);
+  assert.match(await blocks.first().innerText(), /garlic mushrooms/i);
+  await blocks.first().locator('button').click();
+  await page.locator('#work-status').filter({ hasText: /canvas revision/i }).waitFor();
+  await cards.first().filter({ hasText: soup }).waitFor();
+  assert.deepEqual(await order(), initial.reverse());
+  assert.match(await page.locator('#receipt').innerText(), /unpublished/i);
+  await fits();
+  await page.locator('#canvas-guide a[href="#menu"]').click();
+  await page.waitForURL(new URL('#menu', target).href, { waitUntil: 'commit' });
+  await waitReady();
+  assert.match(await membership.innerText(), /garlic mushrooms/i, 'Changing Canvas must not reorder the source collection.');
+  await click('#to-canvas');
+  await cards.first().filter({ hasText: soup }).waitFor();
+  assert.deepEqual(await order(), initial);
+  await open('views');
+  await cards.nth(2).waitFor();
+  assert.equal(await cards.count(), 3);
+  assert.equal(await cards.filter({ hasText: /garlic mushrooms/i }).count(), 0);
+  await click('[data-minutes="15"]');
+  await card(/garlic mushrooms/i);
+  await page.locator('#view-filters select[name=difficulty]').selectOption('easy');
+  await waitReady();
+  await card(/garlic mushrooms/i);
+  assert.equal(await cards.filter({ hasText: soup }).count(), 0);
+  const categories = page.locator('#view-filters select[name=category]');
+  assert(await categories.locator('option').count() > 1);
+  await categories.selectOption({ label: 'Main courses' });
+  await waitReady();
+  await card(/garlic mushrooms/i);
+  assert.match(await source(), /category/);
+  assert.match(await page.locator('#work-label').innerText(), /difficulty = easy/);
+  await fits();
+
   await open('studio');
   await page.locator('[data-audience="en"][aria-pressed="true"]:enabled').waitFor();
   await card(/garlic mushrooms/i);
@@ -160,7 +249,7 @@ try {
   assert.equal(requests.length, downloaded, 'All interactions should run entirely inside the browser.');
   assert(requests.every(url => url.startsWith(target.href)), 'Only the sandbox should receive requests.');
   assert.deepEqual(errors, []);
-  console.log('PASS Legacy bookmark, compact edit, live recipe, audiences, reviewed draft, reactive Views, return to Dinner and mobile layout.');
+  console.log('PASS Legacy bookmark, compact edit, live recipe, audiences, living collection, four displays, Canvas reorder, discovered Views filters, return to Dinner and mobile layout.');
 }
 finally {
   await browser.close();

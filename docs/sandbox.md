@@ -16,21 +16,39 @@
   hand-authored equivalent of the recording. Compare the full expansion,
   then try the 23-byte edit `main = RecipeCard("20")`. Byte counts measure
   UTF-8 source only, excluding prompts, model tokens and Drupal assets.
-- Rename recipe 4 or change its difficulty. The local editor saves a new
-  English revision and opens a fresh session with unchanged OpenUI.
-  **Español** uses the existing Spanish translation. **Restricted** replays
-  the same composition as an account without content rendering permission.
-  It clears the old preview before requesting a new one.
-- Return to **English** and choose **Save as draft**. The first step
-  reviews the current selection. Confirming submits a one-use token to
-  [OpenUI drafts](https://git.drupalcode.org/project/openui/-/tree/1.0.x/modules/openui_drafts).
-  Drupal stores a title and ordered node references and reads the new node
-  back to verify that it is editable and unpublished.
-- [Prep time](https://ronaldtebrake.github.io/drupal_mcp_apps/#views) binds
-  `$minutes` to an approved [Views query](https://git.drupalcode.org/project/openui/-/tree/1.0.x/modules/openui_views).
-  The source shows the starting value, and the header shows the current
-  store value. The filter counts preparation time only. It can return up to
-  six readable recipe IDs. The renderer rechecks each selected card.
+- On the Dinner picker, **Use this pair in Studio** carries over your selected
+  main. Alternatively choose **Find a quicker main** in Studio. In **Edit
+  in Drupal**, choose either recipe and save its English title, difficulty
+  or preparation time. The editor creates a published revision in this
+  disposable database. **Español** resolves the existing translation where
+  available. **Restricted** clears the preview and replays the program for
+  an account without content rendering permission.
+- Choose **English** and **Save as draft**. Review the selected dishes, then
+  confirm. [OpenUI drafts](https://git.drupalcode.org/project/openui/-/tree/1.0.x/modules/openui_drafts)
+  consumes a single-use token and saves a title and ordered node references.
+  Drupal reopens the saved selection with the current access checks.
+- On the saved menu choose **Edit a recipe**. Change the mushroom toast
+  from 3 to 12 minutes of prep. The menu refreshes and runs the 10-minute
+  View again. The toast stays in the collection but leaves those results.
+  No model call or collection revision is needed. The refresh happens on
+  editing or reopening the menu within this tab.
+- Try **Guest menu**, **Kitchen**, **Shopping list** and **Print layout**.
+  Each [display](https://git.drupalcode.org/project/openui/-/tree/1.0.x/modules/openui_recipe_modes)
+  uses Drupal formatters. Checklist selections are local to the current
+  display. Quantities remain grouped by dish. Print uses the text from the
+  rendered print view mode so the browser can paginate the paper copy.
+- **Create Canvas page** makes a separate unpublished page in Drupal Canvas.
+  Each reference becomes a card block with its own UUID. Move a block, then
+  return to the saved menu to compare the orders. The sandbox rereads the
+  block order and previews the corresponding recipes through OpenUI.
+  **See the full editor** displays a screenshot. [Install Studio locally](../examples/umami-site/README.md#drupal-studio-and-canvas)
+  to open the full editor with Layers, autocomplete and display selection.
+- [Drupal Views](https://ronaldtebrake.github.io/drupal_mcp_apps/#views)
+  discovers the exposed filters of the Drupal View. Set the limit to
+  15 minutes, **Easy** and **Main courses**. OpenUI binds the controls to
+  state and runs the [approved query](https://git.drupalcode.org/project/openui/-/tree/1.0.x/modules/openui_views)
+  again. The adapter returns up to six readable IDs. Each card is checked
+  again on render. The limit excludes cooking time.
 
 The live counters start when replay begins after Drupal boots. First-card
 time ends when the renderer delivers the first populated HTML with its
@@ -42,8 +60,8 @@ The static demo has no model connection.
 ## What runs where
 
 GitHub Pages serves the static files. On the first visit a modern browser
-downloads about 21 MB, including PHP 8.4 WebAssembly and a disposable Drupal
-11.4.15 Umami site. The [worker](../examples/sandbox/worker.js) opens a fresh in-memory SQLite
+downloads about 22 MB, including PHP 8.4 WebAssembly and a disposable Drupal
+11.4.15 Umami site with Canvas 1.14.2. The [worker](../examples/sandbox/worker.js) opens a fresh in-memory SQLite
 database for each page load. Refreshing resets the comparison, favourites, recipe edits and drafts.
 The audience selector switches between real Drupal accounts inside this
 public, disposable fixture. Anyone with the archive can read its database.
@@ -126,7 +144,7 @@ installation and [tests the sandbox in Chrome](../examples/sandbox/smoke.mjs)
 before publishing the generated output. The checks compare the first four
 compositions sent to the Drupal worker against the recording. They also
 verify that the first card stays mounted when the second arrives, the soup
-survives the edit, and no interaction requires another network request.
+survives the edit, and no interaction requires another network request. Studio checks the four recipe displays, the saved references, query membership after edits and Canvas block identities across a reorder.
 It never uses an existing site's database. The site archive is
 public, so use only demonstration content intended for publication. The [packager](../examples/sandbox/pack.php)
 clears credentials, sessions, logs, caches and site keys from a database

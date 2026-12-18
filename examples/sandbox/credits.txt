@@ -5,13 +5,17 @@ https://github.com/ronaldtebrake/drupal_mcp_apps/tree/main/examples/sandbox
 
 Drupal renderer
 https://www.drupal.org/project/openui
-https://git.drupalcode.org/project/openui/-/tree/9e861a28e12d7d8943f11b6b7a840de2dbdc945b
+https://git.drupalcode.org/project/openui/-/tree/e62afcb9f0b4f1cbc017905843704fde88e21291
 
 Drupal 11.4.15, Umami and the bundled PHP packages are included as source
 in umami.bin (gzip-compressed ZIP). The site's user data and settings are
 disposable. The PHP-WASM-specific service provider and worker are part of
 the demo. The renderer is unchanged.
 https://www.drupal.org/project/drupal/releases/11.4.15
+
+Drupal Canvas 1.14.2 (GPL-2.0-or-later) provides page and component storage.
+The browser demo omits the visual editor and uses the Canvas PHP API.
+https://www.drupal.org/project/canvas/releases/1.14.2
 
 Umami recipe photographs by Keith Jay, cropped and converted by Drupal.
 The adapted photos are licensed under Creative Commons BY-SA 4.0.

@@ -4,19 +4,9 @@ declare(strict_types=1);
 
 // Run through Drush in the disposable build site. Browser PHP can read
 // Drupal's AVIF derivatives, but its GD build cannot reliably encode them.
-require __DIR__ . '/follow-up.php';
-require \Drupal::service('extension.list.module')->getPath('openui_views') . '/examples/umami.php';
-
-// These accounts exist only in the throwaway site inside the browser.
+// Browser-only privileges for editing local fixture revisions.
 $role = \Drupal\user\Entity\Role::load('umami_demo');
-foreach ([
-  'query openui views', 'create openui drafts', 'create openui_collection content',
-  'view own unpublished content', 'edit own openui_collection content',
-  'edit any recipe content', 'use editorial transition publish',
-] as $permission) {
-  $role->grantPermission($permission);
-}
-$role->save();
+$role->grantPermission('edit any recipe content')->grantPermission('use editorial transition publish')->save();
 $reader = \Drupal\user\Entity\Role::create(['id' => 'restricted_reader', 'label' => 'Restricted reader']);
 $reader->grantPermission('use mcp apps composer')->save();
 \Drupal\user\Entity\User::create([
@@ -34,10 +24,12 @@ foreach ([3 => ['Super easy vegetarian pasta bake', 25], 4 => ['Watercress soup'
 }
 foreach ($catalog as $recipe) {
   if (preg_match('/pasta bake|watercress soup|quiche|pizza|green curry|garlic mushrooms/i', $recipe['title'])) {
-    $renderer->preview($session, [[
-      'component' => 'openui_content:entity',
-      'props' => ['entity_type' => 'node', 'entity_id' => $recipe['entity_id'], 'view_mode' => 'card'],
-      'slots' => [],
-    ]]);
+    foreach (['card', 'openui_guest'] as $display) {
+      $renderer->preview($session, [[
+        'component' => 'openui_content:entity',
+        'props' => ['entity_type' => 'node', 'entity_id' => $recipe['entity_id'], 'view_mode' => $display],
+        'slots' => [],
+      ]]);
+    }
   }
 }

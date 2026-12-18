@@ -32,6 +32,11 @@ export function mountUmami({ root, transport, generate, config = {}, navigate })
   let rendererState = { busy: false, streaming: false }, selectedIds = [], navigation = {};
   let mode = 'discovery', displayedMode = '', usingExample = false, displayedExample = false, playing = false;
   let currentSource = '', previewCount = 0, themeComponents = [], sourceEvents = 0;
+  const review = root.ownerDocument.createElement('a');
+  review.hidden = true;
+  review.textContent = 'Save as draft';
+  review.className = 'oui-draft';
+  if (!root.hasAttribute('data-openui-hosted')) q('.oui-actions').append(review);
   const action = q('.oui-action'), progress = q('.oui-progress');
   let firstCardBytes = 0;
   const sourceBytes = () => new TextEncoder().encode(currentSource).length;
@@ -61,6 +66,8 @@ export function mountUmami({ root, transport, generate, config = {}, navigate })
       ? displayedExample || !!discovery
       : selectedIds.length >= 2 && (displayedExample || available));
     const examplePrompt = mode === 'timings' ? 'Just show me the prep and cooking times.' : example?.[mode]?.prompt;
+    review.hidden = !review.hasAttribute('href') || !hasResult || !selectedIds.length || !!busy
+      || inputView || !error.hidden || !!abort?.signal.aborted || !previewCount;
     root.classList.toggle('oui-example', usingExample);
     const control = rendererState.action;
     action.hidden = !control;
@@ -107,7 +114,21 @@ export function mountUmami({ root, transport, generate, config = {}, navigate })
     renderer?.dispose();
     const id = runId;
     rendererState = { busy: false, streaming: false };
-    renderer = createDrupalRenderer({ transport, interactive: true,
+    review.removeAttribute('href');
+    // Bind review to this renderer's own server-issued session. A newer
+    // request, a cancelled stream or an MCP input cannot inherit this URL.
+    const scoped = {
+      ...transport,
+      async start(args) {
+        const boot = await transport.start(args);
+        if (!disposed && id === runId && typeof boot.collection_url === 'string') {
+          const url = new URL(boot.collection_url, window.location.href);
+          if (url.origin === window.location.origin && /^https?:$/.test(url.protocol)) review.href = url.href;
+        }
+        return boot;
+      },
+    };
+    renderer = createDrupalRenderer({ transport: scoped, interactive: true,
       onState(state) {
         if (disposed || id !== runId) return;
         rendererState = state;

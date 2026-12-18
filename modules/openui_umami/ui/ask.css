@@ -45,6 +45,7 @@
 .oui .oui-copy { font-size:clamp(18px,1.83cqw,24px); font-weight:460; line-height:1.38; letter-spacing:-.035em; max-width:32ch; text-wrap:balance; }
 .oui textarea[data-openui-umami-prompt] { display:block; padding:12px 14px; width:100%; min-height:88px; resize:vertical; border:1px solid #bac6bb; border-radius:10px; background:#fffef9; font:450 17px/1.4 var(--sans); }
 .oui .oui-actions,.oui .oui-mode,.oui .oui-caption,.oui .oui-toolrow,.oui .oui-native,.oui .oui-views { display:flex; align-items:center; gap:12px; }
+.oui .oui-draft { color:var(--hot); font-size:15px; font-weight:650; text-underline-offset:3px; }
 .oui .oui-actions { flex-wrap:wrap; margin-top:23px; }
 .oui .oui-primary,.oui .oui-compare,.oui button.oui-replay,.oui button.oui-action {
   display:inline-flex; align-items:center; justify-content:center; gap:10px;

@@ -102,7 +102,10 @@ async function start() {
   const { recipes, transport, detail } = connection;
   // The recorded conversation identifies the soup before any local renames.
   const recordedRecipes = structuredClone(recipes);
-  setupStudio(connection, { showRecipe, first, followUp, replay: play });
+  setupStudio(connection, {
+    showRecipe, first, followUp, replay: play,
+    pickedMain: () => snapshot?.tree?.[0]?.slots?.first?.[0]?.props?.entity_id,
+  });
   const recipeFor = slot => recipes.find(recipe => recipe.entity_id === slot[0].props.entity_id);
   byId('edit').textContent = followUp.program;
   progress('Rendering the pasta…');

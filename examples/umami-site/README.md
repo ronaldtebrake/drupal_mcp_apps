@@ -1,4 +1,4 @@
-# Run the Umami MCP App
+# Run the Umami demos
 
 [Try the dinner picker](https://ronaldtebrake.github.io/drupal_mcp_apps/) to experience the
 streamed reply, follow-up and browsing controls in one [browser sandbox](../../docs/sandbox.md).
@@ -8,6 +8,39 @@ Use the [two checkouts from the verification steps](../../README.md#verify-the-d
 Run commands from `drupal_mcp_apps`. The examples require Bash, PHP 8.3+
 with SQLite 3.45+, Composer 2, Git, Node.js 22+, npm and internet access
 for installation. Choose a **new directory** outside both checkouts.
+
+## Drupal Studio and Canvas
+
+Use this profile for the native Drupal editing workflow. From
+`drupal_mcp_apps`, create a fresh site and start its local server.
+
+```sh
+bash examples/umami-site/create.sh ../openui-studio 8938 --studio
+bash ../openui-studio/serve.sh
+```
+
+In another terminal, run `bash ../openui-studio/login.sh demo`. The site
+opens the recipes page with the example stream in the Ask Umami block.
+
+1. Once both cards have rendered, select **Save as draft**, enter a title
+   and review the collection. Confirm **Create unpublished draft**.
+2. On the edit form choose **Create Canvas page from saved collection**.
+   Save any reference changes first. Review the items, then choose
+   **Create draft and open Canvas**.
+3. In **Layers**, move a block or change its content by title. Try the
+   **Kitchen** view mode on just one block. The Canvas page and original
+   collection keep independent layouts.
+
+This profile adds Drupal Canvas 1.14.2, OpenUI Canvas, a demo View,
+collection drafts and the four recipe displays. The disposable editor
+can create and edit Canvas pages site-wide. Only enable this profile on
+a fresh local test site. Running the default installer leaves these extra
+dependencies and permissions out.
+
+To check the workflow from `examples/sandbox`, install the browser test
+dependencies with `npm ci`, then run
+`node site-smoke.mjs ../../../openui-studio` against the running demo.
+This creates an unpublished collection and page using the demo account.
 
 ## Dinner picker and interactive viewer
 

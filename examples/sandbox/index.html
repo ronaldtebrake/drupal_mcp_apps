@@ -15,7 +15,7 @@
     <nav id="sections" aria-label="Try the demo">
       <a href="#dinner" aria-current="page">Dinner picker</a>
       <a href="#studio">Studio</a>
-      <a href="#views">Prep time</a>
+      <a href="#views">Drupal Views</a>
     </nav>
     <nav aria-label="Project links">
       <a href="./showcase.mp4">Watch 1 min</a>
@@ -36,6 +36,7 @@
         <p class="explain"><code>@ToAssistant</code> sends the question to the replay. The recorded reply edits one line of OpenUI Lang.</p>
       </div>
       <div id="browse-guide" hidden>
+        <a class="return" id="take-to-studio" href="#studio">Use this pair in Studio</a>
         <p id="return-tip">Show ingredients, then choose <strong>Next recipe</strong> to bring the pasta back. Look for its heart.</p>
         <p id="compare-tip" hidden>Keep the soup and try another main. Your favourites stay with each recipe as you browse.</p>
         <p class="explain"><code>@Set</code> switches mains and toggles ingredients without another chat turn. Drupal checks and renders each selection.</p>
@@ -65,7 +66,7 @@
       <div id="loading" role="status" hidden>
         <progress aria-label="Preparing Drupal"></progress>
         <strong id="stage">Getting Drupal ready…</strong>
-        <span>The first visit downloads about 21 MB. Your choices stay in this tab.</span>
+        <span>The first visit downloads about 22 MB. Your choices stay in this tab.</span>
       </div>
       <p id="error" role="alert" hidden>Drupal couldn’t show this selection.
         <a href="./">Reload the picker</a> or
@@ -117,22 +118,55 @@
     <section class="intro">
       <div id="edit-guide">
         <h1>Same code.<br><em>Fresh content.</em></h1>
-        <p>Rename the soup in Drupal. Keep the same OpenUI, then try another language or reader.</p>
+        <p>Find a quicker main, then save the pair. Your menu follows the recipes as you edit them in Drupal.</p>
         <div class="controls">
-          <button id="revise" class="primary">Edit in Drupal</button>
-          <button id="draft">Save as draft</button>
+          <button id="draft" class="primary">Save as draft</button>
+          <button id="revise">Edit in Drupal</button>
         </div>
-        <p class="explain">Changes live in your copy of Drupal until you reload this tab.</p>
+        <div class="menu-access" id="menu-access">
+          <a id="open-menu" href="#menu">Preview menu</a>
+          <p class="explain">Try four Drupal view modes. Save a draft to arrange the dishes in Canvas.</p>
+        </div>
+        <p class="explain">Reloading this tab resets your copy of Drupal.</p>
+      </div>
+      <div id="menu-guide" hidden>
+        <h1 id="menu-name">Tonight’s <em>menu</em></h1>
+        <p id="menu-note">Switch the Drupal view mode for the same two recipes.</p>
+        <div class="controls">
+          <button id="menu-edit">Edit a recipe</button>
+          <button class="primary" id="to-canvas">Create Canvas page</button>
+          <button id="menu-save">Save as draft</button>
+        </div>
+        <div id="comparison">
+          <h2>Quick enough?</h2>
+          <p class="explain">Your menu keeps both dishes. The <a href="#views">10-minute View</a> only includes recipes that fit.</p>
+          <table>
+            <thead><tr><th>Dish</th><th>Prep</th><th>In View</th></tr></thead>
+            <tbody id="membership"></tbody>
+          </table>
+          <p class="explain" id="try-edit"></p>
+        </div>
+        <a class="return" href="#studio">Back to Studio</a>
+      </div>
+      <div id="canvas-guide" hidden>
+        <h1>Arrange <em>the menu.</em></h1>
+        <p>Move a dish to change the order of the blocks on your unpublished Drupal Canvas page.</p>
+        <ol id="blocks" aria-label="Canvas blocks"></ol>
+        <p class="explain">These controls edit the Canvas page in this tab. The full visual editor runs on a <a href="https://git.drupalcode.org/project/openui/-/tree/1.0.x/modules/openui_canvas">Drupal installation with Canvas</a>.</p>
+        <button id="show-editor">See the full editor</button>
+        <a class="return" href="#menu">Back to saved menu</a>
       </div>
       <div id="view-guide" hidden>
-        <h1>How much <em>prep time?</em></h1>
-        <p>Set a limit in minutes. OpenUI runs a Drupal View and renders up to six matching recipes.</p>
-        <div class="controls" aria-label="Maximum preparation time" role="group">
+        <h1>Find a <em>recipe.</em></h1>
+        <p>These controls come from the filters exposed by a Drupal View. Choose what fits your evening.</p>
+        <fieldset id="view-filters" aria-label="Recipe filters"></fieldset>
+        <div class="controls presets" aria-label="Prep time shortcuts in minutes" role="group">
           <button data-minutes="2">2</button><button data-minutes="5">5</button>
           <button data-minutes="10">10</button><button data-minutes="15">15</button>
           <button data-minutes="40">40</button>
         </div>
-        <p class="explain">The filter uses preparation time only. Cards include cooking time.</p>
+        <p class="explain">Filter by prep time in minutes. Cooking time is separate.</p>
+        <a class="return" id="saved-link" href="#menu" hidden>Open saved menu</a>
       </div>
     </section>
     <section id="workspace" aria-label="Live Drupal preview">
@@ -143,6 +177,13 @@
           <button data-audience="limited">Restricted</button>
         </div>
         <button id="quick">Find a quicker main</button>
+      </div>
+      <div id="displays" class="controls" role="group" aria-label="Recipe view mode" hidden>
+        <button data-mode="guest">Guest menu</button>
+        <button data-mode="kitchen">Kitchen</button>
+        <button data-mode="shopping">Shopping list</button>
+        <button data-mode="print">Print layout</button>
+        <button id="print" hidden>Print menu</button>
       </div>
       <div id="work-status" role="status"></div>
       <div id="receipt" role="status" hidden></div>
@@ -158,11 +199,19 @@
     </section>
   </main>
 
+  <dialog id="native-editor" aria-labelledby="canvas-title">
+    <form method="dialog"><button autofocus>Close</button></form>
+    <h2 id="canvas-title">Drupal Canvas</h2>
+    <p>Screenshot from the full Drupal site. Each recipe is a separate block. Here the editor chose Kitchen for the first dish.</p>
+    <img alt="Drupal Canvas showing a selected OpenUI content card and the Kitchen view mode in its settings." width="2090" height="1150" src="./canvas.png">
+  </dialog>
   <dialog id="editor" aria-labelledby="edit-heading">
     <form id="edit-form">
       <h2 id="edit-heading">Edit recipe <em>in Drupal</em></h2>
-      <p>Save a new English revision of recipe 4 in this tab.</p>
+      <p>Save a new English revision in this tab. The menu and the View will read the updated recipe.</p>
+      <label>Recipe<select id="dish"></select></label>
       <label>Recipe title<input required maxlength="65" pattern="[^&lt;&gt;]*" id="recipe-title" autofocus></label>
+      <label>Prep time in minutes<input type="number" id="prep" min="1" max="120" required></label>
       <label>Difficulty<select id="difficulty"><option value="easy">Easy</option><option value="medium">Medium</option><option value="hard">Hard</option></select></label>
       <div class="controls"><button type="button" data-close>Cancel</button><button class="primary" id="save-recipe">Save revision</button></div>
     </form>
@@ -176,6 +225,8 @@
       <div class="controls"><button type="button" data-close>Cancel</button><button id="review">Review recipes</button><button id="create" class="primary" hidden>Create draft</button></div>
     </form>
   </dialog>
+
+  <section id="paper" aria-label="Printable recipes"></section>
 
   <footer>
     <span>Drupal 11 and SQLite run in this tab via WebAssembly. No API key or live AI connection is needed.</span>
