@@ -9,11 +9,13 @@ Render streaming, interactive AI responses using Drupal’s existing Single Dire
 
 ## Quick start for judges
 
-1. **[Watch the two-minute demo (MP4, 24 MB)](https://raw.githubusercontent.com/ronaldtebrake/drupal_mcp_apps/main/docs/buildathon/OpenUI-for-Drupal-Buildathon.mp4)** · [17-second teaser](https://raw.githubusercontent.com/ronaldtebrake/drupal_mcp_apps/main/docs/buildathon/OpenUI-for-Drupal-Teaser.mp4) · [Transcript](docs/buildathon/Transcript.md)
-2. **[See the three OpenUI operations](docs/buildathon/README.md#the-three-operations)** behind the buttons and the one-line edit. At 00:53, only `main` changes. The soup stays in place.
-3. **[Inspect the checks and evidence](#verify-the-demo)** without installing anything or signing in. The badge shows the latest result on `main`.
+1. **[Try the dinner picker in your browser](https://ronaldtebrake.github.io/drupal_mcp_apps/)**. No install or sign-in. Favourite the pasta, show ingredients and click **Next recipe** four times. The soup stays in place and the pasta returns with its heart.
+2. **[Watch the two-minute demo (MP4, 24 MB)](https://raw.githubusercontent.com/ronaldtebrake/drupal_mcp_apps/main/docs/buildathon/OpenUI-for-Drupal-Buildathon.mp4)** · [17-second teaser](https://raw.githubusercontent.com/ronaldtebrake/drupal_mcp_apps/main/docs/buildathon/OpenUI-for-Drupal-Teaser.mp4) · [Transcript](docs/buildathon/Transcript.md)
+3. **[Inspect the checks and evidence](#verify-the-demo)** or [read the three OpenUI operations](docs/buildathon/README.md#the-three-operations) behind the interactions.
 
-[![Demo verification](https://github.com/ronaldtebrake/drupal_mcp_apps/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/ronaldtebrake/drupal_mcp_apps/actions/workflows/verify.yml) · [Drupal CI for the pinned renderer](https://git.drupalcode.org/project/openui/-/pipelines/1101929) · [Run the replay locally](#run-the-replay-locally) · [Try the live dinner picker](#try-it-on-a-live-drupal-site)
+The sandbox runs Drupal 11 and SQLite in your tab using WebAssembly (about 21 MB on first load). Open **Inspect OpenUI Lang** to watch `@Set` change the selection. The sandbox uses a preset program. The film shows Drupal AI Chatbot and an MCP App with real conversations.
+
+[![Demo verification](https://github.com/ronaldtebrake/drupal_mcp_apps/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/ronaldtebrake/drupal_mcp_apps/actions/workflows/verify.yml) · [Drupal CI for the pinned renderer](https://git.drupalcode.org/project/openui/-/pipelines/1101929) · [Run the replay locally](#run-the-replay-locally) · [Run the MCP host locally](#try-it-on-a-live-drupal-site)
 
 [![The same Umami recipe cards in Drupal AI Chatbot and an MCP App. The chatbot offers a follow-up and the app offers browsing controls.](docs/buildathon/OpenUI-card-comparison.png)](https://raw.githubusercontent.com/ronaldtebrake/drupal_mcp_apps/main/docs/buildathon/OpenUI-for-Drupal-Buildathon.mp4)
 
@@ -64,8 +66,7 @@ locally. A passing badge means the following checks succeeded.
 | [`@Set` picker](examples/umami-codex/browser/picker.mjs) | Using sample recipes, the picker cycles through four mains and back, shows and hides matching ingredients and sends no chat message. |
 | [Recording files](docs/buildathon/SHA256SUMS) | The film, source recordings and supporting files match the published checksums. |
 
-The replay runs without a Drupal server or model. To see the HTML, images and
-controls that Drupal serves over MCP, [try the live picker](#try-it-on-a-live-drupal-site).
+The replay runs without a Drupal server or model. [Try the browser sandbox](https://ronaldtebrake.github.io/drupal_mcp_apps/) for real Drupal rendering or [run the local MCP host](#try-it-on-a-live-drupal-site) to inspect the protocol.
 
 ### Run the replay locally
 
@@ -135,7 +136,7 @@ requires three upstream patches. The interactive MCP viewer has its own build st
 
 ## Further reading
 
-[Umami setup and tests](docs/openui.md) · [Streaming measurements](docs/coverage.md)
+[How the browser sandbox works](docs/sandbox.md) · [Umami setup and tests](docs/openui.md) · [Streaming measurements](docs/coverage.md)
 
 Code is [GPL-2.0-or-later](LICENSE.txt). [Third-party notices](THIRD_PARTY_NOTICES.md)
 and [recording credits](docs/buildathon/README.md#credits) cover dependencies and media.
