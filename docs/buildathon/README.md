@@ -6,13 +6,19 @@
 
 [Watch the two-minute walkthrough](OpenUI-for-Drupal-Extended.mp4) · [Try the same menu](https://ronaldtebrake.github.io/drupal_mcp_apps/) · [One-minute showcase](OpenUI-for-Drupal-Showcase.mp4) · [Chapters, captions and recording notes](Showcase.md)
 
-OpenUI for Drupal renders AI replies with native Drupal components. We connected Drupal AI Chatbot to the recipes on Drupal’s Umami demo site. Follow one reply through access checks, translations and four view modes. See how a corrected prep time changes a filtered View while the saved menu keeps both recipes.
+OpenUI for Drupal renders AI replies with the site’s own components. We connected Drupal AI Chatbot to Umami’s recipes. Ask for a quicker main and watch one OpenUI edit replace the pasta with mushrooms on toast. The soup stays in place.
 
-The walkthrough shows the full Canvas editor and compares Drupal AI Chatbot with a Codex MCP App. Both use the same Drupal renderer. The notes below cover the original film.
+In [the browser walkthrough](../sandbox.md#follow-the-walkthrough), choose **Review these recipes** and then **Plan these dishes** in English. A Drupal View supplies both the chart and the table. At five minutes, four matches become two. At ten, all four return and the planner suggests the toast and soup again.
+
+Review the pair and confirm a draft. OpenUI renders both recipes in four Drupal view modes. Correct the toast’s prep time from 3 to 12 minutes and the saved menu updates. The toast leaves the ten-minute View and returns at 15 minutes. Create a Canvas draft and move the soup first.
+
+The films show the full Canvas editor on a separate Drupal installation with the same recipes and revision. They also show a real Codex session where an MCP App uses the same OpenUI renderer for Drupal cards.
 
 ## Renderer compatibility
 
-[Try Meal planner](https://ronaldtebrake.github.io/drupal_mcp_apps/#live) to see all 14 common OpenUI calls drive Drupal Views, form controls, a chart and a table. [Edit the buildathon card and numbered list](https://ronaldtebrake.github.io/drupal_mcp_apps/#compatibility) or [check the evidence for all three judging criteria](../compatibility.md). Each of the 33 installed Drupal components passed a sample render before the sandbox restricted its three libraries. The card’s “188” is the buildathon’s example value.
+[Meal planner](https://ronaldtebrake.github.io/drupal_mcp_apps/#live) uses **all 14 names** in the [OpenUI syntax guide’s common signatures](https://www.openui.com/docs/openui-lang/syntax). The live Drupal adapter passed **71/71 checks** in the pinned OpenUI 1.0 suite. Drupal rendered **55/55 programs with a displayable root**. All 33 installed Drupal components passed a sample render.
+
+[Edit the card and numbered list](https://ronaldtebrake.github.io/drupal_mcp_apps/#compatibility) · [Check the evidence for all three judging criteria](../compatibility.md)
 
 ## Original film · From a component to a conversation · 1 minute 59.6 seconds
 

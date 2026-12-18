@@ -4,11 +4,20 @@
 
 ## Follow the walkthrough
 
-Choose **Watch 2 min** to play the captioned film in place. Close the player to continue where you left off. To follow the same menu, choose **Find a quicker main** and go directly to **Review these recipes**. Save the English pair as a draft. Edit the toast to 12 minutes, raise the View limit to **15 min**, then choose **Create Canvas page**. Select **Kitchen** for the toast and move the soup first.
+Choose **Watch 2 min** for the captioned walkthrough or **Watch 1 min** in the footer for the short showcase. [Chapters and transcripts](buildathon/Showcase.md) cover both films. To follow the same pair, start in a fresh tab at **Dinner picker**.
+
+1. **Keep the soup.** Choose **Find a quicker main** and then **Review these recipes**. Drupal renders the toast and soup from the OpenUI reply. Try **Español** for the translation and **Restricted** to see Drupal deny access. Return to **English**.
+2. **Plan these dishes.** Use this link in Review to carry the two recipe IDs into Meal planner. The menu name is **Dinner in a hurry**. At the ten-minute limit, four recipes qualify and OpenUI suggests the toast and soup.
+3. **Filter the View.** Choose **Up to 5 minutes**. Only the toast and pasta qualify. Compare the **Prep time** chart and **Recipes** table. Set **Up to 10 minutes** again. The View returns four recipes and the planner restores the toast and soup. The chart and table keep the View’s sort order.
+4. **Save the pair.** Choose **Review two dishes** and check both titles. Only **Create local draft** saves the unpublished menu. OpenUI renders its references using **Guest menu**, **Kitchen**, **Shopping list** and **Print layout**. Try ticking an ingredient.
+5. **See a living answer.** Return to **Guest menu** and choose **Edit a recipe**. Change the toast’s prep time from 3 to 12 minutes. Choose **Save revision**. The menu updates and the toast’s **In View** value changes to **No**. Raise the limit to **15 min** to see **Yes** again. No new model call is needed.
+6. **Arrange the Canvas draft.** Choose **Create Canvas page**, set the toast to **Kitchen** and select **Move up** for the soup. The film shows the full editor on a separate Drupal installation with the same recipes and revision. The sandbox lets you make those edits here using the block controls.
+
+The films also show a [recorded Codex session](buildathon/evidence/MCP-App-continuous.mp4). Its MCP App uses the same OpenUI renderer for Drupal cards. The browser demo runs independently of Codex.
 
 ## Try the live form
 
-[Meal planner](https://ronaldtebrake.github.io/drupal_mcp_apps/#live) streams a fixed [OpenUI program](../examples/sandbox/planner.js). It uses the same browser installation as the dinner picker. The planner reads the latest recipe titles and preparation times, including revisions made through **Review**.
+Opening [Meal planner directly](https://ronaldtebrake.github.io/drupal_mcp_apps/#live) starts **Friday supper** with the first two results in the View. **Plan these dishes** gives the reviewed pair priority whenever both qualify. In either case, **See OpenUI source** reveals the [sample program](../examples/sandbox/planner.js). It uses all 14 names in the [OpenUI syntax guide’s common signatures](https://www.openui.com/docs/openui-lang/syntax). The planner reads current recipe titles and times from Drupal in this tab.
 
 1. Choose **Next pair**. Local OpenUI state changes the two suggested dishes. The View count stays the same.
 2. Select **Up to 5 minutes**. The approved `quick_recipes` View runs again. In a fresh tab, four matches become two. Use the arrow keys to switch from chart to table.
@@ -19,6 +28,8 @@ The [host](../examples/sandbox/live.js) runs the approved query and requests a r
 ## Check compatibility
 
 Open [Compatibility](https://ronaldtebrake.github.io/drupal_mcp_apps/#compatibility) to stream the Renderer FAQ card and a numbered list. Edit the OpenUI source and select **Stream in Drupal**. These samples run in a separate, read-only library with eight native elements. The button returns a single local selection. Each run has its own preview session and cannot request recipe data. Closing the panel keeps the dinner picker’s existing session.
+
+The [live adapter](https://git.drupalcode.org/project/openui/-/blob/1.0.x/docs/coverage.md) passed **71/71 checks** in the pinned OpenUI 1.0 suite. Drupal rendered **55/55 programs with a displayable root**. The other three programs intentionally have no renderable root.
 
 Before building the browser archive, [the native check](../examples/sandbox/catalog-check.php) renders one example for each installed component as the limited demo reader. The build then restricts the default recipe library to three content components, the editable examples to eight elements and Meal planner to 16 elements. See the [complete inventory and limitations](compatibility.md).
 
@@ -43,8 +54,8 @@ Before building the browser archive, [the native check](../examples/sandbox/cata
   disposable database. **Español** resolves the existing translation where
   available. **Restricted** clears the preview and replays the program for
   an account without content rendering permission.
-- Choose **English** and **Save as draft**. Review the selected dishes, then
-  confirm. [OpenUI drafts](https://git.drupalcode.org/project/openui/-/tree/1.0.x/modules/openui_drafts)
+- To save directly from Review, choose **English** and **Save as draft**.
+  Review the selected dishes, then confirm. [OpenUI drafts](https://git.drupalcode.org/project/openui/-/tree/1.0.x/modules/openui_drafts)
   consumes a single-use token and saves a title and ordered node references.
   Drupal reopens the saved selection with the current access checks.
 - On the saved menu choose **Edit a recipe**. Change the mushroom toast
@@ -201,8 +212,8 @@ compositions sent to the Drupal worker against the recording. They also
 verify that the first card stays mounted when the second arrives, the soup
 survives the edit, and no interaction requires another network request. Studio checks the four recipe displays, the saved references, query membership after edits and Canvas block identities across a reorder.
 The [walkthrough test](../examples/sandbox/story-smoke.mjs) restricts requests to
-the initial static files, takes the browser offline and exercises the full
-menu and Canvas flow, including a phone viewport. It checks cookies, web
+the initial static files and takes the browser offline. It tests both draft paths,
+the 10 → 5 → 10 minute filter changes and the Canvas edits on a phone viewport. It checks cookies, web
 storage, IndexedDB, Cache Storage and service worker registrations.
 
 The [planner test](../examples/sandbox/live-smoke.mjs) verifies the form, local state, validation, View, table, chart, confirmed draft and Canvas handoff. The [compatibility test](../examples/sandbox/coverage-smoke.mjs) edits and streams both samples, tests a local button and rejects unsupported calls. The [recipe inventory test](../examples/sandbox/catalog-smoke.mjs) exercises every recipe in both languages and rejects attempts to cross component libraries. All three tests take the browser offline after loading the static files.

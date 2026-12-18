@@ -1,5 +1,5 @@
 import { createLiveRenderer } from './renderer.js';
-import { planner } from './planner.js';
+import { plannerProgram } from './planner.js';
 
 const el = id => document.getElementById(id);
 const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
@@ -26,8 +26,10 @@ export function setupPlanner(request, openDraft) {
     save.onclick = null;
   }
 
-  async function start() {
+  async function start(preferred) {
     stop();
+    const planner = plannerProgram(Boolean(preferred));
+    launch.onclick = () => start(preferred);
     const current = generation;
     const active = () => current === generation;
     launch.disabled = true;
@@ -49,7 +51,7 @@ export function setupPlanner(request, openDraft) {
       if (!active()) throw new Error('Closed planner.');
       discard();
       matches = undefined;
-      if (minutes === '') return { ids: [], times: [], titles: [] };
+      if (minutes === '') return { ids: [], times: [], titles: [], order: [] };
       if (!['5', '10', '15', '40'].includes(minutes)) throw new Error('Unsupported time limit.');
       const defaults = Object.fromEntries(schema.filters.map(filter => [filter.id, filter.value]));
       const { ids } = await request('query', { name: schema.name, args: { ...defaults, minutes: Number(minutes) } });
@@ -60,7 +62,14 @@ export function setupPlanner(request, openDraft) {
         matches = ids;
         queryCount++;
       }
-      return { ids, titles: rows.map(row => row.title), times: rows.map(row => Number(row.preparation_minutes)) };
+      // Keep the chart and table in the View's order. Give the reviewed
+      // pair priority only when both IDs occur in this fresh result.
+      const indices = ids.map((_, index) => index);
+      const pair = preferred?.map(id => ids.indexOf(id));
+      const order = pair?.every(index => index >= 0)
+        ? [...pair, ...indices.filter(index => !pair.includes(index))]
+        : indices;
+      return { ids, order, titles: rows.map(row => row.title), times: rows.map(row => Number(row.preparation_minutes)) };
     }
 
     async function check({ title, ids }) {
@@ -157,6 +166,5 @@ export function setupPlanner(request, openDraft) {
     } catch { failure(); }
   }
 
-  launch.onclick = start;
   return { start, stop };
 }

@@ -1,131 +1,151 @@
 WEBVTT
 
-00:00:00.320 --> 00:00:04.980
+00:00:00.320 --> 00:00:04.970
 OpenUI for Drupal renders AI replies
 with your site’s own components.
 
-00:00:05.178 --> 00:00:08.897
+00:00:05.178 --> 00:00:08.906
 For this demo, we set up Umami,
 Drupal’s sample food magazine,
 
-00:00:08.947 --> 00:00:11.664
+00:00:08.947 --> 00:00:11.654
 and connected its recipes
 to Drupal AI Chatbot.
 
-00:00:11.894 --> 00:00:14.605
+00:00:11.894 --> 00:00:14.595
 Here, the chatbot compares pasta and soup.
 
-00:00:14.950 --> 00:00:16.450
+00:00:14.950 --> 00:00:16.320
 Can we make it quicker?
 
-00:00:16.980 --> 00:00:20.132
+00:00:16.980 --> 00:00:20.122
 One line swaps the pasta
 for mushrooms on toast.
 
-00:00:20.240 --> 00:00:21.740
+00:00:20.240 --> 00:00:21.610
 The soup stays put.
 
-00:00:22.090 --> 00:00:24.166
+00:00:21.900 --> 00:00:23.966
 Try that same answer in your browser.
 
-00:00:24.670 --> 00:00:26.386
+00:00:24.170 --> 00:00:25.876
 The conversation is recorded.
 
-00:00:26.860 --> 00:00:28.832
+00:00:25.980 --> 00:00:27.942
 Drupal runs right here in the tab.
 
-00:00:29.280 --> 00:00:32.123
+00:00:28.130 --> 00:00:30.963
 Switch to Spanish,
 and Drupal finds the translation.
 
-00:00:33.200 --> 00:00:35.828
+00:00:31.120 --> 00:00:33.738
 A reader without access gets no preview.
 
-00:00:39.580 --> 00:00:42.585
-I review the recipes
-and save an unpublished menu.
+00:00:34.020 --> 00:00:36.499
+Let’s plan a menu with
+those same two dishes.
 
-00:00:43.930 --> 00:00:45.881
-Drupal stores two references.
+00:00:36.800 --> 00:00:39.700
+This planner uses all 14
+common component calls
 
-00:00:46.940 --> 00:00:48.440
-Guests see a menu.
+00:00:39.740 --> 00:00:41.625
+in the OpenUI syntax guide.
 
-00:00:49.940 --> 00:00:53.083
+00:00:41.920 --> 00:00:45.381
+Set a five-minute prep limit,
+and OpenUI runs a Drupal View.
+
+00:00:45.650 --> 00:00:47.429
+Four recipes become two.
+
+00:00:47.550 --> 00:00:49.884
+The chart and table show the same results.
+
+00:00:50.100 --> 00:00:51.906
+At ten minutes, the soup is back.
+
+00:00:52.220 --> 00:00:54.490
+I review the pair and confirm the draft.
+
+00:00:54.640 --> 00:00:56.555
+Drupal saves two references.
+
+00:00:56.820 --> 00:01:00.308
+OpenUI renders those recipes
+in four Drupal view modes.
+
+00:01:00.510 --> 00:01:03.643
 Switch to Kitchen, and you get
 ingredients and instructions.
 
-00:00:54.390 --> 00:00:57.878
+00:01:03.820 --> 00:01:07.298
 A field formatter turns the ingredients
 into a shopping checklist.
 
-00:01:00.680 --> 00:01:02.180
+00:01:07.550 --> 00:01:08.920
 There’s a print layout, too.
 
-00:01:02.760 --> 00:01:04.060
-Four view modes.
-
-00:01:04.110 --> 00:01:05.610
-Two recipes.
-
-00:01:05.950 --> 00:01:09.504
-Drupal Views finds recipes with
-ten minutes of prep or less.
-
-00:01:09.780 --> 00:01:11.280
-Both dishes qualify.
-
-00:01:11.560 --> 00:01:14.098
+00:01:09.170 --> 00:01:11.698
 But the toast actually
 takes twelve minutes.
 
-00:01:14.550 --> 00:01:16.980
+00:01:11.910 --> 00:01:14.330
 I’ll correct the recipe
 and save a new revision.
 
-00:01:17.640 --> 00:01:20.988
+00:01:14.530 --> 00:01:17.868
 The menu still has both dishes,
 and now it shows twelve.
 
-00:01:21.100 --> 00:01:22.873
+00:01:18.010 --> 00:01:19.773
 The toast drops out of the View.
 
-00:01:23.170 --> 00:01:25.411
+00:01:19.940 --> 00:01:22.171
 Raise the limit to fifteen, and it’s back.
 
-00:01:25.790 --> 00:01:28.822
+00:01:22.250 --> 00:01:25.272
 That’s a living answer,
 without another model call.
 
-00:01:28.930 --> 00:01:31.625
-Let’s turn the menu into
-a Drupal Canvas page.
+00:01:25.450 --> 00:01:29.084
+The menu we built with OpenUI
+becomes a draft in Drupal Canvas.
 
-00:01:32.570 --> 00:01:35.395
+00:01:29.250 --> 00:01:32.065
 Here’s the full editor,
 with one block per recipe.
 
-00:01:37.100 --> 00:01:39.189
+00:01:32.460 --> 00:01:34.539
 I’ll switch just the toast to Kitchen.
 
-00:01:40.680 --> 00:01:42.185
+00:01:35.760 --> 00:01:37.255
 There’s our twelve-minute prep time.
 
-00:01:44.460 --> 00:01:46.985
+00:01:38.200 --> 00:01:40.715
 And I’ll move the soup
 up to serve it first.
 
-00:01:48.345 --> 00:01:51.153
-The same cards work in
-Codex through an MCP app.
+00:01:41.050 --> 00:01:43.640
+In Codex, the same
+OpenUI renderer displays
 
-00:01:51.442 --> 00:01:53.323
+00:01:43.680 --> 00:01:45.747
+Drupal cards through an MCP app.
+
+00:01:45.980 --> 00:01:48.900
+The Drupal adapter passes all 71 checks
+
+00:01:48.940 --> 00:01:50.859
+in our OpenUI 1.0 suite.
+
+00:01:51.442 --> 00:01:53.313
 That’s OpenUI for Drupal,
 
-00:01:53.405 --> 00:01:55.976
+00:01:53.405 --> 00:01:55.986
 a renderer built around
 native Drupal features,
 
-00:01:56.026 --> 00:01:59.121
+00:01:56.026 --> 00:01:59.111
 from Twig templates and permissions
 to Views and Canvas.

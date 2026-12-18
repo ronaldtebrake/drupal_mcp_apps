@@ -26,6 +26,7 @@ export function setupStudio({ request, recipes }, { showRecipe, first, followUp,
   const source = () => programLines.join('\n');
   const receipt = el('receipt');
   let section, audience, session, preview, renderer, view, navigation, compact, state;
+  let plannedPair;
   let menuLimit = 10, menuDishes, menuSchema;
   let generation = 0, changed = false, token, ready = false;
   const planner = setupPlanner(request, (record, minutes) => {
@@ -35,8 +36,14 @@ export function setupStudio({ request, recipes }, { showRecipe, first, followUp,
     display = 'guest';
     location.hash = 'menu';
   });
+  const plan = el('plan-dishes');
+  plan.onclick = event => {
+    if (!ready || section !== 'studio' || audience !== 'en' || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    plannedPair = [mainId, '4'];
+  };
   function busy(value) {
     ready = !value;
+    plan.hidden = value || section !== 'studio' || audience !== 'en';
     el('view-filters').disabled = value && !view;
     el('workspace').setAttribute('aria-busy', String(value));
     for (const button of all('#work button, #blocks select')) button.disabled = value;
@@ -48,6 +55,7 @@ export function setupStudio({ request, recipes }, { showRecipe, first, followUp,
   function failure() {
     report('Unable to verify this result. Choose a section to try again.', 'error');
     busy(false);
+    plan.hidden = true;
     for (const button of all('#work button, #blocks select')) if (!button.dataset.audience) button.disabled = true;
   }
   function run(action) {
@@ -247,7 +255,9 @@ export function setupStudio({ request, recipes }, { showRecipe, first, followUp,
     el('dinner-page').hidden = !dinner;
     el('work').hidden = dinner || live;
     el('planner').hidden = !live;
-    if (live) return void planner.start();
+    const preferred = plannedPair;
+    plannedPair = undefined;
+    if (live) return void planner.start(preferred);
     planner.stop();
     if (dinner) {
       if (changed) replay();

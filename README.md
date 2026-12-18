@@ -9,26 +9,26 @@ Render streaming, interactive AI responses using Drupal’s existing Single Dire
 
 ## Quick start for judges
 
-[**Try Meal planner**](https://ronaldtebrake.github.io/drupal_mcp_apps/#live) · [**Edit the buildathon examples**](https://ronaldtebrake.github.io/drupal_mcp_apps/#compatibility) · [Evidence by scoring criterion](docs/compatibility.md) · [Renderer source](https://git.drupalcode.org/project/openui/-/tree/1.0.x)
+[**Watch the two-minute walkthrough**](https://raw.githubusercontent.com/ronaldtebrake/drupal_mcp_apps/main/docs/buildathon/OpenUI-for-Drupal-Extended.mp4) · [**Follow along in Drupal**](https://ronaldtebrake.github.io/drupal_mcp_apps/#dinner) · [One-minute showcase](https://raw.githubusercontent.com/ronaldtebrake/drupal_mcp_apps/main/docs/buildathon/OpenUI-for-Drupal-Showcase.mp4) · [Chapters and captions](docs/buildathon/Showcase.md)
 
-**All 14 common OpenUI calls in one Drupal example.** Open **Meal planner** and select **Next pair**. The recipes change without another query. Choose **Up to 5 minutes** to run Drupal Views again. Check the two results in **Recipes**, then review the dishes. Confirm a local draft to switch view modes or create an unpublished Canvas page.
+OpenUI for Drupal renders AI replies with your site’s own components. We connected Drupal AI Chatbot to Umami, Drupal’s sample food magazine. Follow two recipes from a streaming reply through Meal planner to an editable Drupal Canvas page. The films also show the same renderer displaying Drupal cards in Codex through an MCP App.
 
-**33 of 33 installed Drupal components** passed a sample render. The [live renderer](https://git.drupalcode.org/project/openui/-/blob/1.0.x/docs/coverage.md) passes all 71 checks in the pinned OpenUI 1.0 suite. Drupal rendered all 55 programs with displayable roots. In **Compatibility**, edit the card or numbered list to test the four recommended families.
+[![Watch the OpenUI for Drupal walkthrough from recipe cards to a Canvas page.](docs/buildathon/OpenUI-for-Drupal-Extended.jpg)](https://raw.githubusercontent.com/ronaldtebrake/drupal_mcp_apps/main/docs/buildathon/OpenUI-for-Drupal-Extended.mp4)
 
-[**Watch the two-minute walkthrough**](https://raw.githubusercontent.com/ronaldtebrake/drupal_mcp_apps/main/docs/buildathon/OpenUI-for-Drupal-Extended.mp4) · [**Try it in your browser**](https://ronaldtebrake.github.io/drupal_mcp_apps/) · [One-minute cut](https://raw.githubusercontent.com/ronaldtebrake/drupal_mcp_apps/main/docs/buildathon/OpenUI-for-Drupal-Showcase.mp4) · [Chapters and captions](docs/buildathon/Showcase.md)
+The browser demo replays the conversation and runs Drupal live in your tab. No installation, account or API key is needed. **Watch 2 min** opens the captioned walkthrough without losing your place.
 
-OpenUI for Drupal renders AI replies with your site’s own components. For the demo, we connected Drupal AI Chatbot to recipes on Umami, Drupal’s sample food magazine. Follow one answer from two Twig-rendered recipe cards to an editable page in Drupal Canvas.
+1. Favourite the soup. Select **Find a quicker main**. A [one-line OpenUI edit](docs/buildathon/evidence/edit.openui) swaps the pasta for garlic mushrooms on toast. The soup keeps its heart.
+2. Select **Review these recipes**. Try **Español** and **Restricted**, then return to **English**. Choose **Plan these dishes** to take the toast and soup into Meal planner.
+3. At ten minutes, four recipes match. Choose **Up to 5 minutes** and compare **Prep time** with **Recipes**. The chart and table show the same two matches. Return to **Up to 10 minutes** to restore all four and the original pair.
+4. Choose **Review two dishes**, check the toast and soup, then **Create local draft**. OpenUI renders the two saved references in four Drupal view modes. Try **Guest menu**, **Kitchen**, **Shopping list** and **Print layout**.
+5. Return to **Guest menu** and select **Edit a recipe**. Change the toast’s prep time from 3 to 12 minutes and choose **Save revision**. The menu shows 12 minutes. The toast leaves the ten-minute View. Select **15 min** to bring it back.
+6. Select **Create Canvas page**. Set the toast block to **Kitchen** and choose **Move up** on the soup. The Canvas draft now serves soup first. The saved menu keeps its original order.
 
-[![Watch the two-minute walkthrough. The guest menu shows garlic mushrooms on toast and watercress soup.](docs/buildathon/OpenUI-for-Drupal-Extended.jpg)](https://raw.githubusercontent.com/ronaldtebrake/drupal_mcp_apps/main/docs/buildathon/OpenUI-for-Drupal-Extended.mp4)
+### Check OpenUI compatibility
 
-The browser demo needs no installation, account or API key. **Watch 2 min** opens the captioned walkthrough without losing your place.
-
-1. Favourite the soup. Choose **Find a quicker main**. A [one-line edit](docs/buildathon/evidence/edit.openui) replaces the pasta with garlic mushrooms on toast. The soup keeps its heart.
-2. Choose **Review these recipes**. Try **Español** and **Restricted**, then return to **English**. Select **Save as draft**, **Review recipes** and **Create draft**.
-3. Switch through the four view modes. Return to **Guest menu** and choose **Edit a recipe**. Change prep time from 3 to 12 minutes and save. Both dishes stay on the menu. The toast leaves the 10-minute View.
-4. Choose **15 min** beside the menu. The toast qualifies again. Select **Create Canvas page**, set the toast to **Kitchen** and move it below the soup. You should still see 12 minutes.
-
-Open **Inspect OpenUI Lang** for the source, preview request count, first-card timing, live picker state and DOM changes. **Replay from start** runs the same sequence again.
+- [Meal planner](https://ronaldtebrake.github.io/drupal_mcp_apps/#live) uses **all 14 names** in the [OpenUI syntax guide’s common signatures](https://www.openui.com/docs/openui-lang/syntax). Choose **See OpenUI source** to inspect the form, query, tabs, chart and table.
+- The [live Drupal adapter](https://git.drupalcode.org/project/openui/-/blob/1.0.x/docs/coverage.md) passed **71/71 checks** in the pinned OpenUI 1.0 suite. Drupal rendered **55/55 programs with a displayable root**.
+- [Edit the buildathon examples](https://ronaldtebrake.github.io/drupal_mcp_apps/#compatibility) to stream cards, text, lists and buttons. All **33 installed Drupal components** passed a sample render. [See the evidence and limits by judging criterion](docs/compatibility.md).
 
 ### Change the answer without another model call
 
@@ -37,7 +37,8 @@ Open **Inspect OpenUI Lang** for the source, preview request count, first-card t
 | [Review](https://ronaldtebrake.github.io/drupal_mcp_apps/#studio) | Choose **Find a quicker main**. Compact component calls reduce the first program from 406 to 170 UTF-8 bytes and the edit from 111 to 23. Expand the comparison to see the full program. |
 | **Edit in Drupal** | Rename the soup and save an English revision. The card updates. The OpenUI still says `soup = RecipeCard("4")`. |
 | **Español** and **Restricted** | Drupal serves the existing Spanish translation. A different demo account receives a permission denial and no preview HTML. |
-| **English** → **Save as draft** | Review the names and create an unpublished collection. Drupal reads the saved references and opens your menu. |
+| **Plan these dishes** | **Next pair** changes OpenUI state without rerunning the View. **Reset** returns to the reviewed pair at ten minutes. |
+| **Save as draft** in Review | To skip the planner, review the names and confirm the draft directly. Both paths save an unpublished collection of references. |
 | **Edit a recipe** | Change the mushroom toast from 3 to 12 minutes of prep. It stays on your menu and drops out of the 10-minute View. The menu revision and OpenUI stay the same. |
 | **Guest menu**, **Kitchen**, **Shopping list** and **Print layout** | Four native Drupal displays use the same recipe references. Try ticking the ingredients or printing a sheet. |
 | **Create Canvas page** | Choose a view mode for one block and move it. Each Canvas revision stores the order and display choices. The original collection keeps its order. |
@@ -45,7 +46,7 @@ Open **Inspect OpenUI Lang** for the source, preview request count, first-card t
 
 The [sandbox](docs/sandbox.md) runs Drupal 11, Canvas and SQLite in your tab via WebAssembly (about 24 MB on first load). It combines the recorded Drupal AI Chatbot replies with the MCP App’s picker controls. Drupal checks access and renders the cards live. Use sample data only. Reload to discard local changes. No model or MCP server runs in the sandbox. [What downloads and what stays in memory](docs/sandbox.md#privacy-and-the-public-bundle).
 
-The sandbox edits real unpublished Canvas pages through a small set of controls. [Try the full visual editor locally](examples/umami-site/README.md#drupal-studio-and-canvas) to choose a different recipe by title, switch a single block to Kitchen or arrange the page in Layers.
+The sandbox edits real unpublished Canvas pages through a small set of controls. We recorded the full Canvas editor on a separate Drupal site with the same recipes and 12-minute revision. [Try the full visual editor locally](examples/umami-site/README.md#drupal-studio-and-canvas) to choose a different recipe by title, switch a single block to Kitchen or arrange the page in Layers.
 
 [![Native Drupal Canvas showing two OpenUI blocks with Kitchen selected for the first recipe.](docs/buildathon/Canvas-editor.png)](docs/buildathon/Canvas-editor.png)
 

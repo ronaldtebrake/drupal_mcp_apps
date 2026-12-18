@@ -15,7 +15,7 @@ try {
       'picker.css', 'dm.woff2', 'fraunces.woff2', 'tomatoes.webp', 'canvas.png']
       .map(file => new URL(file, target).href),
   ]);
-  const pages = new Set(['dinner', 'studio', 'menu', 'canvas'].map(name => new URL('#' + name, target).href));
+  const pages = new Set(['dinner', 'studio', 'live', 'menu', 'canvas'].map(name => new URL('#' + name, target).href));
   let loaded = false, blocked = 0, errors = 0, unexpectedLocation = false;
   page.on('pageerror', () => errors++);
   page.on('console', message => { if (message.type() === 'error') errors++; });
@@ -95,8 +95,44 @@ try {
   await page.waitForURL(new URL('#menu', target).href);
   const guests = frame.locator('.openui-recipe--guest');
   await guests.nth(1).waitFor();
+  assert.match(await receipt(), /Saturday dinner 946.*unpublished/i);
+  await privateState();
+
+  // Start again from Review. The handoff changes the suggested pair only,
+  // leaving the chart and table in the View's original result order.
+  await page.locator('#sections a[href="#studio"]').click();
+  await cards.first().filter({ hasText: main }).waitFor();
+  await cards.nth(1).filter({ hasText: soup }).waitFor();
+  await page.locator('#plan-dishes').click();
+  await page.waitForURL(new URL('#live', target).href);
+  const planner = page.frameLocator('#planner-frame');
+  const limit = planner.locator('select[data-openui-input="minutes"]:enabled');
+  const pair = planner.locator('.openui-form p');
+  const reviewedPair = /garlic mushrooms on toast.*watercress soup/is;
+  await pair.filter({ hasText: reviewedPair }).waitFor();
+  assert.equal(await planner.locator('input[data-openui-input="title"]').inputValue(), 'Dinner in a hurry');
+  await limit.selectOption('5');
+  await pair.filter({ hasText: /garlic mushrooms on toast.*pasta bake/is }).waitFor();
+  await limit.selectOption('10');
+  await pair.filter({ hasText: reviewedPair }).waitFor();
+  assert.deepEqual(await page.evaluate(() => window.limits.slice(-3)), [10, 5, 10]);
+  await planner.getByRole('tab', { name: 'Recipes' }).click();
+  const rows = planner.locator('[role="tabpanel"]:visible tbody tr');
+  assert.equal(await rows.count(), 4);
+  assert.match(await rows.nth(0).innerText(), main);
+  assert.match(await rows.nth(1).innerText(), /pasta bake/i);
+  assert.match(await rows.nth(2).innerText(), soup);
+  await planner.getByRole('button', { name: 'Review two dishes' }).click();
+  await page.locator('#planner-save:enabled').waitFor();
+  assert.match(await page.locator('#planner-items').innerText(), reviewedPair);
+  assert.deepEqual(await page.evaluate(() => window.writes), ['create']);
+  await click('#planner-save');
+  await page.waitForURL(new URL('#menu', target).href);
+  await guests.nth(1).waitFor();
   const draft = await receipt();
-  assert.match(draft, /Saturday dinner 946.*unpublished/i);
+  assert.match(draft, /Dinner in a hurry.*unpublished/i);
+  assert.match(await guests.first().innerText(), main);
+  assert.match(await guests.nth(1).innerText(), soup);
   await privateState();
 
   for (const mode of ['kitchen', 'shopping', 'guest']) {
@@ -172,10 +208,10 @@ try {
   await click('#to-canvas');
   await checkMixedPage([soupId, toastId]);
   assert.equal(await receipt(), savedPage);
-  assert.deepEqual(await page.evaluate(() => window.writes), ['create', 'revise', 'canvas_create', 'canvas_mode', 'canvas_reorder']);
+  assert.deepEqual(await page.evaluate(() => window.writes), ['create', 'create', 'revise', 'canvas_create', 'canvas_mode', 'canvas_reorder']);
   await privateState();
   assert.equal(errors, 0);
-  console.log('PASS Offline answer, menu, inline View, Canvas mode and order, no extra requests, cookies or web storage.');
+  console.log('PASS Offline answer, meal planner handoff, direct and planned drafts, inline View, Canvas mode and order, no extra requests, cookies or web storage.');
 } finally {
   await browser.close();
 }

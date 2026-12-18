@@ -1,64 +1,73 @@
 WEBVTT
 
-00:00:00.190 --> 00:00:02.880
-What if an AI answer
-could stay up to date?
+00:00:00.200 --> 00:00:04.850
+OpenUI for Drupal renders AI replies
+with your site’s own components.
 
-00:00:03.190 --> 00:00:06.912
-OpenUI streams real recipe
-cards into Drupal’s chatbot.
+00:00:04.920 --> 00:00:08.608
+For this demo, we connected
+Drupal’s chatbot to Umami’s recipes.
 
-00:00:07.840 --> 00:00:11.755
-In Codex, the same Drupal
-cards run inside an MCP App.
-
-00:00:12.840 --> 00:00:15.280
-Back in the chatbot,
+00:00:08.730 --> 00:00:10.280
 I ask for a quicker main.
 
-00:00:15.330 --> 00:00:17.200
-One line replaces the pasta.
+00:00:10.320 --> 00:00:13.473
+One line of OpenUI changes
+the pasta to toast.
 
-00:00:17.250 --> 00:00:18.750
+00:00:13.620 --> 00:00:14.990
 The soup stays put.
 
-00:00:19.100 --> 00:00:22.155
-I review the recipes
-and save an unpublished menu.
+00:00:15.070 --> 00:00:17.549
+Let’s plan a menu with
+those same two dishes.
 
-00:00:23.170 --> 00:00:27.150
-On a full Drupal site, I can open
-the same pair in Drupal Canvas.
+00:00:17.780 --> 00:00:21.277
+The meal planner uses all
+14 common OpenUI calls.
 
-00:00:27.520 --> 00:00:30.570
-Each recipe is a block
-I can move or configure.
+00:00:21.540 --> 00:00:24.374
+One Drupal View powers both
+the chart and the table.
 
-00:00:31.980 --> 00:00:36.180
-Back in the browser, four Drupal
-view modes use the same two recipes.
+00:00:24.680 --> 00:00:26.486
+At ten minutes, the soup is back.
 
-00:00:37.070 --> 00:00:39.270
-Drupal Views supplies the filters.
+00:00:26.770 --> 00:00:30.176
+I save the pair, then switch from
+guest menu to kitchen instructions.
 
-00:00:39.580 --> 00:00:43.040
-Set a five-minute prep limit,
-and four recipes become two.
+00:00:30.650 --> 00:00:34.175
+Correct the prep time, and the menu
+updates without another model call.
 
-00:00:43.700 --> 00:00:46.850
-The toast takes twelve minutes
-to prepare, instead of three.
-
-00:00:47.570 --> 00:00:50.980
-It stays on the saved menu,
-but drops out of the ten-minute View.
-
-00:00:51.580 --> 00:00:53.920
+00:00:34.510 --> 00:00:36.741
 Raise the limit to fifteen, and it’s back.
 
-00:00:54.300 --> 00:00:57.400
-That’s a living answer,
-without another AI call.
+00:00:37.030 --> 00:00:40.264
+In Drupal Canvas, each recipe
+becomes an editable block.
 
-00:00:57.950 --> 00:00:59.800
-OpenUI for Drupal.
+00:00:40.560 --> 00:00:43.075
+And I’ll move the soup
+up to serve it first.
+
+00:00:43.240 --> 00:00:45.830
+In Codex, the same
+OpenUI renderer displays
+
+00:00:45.870 --> 00:00:47.937
+Drupal cards through an MCP app.
+
+00:00:48.100 --> 00:00:51.020
+The Drupal adapter passes all 71 checks
+
+00:00:51.060 --> 00:00:52.979
+in our OpenUI 1.0 suite.
+
+00:00:54.410 --> 00:00:55.720
+OpenUI for Drupal,
+
+00:00:55.760 --> 00:00:58.453
+a renderer built
+on native Drupal features.
