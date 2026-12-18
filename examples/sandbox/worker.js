@@ -9,7 +9,11 @@ let bytes = 0, shown = 0;
 
 // Explicit gzip decoding also works on hosts that serve these as binary data.
 async function unpack(file) {
-  const response = await fetch(new URL(file, import.meta.url), { signal: AbortSignal.timeout(120000) });
+  const response = await fetch(new URL(file, import.meta.url), {
+    credentials: 'omit',
+    referrerPolicy: 'no-referrer',
+    signal: AbortSignal.timeout(120000),
+  });
   if (!response.ok) throw new Error('Unable to load the sandbox files.');
   const count = new TransformStream({
     transform(chunk, controller) {
@@ -44,7 +48,7 @@ async function start() {
     unlink('/tmp/site.zip');
     file_put_contents('/tmp/salt', bin2hex(random_bytes(32)));
     echo 'ok';` });
-  if (extracted.text !== 'ok') throw new Error(extracted.errors || extracted.text.slice(0, 300));
+  if (extracted.text !== 'ok') throw new Error('Extraction failed.');
   progress('Reading the recipe catalog…');
   return php;
 }
@@ -60,10 +64,10 @@ self.onmessage = async ({ data: { id, call } }) => {
       headers: { host: 'localhost', 'content-type': 'application/json' },
       body: new TextEncoder().encode(JSON.stringify(call)),
     });
-    if (!response.text.startsWith('{')) throw new Error(response.errors || response.text.slice(0, 1300));
+    if (!response.text.startsWith('{')) throw new Error('Invalid response.');
     self.postMessage({ id, result: JSON.parse(response.text) });
-  } catch (error) {
-    console.error('Drupal sandbox', error, error.response?.errors, error.response?.text?.slice(0, 1000));
+  } catch {
+    // A PHP diagnostic can include request data. Never forward or log it.
     self.postMessage({ id, error: 'Drupal could not complete this request.' });
   }
 };

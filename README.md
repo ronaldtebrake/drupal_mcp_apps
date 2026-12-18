@@ -9,17 +9,18 @@ Render streaming, interactive AI responses using Drupal’s existing Single Dire
 
 ## Quick start for judges
 
-[**Try Drupal in your browser**](https://ronaldtebrake.github.io/drupal_mcp_apps/) · [**Watch the one-minute showcase**](https://raw.githubusercontent.com/ronaldtebrake/drupal_mcp_apps/main/docs/buildathon/OpenUI-for-Drupal-Showcase.mp4) · [**Watch the two-minute walkthrough**](https://raw.githubusercontent.com/ronaldtebrake/drupal_mcp_apps/main/docs/buildathon/OpenUI-for-Drupal-Extended.mp4) · [Chapters and captions](docs/buildathon/Showcase.md)
+[**Watch the two-minute walkthrough**](https://raw.githubusercontent.com/ronaldtebrake/drupal_mcp_apps/main/docs/buildathon/OpenUI-for-Drupal-Extended.mp4) · [**Try it in your browser**](https://ronaldtebrake.github.io/drupal_mcp_apps/) · [One-minute cut](https://raw.githubusercontent.com/ronaldtebrake/drupal_mcp_apps/main/docs/buildathon/OpenUI-for-Drupal-Showcase.mp4) · [Chapters and captions](docs/buildathon/Showcase.md)
 
-Watch Drupal AI Chatbot and Codex render the same recipe cards. Then see how a saved answer becomes an editable Drupal Canvas page. Try changing the prep time in the browser demo. The saved menu and a filtered View respond differently to the same edit.
+What goes with watercress soup? Follow one answer from Drupal AI Chatbot to a menu you can edit in Drupal Canvas. OpenUI identifies the components and recipes. Drupal checks access, renders the cards with Twig and keeps the saved menu connected to the recipes.
 
-[![OpenUI streams native Umami recipe cards into Drupal AI Chatbot. Watch the one-minute showcase.](docs/buildathon/OpenUI-for-Drupal-Showcase.jpg)](https://raw.githubusercontent.com/ronaldtebrake/drupal_mcp_apps/main/docs/buildathon/OpenUI-for-Drupal-Showcase.mp4)
+[![Watch the two-minute walkthrough. The guest menu shows garlic mushrooms on toast and watercress soup.](docs/buildathon/OpenUI-for-Drupal-Extended.jpg)](https://raw.githubusercontent.com/ronaldtebrake/drupal_mcp_apps/main/docs/buildathon/OpenUI-for-Drupal-Extended.mp4)
 
-The browser demo needs no installation, account or API key.
+The browser demo needs no installation, account or API key. **Watch 2 min** opens the captioned walkthrough without losing your place.
 
-1. **Watch the reply stream.** The pasta appears first, followed by the soup. To inspect the incomplete OpenUI Lang program, choose **Pause on first card** during loading, then **Resume stream**.
-2. **Favourite both cards and choose Find a quicker main.** `@ToAssistant` sends the question to the replay. The recorded reply makes a [one-line edit](docs/buildathon/evidence/edit.openui). The pasta changes to garlic mushrooms on toast. The soup keeps its heart.
-3. **Choose Show ingredients, then Next recipe.** `@Set` brings back the pasta with its heart and ingredients. Keep browsing to compare five mains without another conversation turn.
+1. Favourite the soup. Choose **Find a quicker main**. A [one-line edit](docs/buildathon/evidence/edit.openui) replaces the pasta with garlic mushrooms on toast. The soup keeps its heart.
+2. Choose **Review these recipes**. Try **Español** and **Restricted**, then return to **English**. Select **Save as draft**, **Review recipes** and **Create draft**.
+3. Switch through the four view modes. Return to **Guest menu** and choose **Edit a recipe**. Change prep time from 3 to 12 minutes and save. Both dishes stay on the menu. The toast leaves the 10-minute View.
+4. Choose **15 min** beside the menu. The toast qualifies again. Select **Create Canvas page**, set the toast to **Kitchen** and move it below the soup. You should still see 12 minutes.
 
 Open **Inspect OpenUI Lang** for the source, preview request count, first-card timing, live picker state and DOM changes. **Replay from start** runs the same sequence again.
 
@@ -27,16 +28,16 @@ Open **Inspect OpenUI Lang** for the source, preview request count, first-card t
 
 | Try it | What to check |
 | --- | --- |
-| [Studio](https://ronaldtebrake.github.io/drupal_mcp_apps/#studio) | Choose **Find a quicker main**. Compact component calls reduce the first program from 406 to 170 UTF-8 bytes and the edit from 111 to 23. Expand the comparison to see the full program. |
+| [Review](https://ronaldtebrake.github.io/drupal_mcp_apps/#studio) | Choose **Find a quicker main**. Compact component calls reduce the first program from 406 to 170 UTF-8 bytes and the edit from 111 to 23. Expand the comparison to see the full program. |
 | **Edit in Drupal** | Rename the soup and save an English revision. The card updates. The OpenUI still says `soup = RecipeCard("4")`. |
 | **Español** and **Restricted** | Drupal serves the existing Spanish translation. A different demo account receives a permission denial and no preview HTML. |
 | **English** → **Save as draft** | Review the names and create an unpublished collection. Drupal reads the saved references and opens your menu. |
 | **Edit a recipe** | Change the mushroom toast from 3 to 12 minutes of prep. It stays on your menu and drops out of the 10-minute View. The menu revision and OpenUI stay the same. |
 | **Guest menu**, **Kitchen**, **Shopping list** and **Print layout** | Four native Drupal displays use the same recipe references. Try ticking the ingredients or printing a sheet. |
-| **Create Canvas page** | Move one block, then return to the menu. The new Canvas revision stores its own order. The original collection keeps its order. |
+| **Create Canvas page** | Choose a view mode for one block and move it. Each Canvas revision stores the order and display choices. The original collection keeps its order. |
 | [Drupal Views](https://ronaldtebrake.github.io/drupal_mcp_apps/#views) | Choose 15 minutes, Easy and Main courses. OpenUI discovers the controls from Drupal and runs the approved View as you change them. |
 
-The [sandbox](docs/sandbox.md) runs Drupal 11, Canvas and SQLite in your tab via WebAssembly (about 22 MB on first load). It combines the recorded Drupal AI Chatbot replies with the MCP App’s picker controls. Drupal checks access and renders the cards live. Reload to discard local changes. No model or MCP server runs in the sandbox.
+The [sandbox](docs/sandbox.md) runs Drupal 11, Canvas and SQLite in your tab via WebAssembly (about 22 MB on first load). It combines the recorded Drupal AI Chatbot replies with the MCP App’s picker controls. Drupal checks access and renders the cards live. Use sample data only. Reload to discard local changes. No model or MCP server runs in the sandbox. [What downloads and what stays in memory](docs/sandbox.md#privacy-and-the-public-bundle).
 
 The sandbox edits real unpublished Canvas pages through a small set of controls. [Try the full visual editor locally](examples/umami-site/README.md#drupal-studio-and-canvas) to choose a different recipe by title, switch a single block to Kitchen or arrange the page in Layers.
 
@@ -95,7 +96,7 @@ locally. A passing badge means the following checks succeeded.
 | [`@Set` picker](examples/umami-codex/browser/picker.mjs) | Using sample recipes, the picker cycles through four mains and back, shows and hides matching ingredients and sends no chat message. |
 | [Recording files](docs/buildathon/SHA256SUMS) | The film, source recordings and supporting files match the published checksums. |
 
-The command-line replay runs without a Drupal server or model. The separate [sandbox workflow](https://github.com/ronaldtebrake/drupal_mcp_apps/actions/workflows/sandbox.yml) builds Drupal and [tests the picker](examples/sandbox/smoke.mjs) and [Studio](examples/sandbox/studio-smoke.mjs) in Chrome before publishing. It compares the first four preview requests with the recording, then checks that browsing keeps the soup in place and restores the pasta’s heart and ingredients. To inspect the MCP exchange, [run the local host](#try-it-on-a-live-drupal-site).
+The command-line replay runs without a Drupal server or model. The separate [sandbox workflow](https://github.com/ronaldtebrake/drupal_mcp_apps/actions/workflows/sandbox.yml) builds Drupal and [tests the picker](examples/sandbox/smoke.mjs) and [Studio](examples/sandbox/studio-smoke.mjs) in Chrome before publishing. It also [audits the final files](examples/sandbox/audit.php) and [runs the menu and Canvas steps offline](examples/sandbox/story-smoke.mjs). It compares the first four preview requests with the recording, then checks that browsing keeps the soup in place and restores the pasta’s heart and ingredients. To inspect the MCP exchange, [run the local host](#try-it-on-a-live-drupal-site).
 
 ### Run the replay locally
 

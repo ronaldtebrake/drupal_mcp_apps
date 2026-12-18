@@ -6,6 +6,8 @@ on:
     paths:
       - '.github/workflows/sandbox.yml'
       - 'docs/buildathon/OpenUI-for-Drupal-Showcase.mp4'
+      - 'docs/buildathon/OpenUI-for-Drupal-Extended.mp4'
+      - 'docs/buildathon/OpenUI-for-Drupal-Extended.en.vtt'
       - 'docs/buildathon/Canvas-editor.png'
       - 'docs/buildathon/evidence/recording.json'
       - 'docs/buildathon/evidence/*.openui'
@@ -56,6 +58,7 @@ jobs:
         working-directory: drupal_mcp_apps/examples/sandbox
         run: |
           npm ci --no-fund --no-audit
+          php audit-test.php
           npm run build -- "$RUNNER_TEMP/public"
 
       - name: Exercise the actual picker in Chrome before publishing
@@ -66,6 +69,7 @@ jobs:
           trap 'kill "$server"' EXIT
           npm run smoke -- http://127.0.0.1:8922/
           node studio-smoke.mjs http://127.0.0.1:8922/
+          node story-smoke.mjs http://127.0.0.1:8922/
 
       - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:

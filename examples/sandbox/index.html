@@ -2,6 +2,8 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' data: blob: 'unsafe-inline' 'wasm-unsafe-eval'; worker-src 'self'; connect-src 'none'; img-src 'self' data: blob:; style-src 'self' data: blob: 'unsafe-inline'; font-src 'self' data: blob:; media-src 'self'; frame-src 'self'; form-action 'none'; base-uri 'none'; object-src 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#153b32">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='18' r='13' fill='%23c54224'/%3E%3Cpath fill='%23153b32' d='m16 8-8-4 4 5-6 3 8-1 2 6 2-6 8 1-6-3 4-5-6 3 1-6h-3z'/%3E%3C/svg%3E">
@@ -14,12 +16,14 @@
     <div class="brand">OpenUI for Drupal</div>
     <nav id="sections" aria-label="Try the demo">
       <a href="#dinner" aria-current="page">Dinner picker</a>
-      <a href="#studio">Studio</a>
+      <a href="#studio">Review</a>
+      <a href="#menu" hidden>Menu</a>
+      <a href="#canvas" hidden>Canvas</a>
       <a href="#views">Drupal Views</a>
     </nav>
     <nav aria-label="Project links">
-      <a href="./showcase.mp4">Watch 1 min</a>
-      <a href="https://github.com/ronaldtebrake/drupal_mcp_apps">GitHub</a>
+      <button id="watch" type="button" aria-haspopup="dialog">Watch 2 min</button>
+      <a rel="noopener noreferrer" target="_blank" href="https://github.com/ronaldtebrake/drupal_mcp_apps">GitHub</a>
     </nav>
   </header>
 
@@ -28,16 +32,16 @@
       <img src="./tomatoes.webp" alt="" width="180" height="120">
       <h1>What goes with <em>watercress soup?</em></h1>
       <div id="stream-guide">
-        <p>Watch the pasta appear first. Pause on the first card to see the OpenUI Lang for the soup as it arrives.</p>
+        <p>Start with Drupal’s answer. Ask for a quicker main, then turn the two recipes into a menu.</p>
         <p class="explain">The replies come from a recorded Drupal AI Chatbot conversation. Drupal renders the cards live in this tab.</p>
       </div>
       <div id="chat-guide" hidden>
-        <p>Favourite both dishes, then ask for a quicker main. Watch what happens to the soup’s heart.</p>
+        <p>Favourite the soup, then ask for a quicker main. The soup keeps its heart when the pasta changes.</p>
         <p class="explain"><code>@ToAssistant</code> sends the question to the replay. The recorded reply edits one line of OpenUI Lang.</p>
       </div>
       <div id="browse-guide" hidden>
-        <a class="return" id="take-to-studio" href="#studio">Use this pair in Studio</a>
-        <p id="return-tip">Show ingredients, then choose <strong>Next recipe</strong> to bring the pasta back. Look for its heart.</p>
+        <a class="return" id="take-to-studio" href="#studio">Review these recipes →</a>
+        <p id="return-tip">Keep this pair for your menu or choose <strong>Next recipe</strong> to browse other mains.</p>
         <p id="compare-tip" hidden>Keep the soup and try another main. Your favourites stay with each recipe as you browse.</p>
         <p class="explain"><code>@Set</code> switches mains and toggles ingredients without another chat turn. Drupal checks and renders each selection.</p>
       </div>
@@ -70,7 +74,7 @@
       </div>
       <p id="error" role="alert" hidden>Drupal couldn’t show this selection.
         <a href="./">Reload the picker</a> or
-        <a href="https://github.com/ronaldtebrake/drupal_mcp_apps#quick-start-for-judges">watch the demo</a>.
+        <a rel="noopener noreferrer" target="_blank" href="https://github.com/ronaldtebrake/drupal_mcp_apps#quick-start-for-judges">watch the demo</a>.
       </p>
       <div class="stage">
         <iframe id="preview" title="Umami recipe cards and ingredients" sandbox="allow-scripts" referrerpolicy="no-referrer" hidden></iframe>
@@ -96,7 +100,7 @@
       </summary>
       <p>First card measures time from replay start to the first Drupal card response with assets. Counts show preview requests and the latest DOM update by slot or region. The edit count isolates the one-line reply.</p>
       <p>Latest DOM update · <strong id="latest-dom"></strong></p>
-      <p><a href="https://git.drupalcode.org/project/openui/-/blob/1.0.x/docs/coverage.md">OpenUI 1.0 test results and Drupal support</a></p>
+      <p><a rel="noopener noreferrer" target="_blank" href="https://git.drupalcode.org/project/openui/-/blob/1.0.x/docs/coverage.md">OpenUI 1.0 test results and Drupal support</a></p>
       <p id="stream-note">Drupal renders the first card when <code>main</code> is ready. The follow-up button becomes available once the full reply passes validation.</p>
       <p id="edit-note" hidden>OpenUI merges the recorded edit into the first reply. Drupal checks both cards again and the viewer replaces just the main. The sandbox then adds the dinner picker controls to the same pair.</p>
       <div id="change" class="source" hidden>
@@ -117,8 +121,8 @@
   <main id="work" hidden>
     <section class="intro">
       <div id="edit-guide">
-        <h1>Same code.<br><em>Fresh content.</em></h1>
-        <p>Find a quicker main, then save the pair. Your menu follows the recipes as you edit them in Drupal.</p>
+        <h1>Keep <em>this pair?</em></h1>
+        <p>OpenUI identifies the recipes. Drupal checks access and renders each card. Try Español or Restricted, then save the English pair.</p>
         <div class="controls">
           <button id="draft" class="primary">Save as draft</button>
           <button id="revise">Edit in Drupal</button>
@@ -138,21 +142,27 @@
           <button id="menu-save">Save as draft</button>
         </div>
         <div id="comparison">
-          <h2>Quick enough?</h2>
-          <p class="explain">Your menu keeps both dishes. The <a href="#views">10-minute View</a> only includes recipes that fit.</p>
+          <h2>Drupal Views</h2>
+          <p class="explain">Which dishes match the prep time filter?</p>
+          <div class="controls presets" role="group" aria-label="Maximum preparation time">
+            <button data-limit="5">5 min</button>
+            <button data-limit="10">10 min</button>
+            <button data-limit="15">15 min</button>
+          </div>
           <table>
             <thead><tr><th>Dish</th><th>Prep</th><th>In View</th></tr></thead>
             <tbody id="membership"></tbody>
           </table>
+          <p class="explain" id="view-count" role="status"></p>
           <p class="explain" id="try-edit"></p>
         </div>
-        <a class="return" href="#studio">Back to Studio</a>
+        <a class="return" href="#studio">Back to review</a>
       </div>
       <div id="canvas-guide" hidden>
         <h1>Arrange <em>the menu.</em></h1>
-        <p>Move a dish to change the order of the blocks on your unpublished Drupal Canvas page.</p>
+        <p>Each recipe is a Canvas block. Choose Kitchen for one dish, then move it below the other.</p>
         <ol id="blocks" aria-label="Canvas blocks"></ol>
-        <p class="explain">These controls edit the Canvas page in this tab. The full visual editor runs on a <a href="https://git.drupalcode.org/project/openui/-/tree/1.0.x/modules/openui_canvas">Drupal installation with Canvas</a>.</p>
+        <p class="explain">These controls edit the Canvas page in this tab. The full visual editor runs on a <a rel="noopener noreferrer" target="_blank" href="https://git.drupalcode.org/project/openui/-/tree/1.0.x/modules/openui_canvas">Drupal installation with Canvas</a>.</p>
         <button id="show-editor">See the full editor</button>
         <a class="return" href="#menu">Back to saved menu</a>
       </div>
@@ -206,7 +216,7 @@
     <img alt="Drupal Canvas showing a selected OpenUI content card and the Kitchen view mode in its settings." width="2090" height="1150" src="./canvas.png">
   </dialog>
   <dialog id="editor" aria-labelledby="edit-heading">
-    <form id="edit-form">
+    <form id="edit-form" autocomplete="off" spellcheck="false">
       <h2 id="edit-heading">Edit recipe <em>in Drupal</em></h2>
       <p>Save a new English revision in this tab. The menu and the View will read the updated recipe.</p>
       <label>Recipe<select id="dish"></select></label>
@@ -217,7 +227,7 @@
     </form>
   </dialog>
   <dialog id="collection" aria-labelledby="draft-heading">
-    <form id="draft-form">
+    <form id="draft-form" autocomplete="off" spellcheck="false">
       <h2 id="draft-heading">Save a <em>collection</em></h2>
       <p>Review the recipes before Drupal creates an unpublished draft in this tab.</p>
       <label>Collection title<input id="draft-title" required maxlength="65" value="Dinner in a hurry" autofocus></label>
@@ -229,13 +239,20 @@
   <section id="paper" aria-label="Printable recipes"></section>
 
   <footer>
-    <span>Drupal 11 and SQLite run in this tab via WebAssembly. No API key or live AI connection is needed.</span>
+    <span>Drupal 11 and SQLite run in this tab via WebAssembly. Use sample text only. No API key needed. Reload to reset.</span>
     <nav aria-label="About this demo">
-      <a href="https://github.com/ronaldtebrake/drupal_mcp_apps#quick-start-for-judges">Watch the AI and MCP demo</a>
-      <a href="https://www.drupal.org/project/openui">Drupal.org</a>
+      <a href="./showcase.mp4" target="_blank" rel="noopener">Watch 1 min</a>
+      <a rel="noopener noreferrer" target="_blank" href="https://www.drupal.org/project/openui">Drupal.org</a>
       <a href="./credits.txt">Credits and source</a>
     </nav>
   </footer>
+
+  <dialog id="film" aria-label="Two-minute walkthrough">
+    <form method="dialog"><button autofocus>Close</button></form>
+    <video id="walkthrough" controls playsinline preload="none" data-src="./walkthrough.mp4">
+      <track kind="captions" label="English" srclang="en" data-src="./walkthrough.en.vtt">
+    </video>
+  </dialog>
 
   <dialog id="recipe" aria-labelledby="name">
     <form method="dialog"><button autofocus>Close</button></form>

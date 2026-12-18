@@ -1,4 +1,5 @@
-import { displayMenu, menuProgram, printSheets } from './menu.js';
+import { canvasAliases, canvasProgram } from './canvas.js';
+import { displayMenu, membership, menuProgram, printSheets } from './menu.js';
 import { createCompactLibrary, createDrupalRenderer, createPreviewFrame, createViewQuery } from './renderer.js';
 
 const el = id => document.getElementById(id);
@@ -24,27 +25,27 @@ export function setupStudio({ request, recipes }, { showRecipe, first, followUp,
   const source = () => programLines.join('\n');
   const receipt = el('receipt');
   let section, audience, session, preview, renderer, view, navigation, compact, state;
+  let menuLimit = 10, menuDishes, menuSchema;
   let generation = 0, changed = false, token, ready = false;
   function busy(value) {
     ready = !value;
     el('view-filters').disabled = value && !view;
     el('workspace').setAttribute('aria-busy', String(value));
-    for (const button of all('#work button')) button.disabled = value;
+    for (const button of all('#work button, #blocks select')) button.disabled = value;
   }
   function report(message, code = '') {
     status.dataset.code = code;
     status.textContent = message;
   }
-  function failure(error) {
-    console.error('Studio', error);
-    report('Unable to verify this result. Select a demo to start again.', 'error');
+  function failure() {
+    report('Unable to verify this result. Choose a section to try again.', 'error');
     busy(false);
-    for (const button of all('#work button')) if (!button.dataset.audience) button.disabled = true;
+    for (const button of all('#work button, #blocks select')) if (!button.dataset.audience) button.disabled = true;
   }
   function run(action) {
     const current = generation;
-    Promise.resolve().then(action).catch(error => {
-      if (current === generation) failure(error);
+    Promise.resolve().then(action).catch(() => {
+      if (current === generation) failure();
     });
   }
   function clear() {
@@ -117,13 +118,13 @@ export function setupStudio({ request, recipes }, { showRecipe, first, followUp,
       },
       onState(snapshot) {
         state = snapshot;
-        if (snapshot.error) return failure(new Error(snapshot.error));
+        if (snapshot.error) return failure();
         if (rendered && !snapshot.busy) {
           rendered = false;
           report(message);
           busy(false);
           if (focusBlock && section === 'canvas') {
-            all('#blocks li').find(row => row.dataset.block === focusBlock)?.querySelector('button').focus({ preventScroll: true });
+            all('#blocks li').find(row => row.dataset.block === focusBlock.uuid)?.querySelector(focusBlock.control).focus({ preventScroll: true });
             focusBlock = null;
           }
         }
@@ -132,6 +133,28 @@ export function setupStudio({ request, recipes }, { showRecipe, first, followUp,
   }
 
   const query = (name, args) => request('query', { name, args });
+  async function readMatches(schema, minutes) {
+    const defaults = Object.fromEntries(schema.filters.map(filter => [filter.id, filter.value]));
+    return (await query(schema.name, { ...defaults, minutes })).ids;
+  }
+
+  // Re-run the Drupal View independently of the collection and its renderer.
+  for (const button of all('[data-limit]')) {
+    button.onclick = () => {
+      const minutes = Number(button.dataset.limit);
+      if (!ready || section !== 'menu' || minutes === menuLimit) return;
+      const current = generation;
+      busy(true);
+      run(async () => {
+        const matches = await readMatches(menuSchema, minutes);
+        if (current !== generation) return;
+        menuLimit = minutes;
+        membership(menuDishes, matches, minutes);
+        busy(false);
+      });
+    };
+  }
+
   function runView(schema) {
     view = createViewQuery({
       ...schema, controls: el('view-filters'), query,
@@ -173,14 +196,15 @@ export function setupStudio({ request, recipes }, { showRecipe, first, followUp,
       const ids = arranging ? page.items.map(item => item.id) : draft?.ids || [mainId, '4'];
       const dishes = ids.map(id => next.recipes.find(recipe => recipe.entity_id === id));
       if (dishes.some(dish => !dish)) throw new Error('A recipe is no longer available.');
-      const defaults = schema && Object.fromEntries(schema.filters.map(filter => [filter.id, filter.value]));
-      const matches = arranging ? [] : (await query(schema.name, { ...defaults, minutes: 10 })).ids;
+      const matches = arranging ? [] : await readMatches(schema, menuLimit);
       if (current !== generation) return;
-      const summary = displayMenu({ draft, page: arranging ? page : null, dishes, matches, mode: display, move });
+      menuDishes = dishes;
+      menuSchema = schema;
+      const summary = displayMenu({ draft, page: arranging ? page : null, dishes, matches, minutes: menuLimit, mode: display, move, setMode });
       message = message || summary;
-      programLines = menuProgram(ids, arranging || display === 'guest');
+      programLines = arranging ? canvasProgram(page.items) : menuProgram(ids, display === 'guest');
     }
-    compact = createCompactLibrary(session.catalog, {
+    compact = createCompactLibrary(session.catalog, section === 'canvas' ? canvasAliases : {
       Columns: 'openui_content:columns',
       RecipeCard: { component: 'openui_content:entity', props: ['entity_id'], fixed: { entity_type: 'node', view_mode: mode } },
     });
@@ -206,7 +230,9 @@ export function setupStudio({ request, recipes }, { showRecipe, first, followUp,
     const studio = section === 'studio';
     const views = section === 'views';
     for (const link of all('#sections a')) {
-      if (link.hash === '#' + (dinner || views ? section : 'studio')) link.setAttribute('aria-current', 'page');
+      if (link.hash === '#menu') link.hidden = !draft && !menu;
+      if (link.hash === '#canvas') link.hidden = !page;
+      if (link.hash === '#' + section) link.setAttribute('aria-current', 'page');
       else link.removeAttribute('aria-current');
     }
     el('dinner-page').hidden = !dinner;
@@ -248,13 +274,13 @@ export function setupStudio({ request, recipes }, { showRecipe, first, followUp,
     run(() => load(current, message));
   }
 
-  el('take-to-studio').onclick = () => {
+  function useSelection() {
     const id = pickedMain();
     if (recipes.some(recipe => recipe.entity_id === id) && id !== '4') {
       mainId = id;
       lines[3] = 'main = RecipeCard("' + id + '")';
     }
-  };
+  }
   for (const button of all('[data-mode]')) {
     button.onclick = () => {
       if (!ready || display === button.dataset.mode) return;
@@ -279,15 +305,21 @@ export function setupStudio({ request, recipes }, { showRecipe, first, followUp,
     });
   };
   function move(order, uuid) {
+    saveBlock('canvas_reorder', { order }, uuid, 'button');
+  }
+  function setMode(uuid, mode) {
+    saveBlock('canvas_mode', { uuid, mode }, uuid, 'select');
+  }
+  function saveBlock(method, args, uuid, control) {
     if (!ready || section !== 'canvas') return;
     const current = generation;
     busy(true);
-    report('Saving the new block order…');
+    report('Saving the Canvas page…');
     run(async () => {
-      const saved = await request('canvas_reorder', { id: page.id, order, revision: page.revision });
+      const saved = await request(method, { id: page.id, ...args, revision: page.revision });
       if (current !== generation) return;
       page = saved;
-      focusBlock = uuid;
+      focusBlock = { uuid, control };
       select('canvas', 'en', 'Canvas revision ' + page.revision + ' saved · Same two recipe references');
     });
   }
@@ -417,6 +449,7 @@ export function setupStudio({ request, recipes }, { showRecipe, first, followUp,
 
   function route() {
     const name = location.hash.slice(1);
+    if (section === 'dinner' && (name === 'studio' || name === 'menu')) useSelection();
     if (name === 'canvas' && !page) return select('studio');
     select(['studio', 'views', 'menu', 'canvas'].includes(name) ? name : 'dinner');
   }

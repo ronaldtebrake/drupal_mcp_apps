@@ -22,6 +22,9 @@ for (const file of [
 }
 await copyFile('../../docs/buildathon/Canvas-editor.png', join(out, 'canvas.png'));
 await copyFile('../../docs/buildathon/OpenUI-for-Drupal-Showcase.mp4', join(out, 'showcase.mp4'));
+for (const ext of ['mp4', 'en.vtt']) {
+  await copyFile('../../docs/buildathon/OpenUI-for-Drupal-Extended.' + ext, join(out, 'walkthrough.' + ext));
+}
 // The trace captures preview request times. Use the actual gap between the
 // first card and the full pair, without slowing down the recorded answer.
 const recording = JSON.parse(await readFile('../../docs/buildathon/evidence/recording.json', 'utf8'));
@@ -36,6 +39,9 @@ const turns = recording.turns.map(({ input, output }) => {
 await build({
   define: { RECORDED_TURNS: JSON.stringify(turns), CARD_INTERVAL_MS: String(cardInterval) },
   entryPoints: ['app.js', 'worker.js'],
+  // Discard esbuild's source path comments, including symlink targets.
+  minifyWhitespace: true,
+  preserveSymlinks: true,
   bundle: true,
   format: 'esm',
   external: ['worker_threads', './php_8_4.js', './renderer.js'],
@@ -67,7 +73,7 @@ try {
 for (const [file, dependencies] of [
   ['worker.js', ['php.bin', 'umami.bin', 'php_8_4.js']],
   ['app.js', ['worker.js', 'renderer.js']],
-  ['index.html', ['picker.css', 'app.js', 'showcase.mp4', 'canvas.png']],
+  ['index.html', ['picker.css', 'app.js', 'showcase.mp4', 'canvas.png', 'walkthrough.mp4', 'walkthrough.en.vtt']],
 ]) {
   const path = join(out, file);
   let source = await readFile(path, 'utf8');
@@ -84,3 +90,7 @@ const notices = await Promise.all([
   moduleDir + '/THIRD_PARTY_NOTICES.md',
 ].map(path => readFile(path, 'utf8')));
 await writeFile(join(out, 'credits.txt'), notices.join('\n\n'));
+
+// Inspect the final bytes, including both compressed payloads, before Pages
+// can upload the artifact. Keep the auditor outside the published directory.
+execFileSync('php', ['audit.php', out], { stdio: 'inherit' });

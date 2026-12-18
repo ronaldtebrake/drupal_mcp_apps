@@ -4,11 +4,11 @@
 
 ## Living answers in Drupal
 
-[Watch the one-minute showcase](OpenUI-for-Drupal-Showcase.mp4) · [Watch the two-minute walkthrough](OpenUI-for-Drupal-Extended.mp4) · [Chapters, captions and recording notes](Showcase.md)
+[Watch the two-minute walkthrough](OpenUI-for-Drupal-Extended.mp4) · [Try the same menu](https://ronaldtebrake.github.io/drupal_mcp_apps/) · [One-minute showcase](OpenUI-for-Drupal-Showcase.mp4) · [Chapters, captions and recording notes](Showcase.md)
 
-What happens when an editor corrects a recipe after someone has saved an AI answer? In both cuts, follow a menu from Drupal AI Chatbot and Codex to an unpublished collection. Watch an editor move a block in Drupal Canvas, then see four Drupal view modes and the effect of one correction on a filtered View.
+How does a chatbot answer stay useful after an editor changes a recipe? Follow the toast and soup from a one-line OpenUI edit through Drupal’s access checks, translations and four view modes. Watch a correction change a filtered View while the menu keeps both recipes. Then see the corrected time in the full Drupal Canvas editor.
 
-The longer cut includes the native Canvas handoff, the Layers menu, Manage display, Views configuration and Drupal’s translation and permission checks. The notes below cover the original film.
+The closing comparison shows the same Drupal renderer in Drupal AI Chatbot and a Codex MCP App. The notes below cover the original film.
 
 ## Original film · From a component to a conversation · 1 minute 59.6 seconds
 

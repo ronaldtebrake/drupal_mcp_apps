@@ -2,7 +2,11 @@
 
 [Open the hosted dinner picker](https://ronaldtebrake.github.io/drupal_mcp_apps/) · [Renderer project](https://www.drupal.org/project/openui) · [Build and browser tests](https://github.com/ronaldtebrake/drupal_mcp_apps/actions/workflows/sandbox.yml)
 
-## Try the sandbox
+## Follow the walkthrough
+
+Choose **Watch 2 min** to play the captioned film in place. Close the player to continue where you left off. To follow the same menu, choose **Find a quicker main** and go directly to **Review these recipes**. Save the English pair as a draft. Edit the toast to 12 minutes, raise the View limit to **15 min**, then choose **Create Canvas page**. Select **Kitchen** for the toast and move the soup first.
+
+## Explore the dinner picker
 
 1. **Watch the first reply.** Drupal renders the pasta while the soup statement is still arriving. The stream finishes automatically. To look closer, click **Pause on first card** during loading. Open **Inspect OpenUI Lang** and check where the program stops, then click **Resume stream**.
 2. **Favourite both recipes.** Click **Find a quicker main**. The button passes its visible question through `@ToAssistant` once. The sandbox matches the question to the [recorded turn](buildathon/evidence/recording.json). Its [one-line edit](buildathon/evidence/edit.openui) changes `main` from pasta (node 3) to garlic mushrooms on toast (node 20). The soup (node 4) stays in place with its heart.
@@ -11,13 +15,13 @@
 
 ## Experiment with a real Drupal site
 
-- [Studio](https://ronaldtebrake.github.io/drupal_mcp_apps/#studio) compiles
+- [Review](https://ronaldtebrake.github.io/drupal_mcp_apps/#studio) compiles
   two compact aliases from Drupal’s catalog. The shorter program is a
   hand-authored equivalent of the recording. Compare the full expansion,
   then try the 23-byte edit `main = RecipeCard("20")`. Byte counts measure
   UTF-8 source only, excluding prompts, model tokens and Drupal assets.
-- On the Dinner picker, **Use this pair in Studio** carries over your selected
-  main. Alternatively choose **Find a quicker main** in Studio. In **Edit
+- On the Dinner picker, **Review these recipes** carries over your selected
+  main. Alternatively choose **Find a quicker main** in Review. In **Edit
   in Drupal**, choose either recipe and save its English title, difficulty
   or preparation time. The editor creates a published revision in this
   disposable database. **Español** resolves the existing translation where
@@ -30,17 +34,19 @@
 - On the saved menu choose **Edit a recipe**. Change the mushroom toast
   from 3 to 12 minutes of prep. The menu refreshes and runs the 10-minute
   View again. The toast stays in the collection but leaves those results.
-  No model call or collection revision is needed. The refresh happens on
-  editing or reopening the menu within this tab.
+  Choose **15 min** beside the menu. The same Drupal View runs again,
+  leaving the menu preview mounted. No model call or collection revision is
+  needed. The menu reads current recipes when editing or reopening in this tab.
 - Try **Guest menu**, **Kitchen**, **Shopping list** and **Print layout**.
   Each [display](https://git.drupalcode.org/project/openui/-/tree/1.0.x/modules/openui_recipe_modes)
   uses Drupal formatters. Checklist selections are local to the current
   display. Quantities remain grouped by dish. Print uses the text from the
   rendered print view mode so the browser can paginate the paper copy.
 - **Create Canvas page** makes a separate unpublished page in Drupal Canvas.
-  Each reference becomes a card block with its own UUID. Move a block, then
-  return to the saved menu to compare the orders. The sandbox rereads the
-  block order and previews the corresponding recipes through OpenUI.
+  Each reference becomes a card block with its own UUID. Set the toast
+  to **Kitchen**, move it down and return to the menu. Open the Canvas
+  page again. The saved block order and view modes survive reopening.
+  The source collection keeps its original order.
   **See the full editor** displays a screenshot. [Install Studio locally](../examples/umami-site/README.md#drupal-studio-and-canvas)
   to open the full editor with Layers, autocomplete and display selection.
 - [Drupal Views](https://ronaldtebrake.github.io/drupal_mcp_apps/#views)
@@ -115,6 +121,33 @@ The reusable Drupal module and the local MCP installation contain no such additi
 [Run the local MCP host](../examples/umami-site/README.md) to inspect the MCP
 exchange. For a live model, see [Drupal AI Chatbot setup](buildathon/README.md#install-on-drupal).
 
+## Privacy and the public bundle
+
+Anyone can download and unpack the whole fixture. The sample accounts,
+recipe content and Drupal configuration are public. The restricted reader
+demonstrates a rendering permission check inside the tab. It cannot protect
+information distributed in the archive. Use sample text only.
+
+GitHub Pages receives ordinary requests for static files. The film and captions
+load on demand. External project links open the linked sites. The app runs
+PHP and SQLite in a worker and passes interactions to it in memory. It has
+no provider credentials, remote chat connection or analytics. Reloading
+starts a new worker with a fresh salt and resets edits and drafts. The browser
+may cache downloaded static assets.
+
+The [packager](../examples/sandbox/pack.php) starts with a fresh Umami
+installation. It clears account and notification addresses, passwords,
+login history, sessions, caches, logs and site keys from a database copy,
+then vacuums it. Only the two sample readers keep their account names.
+The installer’s passwords and keys are checked against the
+finished archive. Only the browser settings template and selected media ship.
+
+The [release audit](../examples/sandbox/audit.php) checks the public file list,
+unpacks both compressed payloads, verifies the PHP templates and inspects
+SQLite records and raw bytes. It rejects unexpected files, common credential
+patterns and build paths. It allows upstream author credits. Pattern checks
+can miss unfamiliar formats. Review new content and recordings before release.
+
 ## Build and test
 
 Follow the [two-checkout instructions](../README.md#run-the-replay-locally).
@@ -125,16 +158,19 @@ Composer 2, Chrome and Python 3. From `drupal_mcp_apps`, run
 ```sh
 cd examples/sandbox
 npm ci
+php audit-test.php
 npm run build -- ../../../picker-public
+php audit.php ../../../picker-public
 python3 -m http.server 8922 --bind 127.0.0.1 --directory ../../../picker-public
 ```
 
 Open [the local sandbox](http://127.0.0.1:8922/). From a second terminal
-in `examples/sandbox`, run both checks.
+in `examples/sandbox`, run all three checks. For seeking in the film, use a static server with HTTP byte-range support. The basic Python server supports sequential playback.
 
 ```sh
 npm run smoke -- http://127.0.0.1:8922/
 node studio-smoke.mjs http://127.0.0.1:8922/
+node story-smoke.mjs http://127.0.0.1:8922/
 ```
 
 Use Ctrl+C to stop the server. Choose a new output directory for each build.
@@ -145,11 +181,12 @@ before publishing the generated output. The checks compare the first four
 compositions sent to the Drupal worker against the recording. They also
 verify that the first card stays mounted when the second arrives, the soup
 survives the edit, and no interaction requires another network request. Studio checks the four recipe displays, the saved references, query membership after edits and Canvas block identities across a reorder.
-It never uses an existing site's database. The site archive is
-public, so use only demonstration content intended for publication. The [packager](../examples/sandbox/pack.php)
-clears credentials, sessions, logs, caches and site keys from a database
-copy, vacuums it, and replaces the installation settings. It includes the
-six recipe photos and [prebuilt Drupal image styles](../examples/sandbox/images.php) because
+The [walkthrough test](../examples/sandbox/story-smoke.mjs) restricts requests to
+the initial static files, takes the browser offline and exercises the full
+menu and Canvas flow, including a phone viewport. It checks cookies, web
+storage, IndexedDB, Cache Storage and service worker registrations.
+
+The packager includes the six recipe photos and [prebuilt Drupal image styles](../examples/sandbox/images.php) because
 the browser's GD build cannot reliably encode AVIF. The browser-specific
 [service provider](../examples/sandbox/settings.php) runs render contexts synchronously because
 this PHP build lacks native fiber switching.

@@ -1,3 +1,5 @@
+import { blocks } from './canvas.js';
+
 // The editor supplies only a display choice. Drupal resolves the current
 // selection, recipe data and View membership again on every menu visit.
 const el = id => document.getElementById(id);
@@ -12,43 +14,29 @@ function cell(row, tag, text) {
   return part;
 }
 
-function membership(dishes, matches, saved) {
+export function membership(dishes, matches, minutes) {
   const table = el('membership');
+  for (const button of document.querySelectorAll('[data-limit]')) {
+    button.setAttribute('aria-pressed', Number(button.dataset.limit) === minutes);
+  }
   table.replaceChildren();
+  let count = 0;
   for (const dish of dishes) {
     const row = document.createElement('tr');
     cell(row, 'th', dish.title).scope = 'row';
     cell(row, 'td', dish.preparation_minutes + ' min');
     const included = matches.includes(dish.entity_id);
+    if (included) count++;
     cell(row, 'td', included ? 'Yes' : 'No').dataset.match = String(included);
     table.append(row);
   }
-  const main = dishes[0];
-  const quick = matches.includes(main.entity_id);
-  el('try-edit').textContent = 'Try changing the first dish to ' + (quick ? '12' : '3') +
-    ' minutes of prep. It will ' + (quick ? 'leave' : 'join') + ' the View and stay on ' +
-    (saved ? 'your saved menu.' : 'this menu.');
-}
-
-function blocks(page, dishes, move) {
-  const list = el('blocks');
-  list.replaceChildren();
-  for (const [index, dish] of dishes.entries()) {
-    const row = document.createElement('li');
-    const block = page.items[index];
-    row.dataset.block = block.uuid;
-    cell(row, 'span', dish.title);
-    const button = cell(row, 'button', index === 0 ? 'Move down' : 'Move up');
-    button.setAttribute('aria-label', button.textContent + ' · ' + dish.title);
-    button.disabled = true;
-    button.onclick = () => {
-      const order = page.items.map(item => item.uuid);
-      const target = index === 0 ? 1 : index - 1;
-      [order[index], order[target]] = [order[target], order[index]];
-      move(order, block.uuid);
-    };
-    list.append(row);
-  }
+  el('view-count').textContent = count + ' of ' + dishes.length + ' dishes fit the ' + minutes + '-minute limit.';
+  const prep = dishes[0].preparation_minutes;
+  el('try-edit').textContent = prep > minutes && prep <= 15
+    ? 'Raise the limit to 15 minutes. Watch the first dish rejoin the View.'
+    : prep > 10 && prep <= minutes
+      ? 'Try a 10-minute limit. Both dishes will stay on your menu.'
+      : 'Edit the first dish to ' + (prep <= minutes ? (minutes < 12 ? 12 : 20) : 3) + ' minutes. Your menu keeps both dishes as the View changes.';
 }
 
 function receipt(record, label) {
@@ -69,18 +57,18 @@ export function menuProgram(ids, sideBySide) {
   ];
 }
 
-export function displayMenu({ draft, page, dishes, matches, mode, move }) {
+export function displayMenu({ draft, page, dishes, matches, minutes, mode, move, setMode }) {
   if (page) {
     receipt(page, 'Canvas page');
-    blocks(page, dishes, move);
+    blocks(page, dishes, move, setMode);
     return 'Drupal Canvas · ' + dishes.length + ' linked recipe blocks';
   }
   if (draft) receipt(draft, 'Drupal collection');
   el('menu-name').textContent = draft?.title || 'Tonight’s menu';
   el('menu-note').textContent = draft
-    ? 'One saved selection, four Drupal view modes. Edit a recipe to see what changes.'
+    ? 'Four Drupal view modes show different fields from the same two recipes.'
     : 'Switch the Drupal view mode, then save the pair to use it in Canvas.';
-  membership(dishes, matches, draft);
+  membership(dishes, matches, minutes);
   return displays[mode] + ' · Drupal view mode openui_' + mode;
 }
 

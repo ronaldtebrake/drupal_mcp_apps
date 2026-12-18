@@ -33,6 +33,20 @@ const incoming = byId('incoming');
 const [first, followUp] = RECORDED_TURNS;
 const progress = text => { byId('stage').textContent = text; };
 
+// Fetch the optional film only on request, preserving the current Drupal session.
+const film = byId('film');
+const movie = byId('walkthrough');
+byId('watch').onclick = () => {
+  if (!movie.src) {
+    const captions = movie.querySelector('track');
+    captions.src = captions.dataset.src;
+    movie.src = movie.dataset.src;
+  }
+  film.showModal();
+  movie.play().catch(() => movie.focus());
+};
+film.onclose = () => movie.pause();
+
 function reportFailure() {
   byId('loading').hidden = true;
   byId('picker').setAttribute('aria-busy', 'false');

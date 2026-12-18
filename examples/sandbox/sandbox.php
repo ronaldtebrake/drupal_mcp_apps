@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use Drupal\canvas\AutoSave\AutoSaveManager;
 use Drupal\Core\DrupalKernel;
 use Drupal\node\Entity\Node;
 use Symfony\Component\HttpFoundation\Request;
@@ -145,8 +146,9 @@ switch ($call['method']) {
   case 'canvas_create':
   case 'canvas_open':
   case 'canvas_reorder':
-    // An editor can move existing blocks. There is deliberately no field,
-    // component definition, arbitrary page payload or publish endpoint.
+  case 'canvas_mode':
+    // The browser can move a block or choose an approved display. Only
+    // Drupal supplies the node references and the rest of the block inputs.
     $pages = \Drupal::service('openui_canvas.pages');
     $storage = \Drupal::entityTypeManager()->getStorage('canvas_page');
     if ($call['method'] === 'canvas_create') {
@@ -154,16 +156,52 @@ switch ($call['method']) {
       $page = $pages->create(Node::load($snapshot['id']));
     }
     else {
-      $page = $storage->load($call['id']);
+      $page = $storage->loadUnchanged($call['id']);
       if (!$page || $page->isPublished() || !$page->access('update')) {
         throw new RuntimeException('This page is unavailable.');
       }
       if ($call['method'] === 'canvas_reorder') {
         $page = $pages->reorder($page, $call['order'], $call['revision']);
       }
+      elseif ($call['method'] === 'canvas_mode') {
+        // items() checks ownership, edit rights and the entire component tree.
+        $catalog->select(array_column($pages->items($page), 'id'));
+        if ((int) $page->getRevisionId() !== ($call['revision'] ?? NULL)
+          || !$page->isDefaultTranslation() || count($page->getTranslationLanguages()) !== 1
+          || !\Drupal::service(AutoSaveManager::class)->getAutoSaveEntity($page, TRUE)->isEmpty()) {
+          throw new InvalidArgumentException('Reopen the current Canvas draft.');
+        }
+        $block = $page->getComponentTree()->getComponentTreeItemByUuid($call['uuid']);
+        $mode = $call['mode'] ?? NULL;
+        if (!$block || !in_array($mode, ['card', 'openui_guest', 'openui_kitchen', 'openui_shopping', 'openui_print'], TRUE)) {
+          throw new InvalidArgumentException('Choose an existing recipe block and display.');
+        }
+        $inputs = $block->getInputs();
+        $inputs['view_mode'] = $mode;
+        $block->setInput($inputs);
+        $pages->items($page);
+        $page->setNewRevision();
+        $page->setRevisionUserId($account->id());
+        if (count($page->validate())) {
+          throw new InvalidArgumentException('This display is unavailable.');
+        }
+        $transaction = \Drupal::database()->startTransaction();
+        try {
+          $page->save();
+          $pages->items($storage->loadUnchanged($page->id()));
+        }
+        catch (Throwable $error) {
+          $transaction->rollBack();
+          throw $error;
+        }
+        unset($transaction);
+      }
     }
     $page = $storage->loadUnchanged($page->id());
     $items = $pages->items($page);
+    foreach ($page->getComponentTree() as $index => $block) {
+      $items[$index]['mode'] = $block->getInputs()['view_mode'];
+    }
     $catalog->select(array_column($items, 'id'));
     $result = [
       'id' => (string) $page->id(), 'revision' => (int) $page->getRevisionId(),

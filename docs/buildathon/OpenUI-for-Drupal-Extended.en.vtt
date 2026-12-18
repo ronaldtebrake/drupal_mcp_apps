@@ -1,104 +1,125 @@
 WEBVTT
 
-00:00:00.370 --> 00:00:03.060
-What if an AI answer
-could stay up to date?
+00:00:00.570 --> 00:00:02.580
+What goes with watercress soup?
 
-00:00:03.980 --> 00:00:07.702
-OpenUI streams real recipe
-cards into Drupal’s chatbot.
+00:00:03.550 --> 00:00:06.633
+In Drupal’s chatbot,
+the pasta arrives first.
 
-00:00:07.990 --> 00:00:10.516
-Watch the pasta appear before the soup.
+00:00:07.260 --> 00:00:09.974
+OpenUI names a component and a recipe.
 
-00:00:12.330 --> 00:00:16.245
-In Codex, the same Drupal
-cards run inside an MCP App.
+00:00:10.380 --> 00:00:14.434
+Drupal checks access, then renders
+the card with the site’s Twig template.
 
-00:00:17.600 --> 00:00:20.560
-I can browse four mains
-without another model call.
+00:00:14.950 --> 00:00:16.450
+Can we make it quicker?
 
-00:00:23.650 --> 00:00:26.143
-Back in the chatbot,
-I ask for a quicker main.
+00:00:16.980 --> 00:00:20.132
+One line swaps the pasta
+for mushrooms on toast.
 
-00:00:29.180 --> 00:00:31.066
-One line replaces the pasta.
-
-00:00:31.220 --> 00:00:32.720
+00:00:20.240 --> 00:00:21.740
 The soup stays put.
 
-00:00:33.420 --> 00:00:37.380
-In our browser demo, Drupal checks
-the reader’s language and permissions.
+00:00:22.090 --> 00:00:24.166
+Try that same answer in your browser.
 
-00:00:37.730 --> 00:00:39.230
-Here’s the Spanish translation.
+00:00:24.670 --> 00:00:26.386
+The conversation is recorded.
 
-00:00:40.460 --> 00:00:42.428
-And this reader gets no preview.
+00:00:26.860 --> 00:00:28.832
+Drupal runs right here in the tab.
 
-00:00:43.480 --> 00:00:46.535
+00:00:29.280 --> 00:00:32.123
+Switch to Spanish,
+and Drupal finds the translation.
+
+00:00:33.200 --> 00:00:35.828
+A reader without access gets no preview.
+
+00:00:39.580 --> 00:00:42.585
 I review the recipes
 and save an unpublished menu.
 
-00:00:47.550 --> 00:00:51.770
-Drupal stores two references,
-so each dish links back to its recipe.
+00:00:43.930 --> 00:00:45.881
+Drupal stores two references.
 
-00:00:52.740 --> 00:00:56.720
-On a full Drupal site, I can open
-the same pair in Drupal Canvas.
+00:00:46.940 --> 00:00:48.440
+Guests see a menu.
 
-00:01:01.630 --> 00:01:03.210
-I’ll switch one to the kitchen view.
+00:00:49.940 --> 00:00:53.083
+Switch to Kitchen, and you get
+ingredients and instructions.
 
-00:01:06.680 --> 00:01:09.730
-Each recipe is a block
-I can move or configure.
+00:00:54.390 --> 00:00:57.878
+A field formatter turns the ingredients
+into a shopping checklist.
 
-00:01:12.800 --> 00:01:16.930
-Back in the browser, four Drupal
-view modes use the same two recipes.
+00:01:00.680 --> 00:01:02.180
+There’s a print layout, too.
 
-00:01:16.980 --> 00:01:18.480
-Here’s the guest menu,
+00:01:02.760 --> 00:01:04.060
+Four view modes.
 
-00:01:18.750 --> 00:01:20.250
-the cooking instructions,
+00:01:04.110 --> 00:01:05.610
+Two recipes.
 
-00:01:21.290 --> 00:01:22.790
-a shopping list,
+00:01:05.950 --> 00:01:09.504
+Drupal Views finds recipes with
+ten minutes of prep or less.
 
-00:01:24.250 --> 00:01:25.750
-and a print layout.
+00:01:09.780 --> 00:01:11.280
+Both dishes qualify.
 
-00:01:27.290 --> 00:01:29.490
-Drupal Views supplies the filters.
+00:01:11.560 --> 00:01:14.098
+But the toast actually
+takes twelve minutes.
 
-00:01:31.470 --> 00:01:34.930
-Set a five-minute prep limit,
-and four recipes become two.
+00:01:14.550 --> 00:01:16.980
+I’ll correct the recipe
+and save a new revision.
 
-00:01:36.980 --> 00:01:39.470
-Now watch what happens when
-I correct the prep time.
+00:01:17.640 --> 00:01:20.988
+The menu still has both dishes,
+and now it shows twelve.
 
-00:01:40.290 --> 00:01:43.440
-The toast takes twelve minutes
-to prepare, instead of three.
+00:01:21.100 --> 00:01:22.873
+The toast drops out of the View.
 
-00:01:44.720 --> 00:01:48.130
-It stays on the saved menu,
-but drops out of the ten-minute View.
-
-00:01:50.020 --> 00:01:52.360
+00:01:23.170 --> 00:01:25.411
 Raise the limit to fifteen, and it’s back.
 
-00:01:53.100 --> 00:01:56.200
+00:01:25.790 --> 00:01:28.822
 That’s a living answer,
-without another AI call.
+without another model call.
 
-00:01:57.400 --> 00:01:59.250
+00:01:28.930 --> 00:01:31.625
+Let’s turn the menu into
+a Drupal Canvas page.
+
+00:01:32.570 --> 00:01:35.395
+Here’s the full editor,
+with one block per recipe.
+
+00:01:37.100 --> 00:01:39.189
+I’ll switch just the toast to Kitchen.
+
+00:01:40.680 --> 00:01:42.185
+There’s our twelve-minute prep time.
+
+00:01:44.460 --> 00:01:46.985
+And I’ll move the soup
+up to serve it first.
+
+00:01:48.640 --> 00:01:53.553
+Here’s that same renderer in Drupal’s
+chatbot and in Codex, through an MCP app.
+
+00:01:54.020 --> 00:01:56.143
+Drupal supplies the cards in both.
+
+00:01:57.360 --> 00:01:58.954
 OpenUI for Drupal.

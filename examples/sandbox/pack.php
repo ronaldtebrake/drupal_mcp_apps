@@ -13,9 +13,52 @@ try {
   copy("$root/private/site.sqlite", $database);
   $pdo = new PDO("sqlite:$database");
   $pdo->sqliteCreateCollation('NOCASE_UTF8', 'strcasecmp');
-  $pdo->exec("UPDATE users_field_data SET pass = '', mail = '', init = '', login = 0, access = 0");
+  // Keep the disposable site's actual secrets in memory for an exact check
+  // after packing. Read the installer-written salt without executing settings.
+  $secrets = [];
+  foreach (['admin', 'demo'] as $account) {
+    $credentials = @file_get_contents("$root/private/$account-credentials.json");
+    $secrets[] = json_decode($credentials ?: '', TRUE)['password'] ?? NULL;
+  }
+  $local = @file_get_contents("$root/web/sites/default/settings.php");
+  preg_match('~^\h*\$settings\[\'hash_salt\'\]\h*=\h*\'([^\']+)\';~m', $local ?: '', $salt);
+  $secrets[] = $salt[1] ?? NULL;
+  foreach ($pdo->query("SELECT value FROM key_value WHERE name IN ('system.private_key', 'system.cron_key')") as $row) {
+    $secrets[] = @unserialize($row['value'], ['allowed_classes' => FALSE]);
+  }
+  // Keep the two account names used by the worker. The anonymous account
+  // has an empty name. Other recipe authors only need stable numeric IDs.
+  $pdo->exec("UPDATE users_field_data SET pass = '', mail = '', init = '', login = 0, access = 0,
+    name = CASE WHEN uid = 0 THEN ''
+      WHEN name IN ('umami_demo', 'limited_reader') THEN name
+      ELSE 'sample_author_' || uid END");
+  // Drupal stores site and update recipients separately from the accounts.
+  // Re-serialize the configuration so lengths stay correct. Never rewrite the
+  // source site, and VACUUM below to discard old pages before packaging.
+  $select = $pdo->prepare("SELECT data FROM config WHERE collection = '' AND name = ?");
+  $update = $pdo->prepare("UPDATE config SET data = ? WHERE collection = '' AND name = ?");
+  foreach (['system.site', 'update.settings'] as $name) {
+    $select->execute([$name]);
+    $value = $select->fetchColumn();
+    $select->closeCursor();
+    if ($value === FALSE) {
+      continue;
+    }
+    $config = unserialize($value, ['allowed_classes' => FALSE]);
+    if ($name === 'system.site') {
+      $config['mail'] = '';
+      $config['mail_notification'] = '';
+    }
+    else {
+      $config['notification']['emails'] = [];
+    }
+    $update->bindValue(1, serialize($config), PDO::PARAM_LOB);
+    $update->bindValue(2, $name);
+    $update->execute();
+  }
+  unset($select, $update);
   foreach ($pdo->query("SELECT name FROM sqlite_master WHERE type = 'table'")->fetchAll(PDO::FETCH_COLUMN) as $table) {
-    if (str_starts_with($table, 'cache') || in_array($table, ['key_value_expire', 'watchdog', 'sessions', 'semaphore', 'batch', 'queue', 'flood', 'locales_location', 'locales_target', 'locales_source'], TRUE)) {
+    if (str_starts_with($table, 'cache') || in_array($table, ['locale_file', 'users_data', 'history', 'key_value_expire', 'watchdog', 'sessions', 'semaphore', 'batch', 'queue', 'flood', 'locales_location', 'locales_target', 'locales_source'], TRUE)) {
       $pdo->exec('DELETE FROM "' . str_replace('"', '""', $table) . '"');
     }
   }
@@ -50,12 +93,12 @@ try {
       }
       // Omit the editor, CLI tooling, screenshots, unused themes and test
       // data. Preserve core extension discovery, source and license files.
-      if (preg_match('~^web/core/(?:assets/vendor/ckeditor5|modules/ckeditor5/js/build|themes/(?:olivero|starterkit_theme|default_admin))/' .
+      if (preg_match('~^web/core/(?:assets/scaffold/files|assets/vendor/ckeditor5|modules/ckeditor5/js/build|themes/(?:olivero|starterkit_theme|default_admin))/' .
         '|^web/modules/contrib/canvas/(?:ui|packages|docs|scripts|phpstan_rules|coding_standards|modules|themes)/' .
         '|^vendor/(?:bin|drush|consolidation|chi-teck|nikic|php-tuf)/' .
         '|^web/modules/(?:contrib/openui/dist/renderer[.]js|custom/openui_umami/(?:dist/ask[.]js|ui/tomatoes[.]webp))$' .
-        '|/(?:screenshot[.]png|yarn[.]lock|composer[.]lock|package-lock[.]json|auth[.]json)$' .
-        '|[.](?:map|po|pot|gz|phar)$~', $key)) {
+        '|/(?:phpcs[.]xml[.]dist|screenshot[.]png|yarn[.]lock|composer[.]lock|package-lock[.]json|auth[.]json)$' .
+        '|[.](?:map|po|pot|gz|phar|pem|crt|key|log|bak|sqlite|sql|env)$~', $key)) {
         continue;
       }
       $zip->addFile($file->getPathname(), $key);
@@ -68,7 +111,20 @@ try {
   if (!$zip->close()) {
     throw new RuntimeException('Cannot finish the sandbox archive.');
   }
+  // CM_STORE leaves each member's bytes contiguous, including SQLite pages.
+  $archive = @file_get_contents($argv[2]);
+  $verified = TRUE;
+  foreach ($secrets as $secret) {
+    if (!$archive || !is_string($secret) || $secret === '' || str_contains($archive, $secret)) {
+      $verified = FALSE;
+      break;
+    }
+  }
 }
 finally {
   unlink($database);
+}
+if (!$verified) {
+  fwrite(STDERR, "Cannot verify removal of private sandbox credentials.\n");
+  exit(1);
 }
