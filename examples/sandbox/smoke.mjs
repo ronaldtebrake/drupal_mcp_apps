@@ -66,10 +66,17 @@ try {
   const pause = page.locator('#pause');
   const lists = frame.locator('.field--name-field-ingredients');
 
+  // Both entry and replay start a new renderer session in the PHP worker.
+  // Stop immediately on a visible failure instead of timing out on a card.
+  const alert = page.locator('#error:visible');
+  const waitForStage = async (control, timeout = 30000) => {
+    await control.filter({ visible: true }).or(alert).first().waitFor({ timeout });
+    assert.equal(await alert.isVisible(), false, errors.join('\n') || 'Drupal could not render the requested selection.');
+  };
+
   // Queue a pause during bootstrap. No one has to race the short stream.
   await pause.click();
-  await page.locator('#line').filter({ hasText: /^soup = / }).waitFor({ timeout: 90000 });
-  assert.equal(await page.locator('#error').isVisible(), false, errors.join('\n'));
+  await waitForStage(page.locator('#line').filter({ hasText: /^soup = / }), 90000);
   assert.equal(await page.locator('#examples').count(), 0);
   assert.equal(await pause.textContent(), 'Resume stream');
   assert.equal(await ask.isVisible(), false);
@@ -103,7 +110,7 @@ try {
 
   // Two rapid clicks must still consume only one recorded turn.
   await ask.evaluate(button => { button.click(); button.click(); });
-  await next.waitFor();
+  await waitForStage(next);
   await loaded(/garlic mushrooms/i);
   await checkTurn(1);
   assert.equal(await ask.isVisible(), false);
@@ -145,14 +152,18 @@ try {
   await page.setViewportSize({ width: 375, height: 800 });
   const offset = (await compositions()).length;
   await page.locator('#replay').click();
-  await ask.waitFor();
+  await waitForStage(ask, 90000);
+  assert(await ask.evaluate(button => {
+    const rect = button.getBoundingClientRect();
+    return rect.top >= 0 && rect.bottom <= innerHeight;
+  }), 'The replay should keep the next action in view.');
   await loaded(/pasta bake/i);
   await checkTurn(0);
   assert.deepEqual((await compositions()).slice(offset), expected.slice(0, 3));
   assert.equal(await hearts.first().getAttribute('aria-pressed'), 'true');
   assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
   await ask.press('Enter');
-  await next.waitFor();
+  await waitForStage(next);
   await loaded(/garlic mushrooms/i);
   await checkTurn(1);
   await next.click();
@@ -163,6 +174,15 @@ try {
   assert.deepEqual(errors, []);
   const gap = await page.evaluate(() => window.previews.at(-4).at - window.previews.at(-5).at);
   console.log('PASS One continuous Drupal stream, pause, @ToAssistant, incremental edit, @Set, matching ingredients, hearts, mobile and replay. Card request gap on replay:', Math.round(gap), 'ms.');
+}
+catch (error) {
+  // Surface the failing assertion on the public workflow summary, too.
+  if (process.env.GITHUB_ACTIONS) {
+    const message = (error.stack || String(error)).slice(0, 2000)
+      .replaceAll('%', '%25').replaceAll('\r', '%0D').replaceAll('\n', '%0A');
+    console.error('::error title=Dinner picker browser check::' + message);
+  }
+  throw error;
 }
 finally {
   await browser.close();

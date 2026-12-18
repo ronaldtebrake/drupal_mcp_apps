@@ -254,6 +254,10 @@ async function start() {
   replay.onclick = () => {
     if (!ready) return;
     play();
+    // Replay sits below both cards on a phone. Keep the stream in view
+    // even when the inspector is open far down the page.
+    const picker = byId('picker');
+    if (picker.getBoundingClientRect().top < 0) picker.scrollIntoView();
     pause.focus({ preventScroll: true });
   };
   play();
