@@ -16,9 +16,11 @@ The films show the full Canvas editor on a separate Drupal installation with the
 
 ## Renderer compatibility
 
-[Meal planner](https://ronaldtebrake.github.io/drupal_mcp_apps/#live) uses **all 14 names** in the [OpenUI syntax guide’s common signatures](https://www.openui.com/docs/openui-lang/syntax). The live Drupal adapter passed **71/71 checks** in the pinned OpenUI 1.0 suite. Drupal rendered **55/55 programs with a displayable root**. All 33 installed Drupal components passed a sample render.
+In the [browser demo](https://ronaldtebrake.github.io/drupal_mcp_apps/#compatibility), choose **Standard library**. Select any of the **82 standard OpenUI calls** to compare its example with live Twig output. The demo replays the chatbot turns and runs Drupal in your tab without a key. The films show the earlier 33-component installation. The current build checks all **74 installed Drupal components**.
 
-[Edit the card and numbered list](https://ronaldtebrake.github.io/drupal_mcp_apps/#compatibility) · [Check the evidence for all three judging criteria](../compatibility.md)
+[Meal planner](https://ronaldtebrake.github.io/drupal_mcp_apps/#live) brings together the 14 common calls in the [OpenUI syntax guide](https://www.openui.com/docs/openui-lang/syntax). The live Drupal adapter passes **12/12 interaction cases** and **59/59 program and validation cases** in the pinned OpenUI 1.0 suite. These checks use the upstream fixture library and simulated tools.
+
+[Compare the coverage measures and reproduce the tests](../compatibility.md) · [Configure live Drupal AI Chatbot](#install-on-drupal)
 
 ## Original film · From a component to a conversation · 1 minute 59.6 seconds
 

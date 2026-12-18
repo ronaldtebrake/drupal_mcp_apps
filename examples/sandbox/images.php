@@ -16,7 +16,21 @@ $reader->grantPermission('use mcp apps composer')->save();
 // The recipe renderer stays separate from both standalone OpenUI libraries.
 // The original example keeps its eight components. Only live adds controls.
 $elements = ['stack', 'card', 'card-header', 'stat', 'text-content', 'list-block', 'list-item', 'button'];
-$live = [...$elements, 'form', 'form-control', 'input', 'select', 'tabs', 'tab-item', 'table', 'bar-chart'];
+// Explicitly review the live library when adding new component providers.
+$live = [
+  'accordion', 'accordion-item', 'area-chart', 'bar-chart', 'button',
+  'callout', 'card', 'card-grid', 'card-header', 'card-item',
+  'card-text', 'carousel', 'check-box-group', 'chips', 'code-block',
+  'date-picker', 'editable-table', 'entity-list', 'form', 'form-control',
+  'horizontal-bar-chart', 'icon', 'icon-button', 'image', 'image-gallery',
+  'inline-header', 'input', 'label', 'line-chart', 'list-block',
+  'list-item', 'markdown', 'media-text', 'metric', 'modal',
+  'option-cards', 'pie-chart', 'radar-chart', 'radial-chart', 'radio-group',
+  'scatter-chart', 'select', 'separator', 'single-stacked-bar-chart', 'slider',
+  'stack', 'stat', 'steps', 'steps-item', 'switch-group',
+  'tab-item', 'table', 'tabs', 'tag', 'tag-block',
+  'text-area', 'text-content',
+];
 \Drupal::configFactory()->getEditable('openui.settings')
   ->set('default_library', 'recipes')
   ->set('libraries', [

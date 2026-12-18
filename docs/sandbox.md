@@ -27,11 +27,15 @@ The [host](../examples/sandbox/live.js) runs the approved query and requests a r
 
 ## Check compatibility
 
-Open [Compatibility](https://ronaldtebrake.github.io/drupal_mcp_apps/#compatibility) to stream the Renderer FAQ card and a numbered list. Edit the OpenUI source and select **Stream in Drupal**. These samples run in a separate, read-only library with eight native elements. The button returns a single local selection. Each run has its own preview session and cannot request recipe data. Closing the panel keeps the dinner picker’s existing session.
+Open [Compatibility](https://ronaldtebrake.github.io/drupal_mcp_apps/#compatibility). The panel gives you three ways to try the renderer.
 
-The [live adapter](https://git.drupalcode.org/project/openui/-/blob/1.0.x/docs/coverage.md) passed **71/71 checks** in the pinned OpenUI 1.0 suite. Drupal rendered **55/55 programs with a displayable root**. The other three programs intentionally have no renderable root.
+1. Choose **Standard library** and select any of the 82 standard calls. The source is read-only. Compare it with the live Twig output. Try `DatePicker` for Drupal form elements or `ScatterChart` for an SVG plot. Expand **View chart data** to see the same points in a table. Related calls share examples, so `Point` shows how its values feed a chart.
+2. Choose **Buildathon card** and change the sample value 188. Select **Stream in Drupal**. The button returns one local selection.
+3. Choose **Numbered list** and swap the dishes. Run the program again to check the order. The two editable samples use a restricted library of eight native elements. They cannot request recipe data.
 
-Before building the browser archive, [the native check](../examples/sandbox/catalog-check.php) renders one example for each installed component as the limited demo reader. The build then restricts the default recipe library to three content components, the editable examples to eight elements and Meal planner to 16 elements. See the [complete inventory and limitations](compatibility.md).
+The [build check](../examples/sandbox/catalog-check.php) renders examples covering 74 installed components as the limited demo reader. The browser then restricts the recipe library to three content components, the editor to eight elements and the live library to 57 elements. Standard library and Meal planner use that live library. The planner has its own approved View and review action.
+
+The live adapter passes **12/12 interaction cases and 59/59 program and validation cases** with the upstream test library and simulated tools. These 71 checks are separate from the 82 standard component calls. See the [inventory, tests and limits](compatibility.md).
 
 ## Explore the dinner picker
 
@@ -192,13 +196,14 @@ python3 -m http.server 8922 --bind 127.0.0.1 --directory ../../../picker-public
 ```
 
 Open [the local sandbox](http://127.0.0.1:8922/). From a second terminal
-in `examples/sandbox`, run all six checks. For seeking in the film, use a static server with HTTP byte-range support. The basic Python server supports sequential playback.
+in `examples/sandbox`, run all seven checks. For seeking in the film, use a static server with HTTP byte-range support. The basic Python server supports sequential playback.
 
 ```sh
 npm run smoke -- http://127.0.0.1:8922/
 node studio-smoke.mjs http://127.0.0.1:8922/
 node story-smoke.mjs http://127.0.0.1:8922/
 node coverage-smoke.mjs http://127.0.0.1:8922/
+node standard-smoke.mjs http://127.0.0.1:8922/
 node live-smoke.mjs http://127.0.0.1:8922/
 node catalog-smoke.mjs http://127.0.0.1:8922/
 ```
@@ -216,7 +221,7 @@ the initial static files and takes the browser offline. It tests both draft path
 the 10 → 5 → 10 minute filter changes and the Canvas edits on a phone viewport. It checks cookies, web
 storage, IndexedDB, Cache Storage and service worker registrations.
 
-The [planner test](../examples/sandbox/live-smoke.mjs) verifies the form, local state, validation, View, table, chart, confirmed draft and Canvas handoff. The [compatibility test](../examples/sandbox/coverage-smoke.mjs) edits and streams both samples, tests a local button and rejects unsupported calls. The [recipe inventory test](../examples/sandbox/catalog-smoke.mjs) exercises every recipe in both languages and rejects attempts to cross component libraries. All three tests take the browser offline after loading the static files.
+The [planner test](../examples/sandbox/live-smoke.mjs) verifies the form, local state, validation, View, table, chart, confirmed draft and Canvas handoff. The [compatibility test](../examples/sandbox/coverage-smoke.mjs) edits and streams the card and list, tests a local button and rejects unsupported calls in the editor. The [recipe inventory test](../examples/sandbox/catalog-smoke.mjs) exercises every recipe in both languages and rejects attempts to cross component libraries. The [standard library test](../examples/sandbox/standard-smoke.mjs) selects all 82 calls, checks the rendered Drupal IDs and exercises controls and Media in the examples. All four tests take the browser offline after loading the static files.
 
 The packager includes all 11 recipe photos and [prebuilt Drupal image styles](../examples/sandbox/images.php) because
 the browser's GD build cannot reliably encode AVIF. The browser-specific

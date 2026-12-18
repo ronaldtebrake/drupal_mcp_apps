@@ -14,7 +14,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     env:
-      RENDERER_SHA: 26734e0c3071b655b639a36ecabe2912de4c8e67
+      RENDERER_SHA: d9be8f2f6962bd3a88e28d08fdb93b94afd35410
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:

@@ -1,3 +1,4 @@
+import { setupStandard, showStandard } from './standard.js';
 import { createDrupalRenderer, createElementLibrary, createPreviewFrame } from './renderer.js';
 
 // The first program is the sample in the Renderer FAQ at burnthechat.com.
@@ -26,6 +27,9 @@ export function setupCoverage() {
   const status = byId('element-status'), reply = byId('element-reply');
   const presets = panel.querySelectorAll('[data-example]');
   const seen = new Set();
+  const choice = byId('standard-choice');
+  setupStandard(choice);
+  let standard = false;
   let connection, renderer, preview, generation = 0;
   source.value = samples.card.join('\n');
 
@@ -38,6 +42,10 @@ export function setupCoverage() {
   }
 
   async function play() {
+    byId('standard-browser').hidden = !standard;
+    byId('element-hint').textContent = standard ? '· Tested example' : '· Edit the sample and run it again';
+    run.textContent = standard ? 'Reset example' : 'Stream in Drupal';
+    byId('element-progress').textContent = '';
     if (!connection) return;
     stop();
     const current = generation;
@@ -47,6 +55,26 @@ export function setupCoverage() {
     reply.textContent = '';
     status.textContent = 'Opening a Drupal preview…';
     try {
+      if (standard) {
+        byId('catalog-summary').textContent = 'Choose a call to run its example in Drupal. Try the controls in the preview.';
+        status.textContent = 'Rendering in Drupal…';
+        renderer = showStandard({
+          request, frame, name: choice.value,
+          ready() {
+            if (generation !== current) return;
+            frame.hidden = false;
+            run.disabled = false;
+            status.textContent = choice.value + ' · Rendered by Drupal';
+          },
+          failure() {
+            if (generation !== current) return;
+            stop();
+            run.disabled = false;
+            status.textContent = 'Drupal could not render this example. Choose another or reset.';
+          },
+        });
+        return;
+      }
       // Separate sessions keep the editable sample out of the dinner picker.
       const boot = await request('elements_start');
       if (generation !== current) return;
@@ -122,12 +150,19 @@ export function setupCoverage() {
       stop();
       status.textContent = 'Couldn’t render this example. Check the calls below or choose a sample.';
     }
-    run.disabled = source.readOnly = false;
+    run.disabled = false;
+    source.readOnly = standard;
   }
 
   function open() {
     panel.showModal();
     panel.scrollTop = 0;
+    const requested = new URLSearchParams(location.search).get('component');
+    if (requested && [...choice.options].some(option => option.value === requested)) {
+      choice.value = requested;
+      panel.querySelector('[data-example="standard"]').click();
+      return;
+    }
     void play();
   }
   window.addEventListener('message', event => {
@@ -136,10 +171,12 @@ export function setupCoverage() {
       frame.style.height = Math.min(800, Math.ceil(event.data.height)) + 'px';
     }
   });
+  choice.onchange = () => { if (standard && panel.open) void play(); };
   for (const button of presets) {
     button.onclick = () => {
       for (const item of presets) item.setAttribute('aria-pressed', String(item === button));
-      source.value = samples[button.dataset.example].join('\n');
+      standard = button.dataset.example === 'standard';
+      if (!standard) source.value = samples[button.dataset.example].join('\n');
       void play();
     };
   }

@@ -30,8 +30,12 @@ Both MP4s include 1080p video, stereo sound, selectable English captions and cha
 ## What the numbers mean
 
 - **14 of 14 common calls.** The [meal planner program](../../examples/sandbox/planner.js) uses every component name in the [OpenUI syntax guide’s common signatures](https://www.openui.com/docs/openui-lang/syntax). Expand **See OpenUI source** to follow the form value into the View query, chart and table.
-- **71 of 71 checks.** The live Drupal adapter passes the pinned OpenUI 1.0 suite with the upstream fixture library and simulated tools. Drupal’s kernel test rendered **55 of 55** programs with a displayable root. The [coverage report](../compatibility.md) lists the versions, limits and commands to repeat the checks. These figures describe the tested library and cases.
-- **33 of 33 installed Drupal components.** Each rendered a sample during the demo build. Try **Compatibility → Numbered list** in the [sandbox](https://ronaldtebrake.github.io/drupal_mcp_apps/#compatibility) to watch OpenUI stream the two dishes into Twig.
+- **71 of 71 checks.** The live Drupal adapter passes all 12 interaction cases and 59 program and validation cases in the pinned OpenUI 1.0 suite. These tests use the upstream fixture library and simulated tools. Drupal’s kernel test rendered all **55 programs with a displayable root**.
+- **33 installed Drupal components at recording time.** The films show the build checks for that version. The current demo checks **74 installed Drupal components**. The narration, footage and transcripts below describe the recorded version.
+
+### Try the expanded library
+
+Open [Compatibility](https://ronaldtebrake.github.io/drupal_mcp_apps/#compatibility) and choose **Standard library**. Pick any of the **82 OpenUI calls** to inspect its example and live Drupal output. Choose **Numbered list** to edit the menu from the film. The [coverage report](../compatibility.md) explains which checks compare component names, argument order, interaction behavior and native Drupal rendering.
 
 ## What was recorded
 

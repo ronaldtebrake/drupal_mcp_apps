@@ -15,9 +15,9 @@ const bundle = await readFile(resolve(checkout, 'dist/renderer.js')).catch(error
   if (error.code !== 'ENOENT') throw error;
   throw new Error('Clone drupal/openui alongside this checkout as drupal_openui. See the verification steps in README.md.');
 });
-assert.equal(sha256(bundle), '98cf390f45910832098a9ba391e9798ba415712acb18d9697af4eb6d35c7def9',
-  'Renderer differs from the sandbox build. Use revision 26734e0c3071b655b639a36ecabe2912de4c8e67 in a separate checkout.');
-console.log('Verified the Drupal renderer bundle from 1.0.x at 26734e0.');
+assert.equal(sha256(bundle), '619c4422d5ca007bf73292503563c61f7dad1d8551392b672a17056afba3f977',
+  'Renderer differs from the sandbox build. Use revision d9be8f2f6962bd3a88e28d08fdb93b94afd35410 in a separate checkout.');
+console.log('Verified the Drupal renderer bundle from 1.0.x at d9be8f2.');
 const { createDrupalRenderer } = await import(pathToFileURL(resolve(checkout, 'dist/renderer.js')));
 const read = file => readFile(new URL(file, import.meta.url), 'utf8');
 const trace = JSON.parse(await read('recording.json'));

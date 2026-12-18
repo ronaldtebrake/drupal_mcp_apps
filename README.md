@@ -26,9 +26,13 @@ The browser demo replays the conversation and runs Drupal live in your tab. No i
 
 ### Check OpenUI compatibility
 
-- [Meal planner](https://ronaldtebrake.github.io/drupal_mcp_apps/#live) uses **all 14 names** in the [OpenUI syntax guide’s common signatures](https://www.openui.com/docs/openui-lang/syntax). Choose **See OpenUI source** to inspect the form, query, tabs, chart and table.
-- The [live Drupal adapter](https://git.drupalcode.org/project/openui/-/blob/1.0.x/docs/coverage.md) passed **71/71 checks** in the pinned OpenUI 1.0 suite. Drupal rendered **55/55 programs with a displayable root**.
-- [Edit the buildathon examples](https://ronaldtebrake.github.io/drupal_mcp_apps/#compatibility) to stream cards, text, lists and buttons. All **33 installed Drupal components** passed a sample render. [See the evidence and limits by judging criterion](docs/compatibility.md).
+Open [**Compatibility → Standard library**](https://ronaldtebrake.github.io/drupal_mcp_apps/?component=ScatterChart#compatibility) and choose any of the **82 OpenUI component calls**. Try `ScatterChart` to see how three calls work together. `Point` supplies each coordinate, `ScatterSeries` groups points and Drupal renders the plot and data table.
+
+- **82/82 standard calls.** The live library matches the names and argument order of `@openuidev/react-ui` 0.20.3. Thirty example programs exercise the full set. [Meal planner](https://ronaldtebrake.github.io/drupal_mcp_apps/#live) combines all 14 names in the [syntax guide’s common signatures](https://www.openui.com/docs/openui-lang/syntax) in one program.
+- **12/12 interactions and 59/59 program and validation cases.** The live Drupal adapter passes all 71 pinned OpenUI 1.0 checks with the upstream test library and simulated tools.
+- **74/74 installed Drupal components.** The Umami demo build checks native rendering separately. The [coverage report](docs/compatibility.md) explains the counts, evidence and limits for each judging criterion.
+
+For fresh model replies, [configure Drupal AI Chatbot](docs/buildathon/README.md#install-on-drupal) on a separate site.
 
 ### Change the answer without another model call
 
@@ -118,7 +122,7 @@ setting up a Drupal database, model or API key.
 ```sh
 git clone https://github.com/ronaldtebrake/drupal_mcp_apps.git
 git clone --branch 1.0.x --single-branch https://git.drupalcode.org/project/openui.git drupal_openui
-git -C drupal_openui checkout --detach 26734e0c3071b655b639a36ecabe2912de4c8e67
+git -C drupal_openui checkout --detach d9be8f2f6962bd3a88e28d08fdb93b94afd35410
 cd drupal_mcp_apps
 npm run verify
 ```
@@ -130,12 +134,7 @@ the tool result with its arguments collapsed.
 
 ### Check OpenUI 1.0 coverage
 
-In `drupal_openui`, run `npm ci`, then `npm run conformance` for the
-59 program and validation cases and 12 interaction scenarios in the
-pinned upstream suite. These run against the language engine. Run
-`npm test` for the wider suite, including the ten fixture adaptations
-that exercise Drupal-specific paths. The [coverage guide](https://git.drupalcode.org/project/openui/-/blob/1.0.x/docs/coverage.md)
-lists the supported Drupal components and actions.
+In `drupal_openui`, run `npm ci`, then `npm run conformance` for the engine and `npm run conformance:live` for the adapter. Both run the same 71 checks. Run `node --test tests/standard-library.test.mjs` to verify the 82 standard names, positional arguments and sample programs. Run `npm test` for the complete JavaScript suite. See the [Drupal kernel checks and scope](docs/compatibility.md#standard-library).
 
 ## Try it on a live Drupal site
 

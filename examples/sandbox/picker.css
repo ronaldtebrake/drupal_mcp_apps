@@ -471,6 +471,13 @@ dialog .controls button { margin: 0; }
 #element-demo button { font-size: .9rem; min-height: 2.45rem; margin: 0; padding: .55rem 1rem; }
 #element-demo button:is([aria-pressed=true], #run-elements) { background: var(--ink); color: white; }
 #element-demo button:disabled { opacity: .65; cursor: progress; }
+#standard-browser { margin-block-end: 1rem; }
+#standard-choice { width: 100%; margin: 0; font: inherit; }
+#standard-signature {
+  display: block; margin-block: .6rem; color: var(--ink);
+  overflow-wrap: anywhere; font: .9rem/1.5 ui-monospace, monospace;
+}
+#element-progress { display: block; overflow-wrap: anywhere; }
 #element-demo .example-tabs, .run-row { display: flex; gap: .75rem; align-items: center; flex-wrap: wrap; }
 .example-tabs { margin-bottom: .95rem; }
 #element-source, #element-signatures {

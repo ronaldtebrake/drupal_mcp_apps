@@ -82,10 +82,14 @@ $cases = [
 $composition = \Drupal::service('openui.composition');
 $preview = \Drupal::service('openui.preview');
 $catalog = \Drupal::service('openui.catalog')->list();
-$fixtures = array_column($cases, 'component');
-if (count($fixtures) !== 33 || count($fixtures) !== count($catalog) || array_diff(array_keys($catalog), $fixtures)) {
-  throw new \RuntimeException('Expected one fixture per installed SDC before the browser policy is applied.');
+// These are the exact trees produced from the 82 standard OpenUI calls.
+// Keep the original individual assertions as well, including the extra Stat.
+$path = dirname(__DIR__, 3) . '/drupal_openui/tests/fixtures/standard-drupal.json';
+$standard = json_decode(file_get_contents($path), TRUE, flags: JSON_THROW_ON_ERROR);
+if (count($standard) !== 30 || count($catalog) !== 74) {
+  throw new RuntimeException('Unexpected program or installed component count.');
 }
+$verified = [];
 $account = user_load_by_name('umami_demo');
 if (!$account || !$account->isActive() || $account->hasPermission('administer permissions')) {
   throw new \RuntimeException('Expected a disposable studio demo reader.');
@@ -134,6 +138,7 @@ try {
       if ($expect !== NULL && !(new DOMXPath(\Drupal\Component\Utility\Html::load($html)))->evaluate("boolean($expect)")) {
         throw new \UnexpectedValueException();
       }
+      $verified[$id] = TRUE;
       echo "PASS $id\n";
     }
     catch (\Throwable $e) {
@@ -142,11 +147,35 @@ try {
       echo "FAIL $id (" . get_class($e) . ")\n";
     }
   }
+  foreach ($standard as $name => $tree) {
+    $html = $preview->render($composition->validate($tree), 'umami')['html'];
+    $xpath = new DOMXPath(\Drupal\Component\Utility\Html::load($html));
+    $counts = [];
+    foreach ($xpath->query('//*[@data-component-id]') as $element) {
+      $id = $element->getAttribute('data-component-id');
+      $counts[$id] = ($counts[$id] ?? 0) + 1;
+    }
+    $queue = $tree;
+    while ($queue) {
+      $node = array_pop($queue);
+      $id = $node['component'];
+      if (empty($counts[$id])) {
+        throw new RuntimeException("Expected $id in $name.");
+      }
+      $counts[$id]--;
+      $verified[$id] = TRUE;
+      foreach ($node['slots'] as $children) {
+        array_push($queue, ...$children);
+      }
+    }
+    echo "PASS OpenUI $name\n";
+  }
 }
 finally {
   $switcher->switchBack();
 }
+$failed = array_unique([...$failed, ...array_diff(array_keys($catalog), array_keys($verified))]);
 if ($failed) {
   throw new \RuntimeException('Failed component checks: ' . implode(', ', $failed));
 }
-echo count($cases) . " validated and rendered component fixtures.\n";
+echo count($verified) . " validated and rendered component fixtures.\n";

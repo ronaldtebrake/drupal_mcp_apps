@@ -279,7 +279,7 @@
       <h2 id="coverage-title">Renderer <em>coverage</em></h2>
       <button autofocus>Close</button>
     </form>
-    <p class="catalog-total"><strong>33 of 33 Drupal components rendered</strong> in the demo installation’s build checks.</p>
+    <p class="catalog-total"><strong>82 of 82 standard OpenUI calls</strong> · 12 of 12 interaction checks · 74 native Drupal components tested</p>
     <p class="planner-link"><a href="#live">Try Meal planner →</a> See all 14 common OpenUI calls in one example with Drupal forms, Views, tabs, a chart and a table.</p>
     <p id="catalog-summary">Reading the component libraries from Drupal…</p>
     <div id="element-demo">
@@ -287,8 +287,14 @@
         <div class="example-tabs" role="group" aria-label="OpenUI examples">
           <button type="button" aria-pressed="true" data-example="card">Buildathon card</button>
           <button type="button" aria-pressed="false" data-example="list">Numbered list</button>
+          <button type="button" aria-pressed="false" data-example="standard">Standard library</button>
         </div>
-        <label for="element-source">OpenUI Lang <span>· Edit the sample and run it again</span></label>
+        <div id="standard-browser" hidden>
+          <label for="standard-choice">OpenUI component <span>· 82 available</span></label>
+          <select id="standard-choice"></select>
+          <code id="standard-signature"></code>
+        </div>
+        <label for="element-source">OpenUI Lang <span id="element-hint">· Edit the sample and run it again</span></label>
         <textarea id="element-source" rows="7" maxlength="1800" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"></textarea>
         <div class="run-row">
           <button type="button" id="run-elements" disabled>Stream in Drupal</button>
@@ -305,14 +311,15 @@
     <details id="element-details">
       <summary>Available calls and Drupal component IDs</summary>
       <pre id="element-signatures" tabindex="0"></pre>
-      <p>The live library maps 20 OpenUI calls to 16 Drupal elements. Buttons reuses Stack. SelectItem, Col and Series supply data. The build runs one native example for each installed Single Directory Component before the browser permissions are applied. That covers 9 Umami, 4 Navigation, 1 Canvas, 16 OpenUI Elements and 3 OpenUI Content components. The browser allows those last 19 directly. The editable examples use eight of the 16 elements.</p>
+      <p>The standard library uses 82 OpenUI calls across 30 tested programs. Some calls describe data for another component, such as a column in a table. Drupal renders them through 56 Single Directory Components. The buildathon card adds Stat.</p>
+      <p>The installation also includes 9 Umami, 4 Navigation, 1 Canvas and 3 OpenUI Content components. The browser allows the 57 OpenUI Elements and 3 content components in separate libraries. The two editable examples use eight elements.</p>
       <p id="catalog-ids"></p>
       <p>Release checks cover all 11 recipes in English and Spanish. Across five view modes and six fields, that gives 110 entity renders and 132 field checks. Four of the nine Umami components also appear inside the recipe previews.</p>
     </details>
     <section class="criteria" aria-label="Renderer judging criteria">
       <div>
         <h3>Language coverage</h3>
-        <p>The live adapter passes all 71 pinned OpenUI 1.0 checks. Drupal rendered all 55 programs with a displayable root. The card’s “188” is sample data.</p>
+        <p>The live adapter passes 59 program checks and all 12 interaction cases from OpenUI 1.0. Drupal rendered all 55 programs with a displayable root. The card’s “188” is sample data.</p>
         <a href="https://git.drupalcode.org/project/openui/-/blob/1.0.x/docs/coverage.md" target="_blank" rel="noopener noreferrer">Language tests and limits ↗</a>
       </div>
       <div>
@@ -326,7 +333,7 @@
         <a href="https://github.com/ronaldtebrake/drupal_mcp_apps/blob/main/docs/compatibility.md" target="_blank" rel="noopener noreferrer">Source and reproducible checks ↗</a>
       </div>
     </section>
-    <p class="limits">This demo replays recorded replies and runs Drupal locally. The examples accept plain text and numbered lists. Meal planner adds input validation, a registered Views query and a review action. Only a separate confirmation can save a draft. Other widget libraries and unrestricted tools are outside this demo.</p>
+    <p class="limits">This demo replays recorded replies and runs Drupal locally. Standard library runs fixed examples of OpenUI 0.20.3. The card and list are editable. Images use local assets and access-checked Drupal Media. Meal planner adds input validation, a registered Views query and a review action. Only a separate confirmation can save a draft. Other widget libraries and unrestricted tools are outside this demo.</p>
   </dialog>
 
   <dialog id="film" aria-label="Two-minute walkthrough">

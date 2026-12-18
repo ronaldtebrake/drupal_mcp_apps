@@ -159,7 +159,7 @@ try {
     const elements = await request('elements_start');
     const live = await request('live_start');
     const available = boot => Object.values(boot.catalog).filter(component => component.supported).length;
-    check(available(live) === 16 && available(elements) === 8, 'Unexpected OpenUI libraries.');
+    check(available(live) === 57 && available(elements) === 8, 'Unexpected OpenUI libraries.');
     const text = { component: 'openui_elements:text-content', props: { text: 'Example' }, slots: {} };
     const recipe = { component: 'openui_content:entity',
       props: { entity_type: 'node', entity_id: '3', view_mode: 'card' }, slots: {} };
