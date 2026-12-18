@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-// Export a new stock Umami installation only. No local settings, logs, private
+// Export a new demo Umami installation only. No local settings, logs, private
 // directories, sessions, build-time passwords or auth configuration can ship.
 $root = realpath($argv[1]);
 if (!$root || !is_file("$root/private/site.json") || !is_file("$root/private/site.sqlite")) {
@@ -45,7 +45,7 @@ try {
       if (!$file->isFile() || $file->isLink() || preg_match('~/(?:test|[Tt]ests|node_modules|default_content|fixtures|translations|[.][^/]+)(/|$)~', $key)) {
         continue;
       }
-      if ($path === 'web/sites/default/files' && !preg_match('~^web/sites/default/files/(?:styles/\w+/public/)?(?:watercress-soup|veggie-pasta-bake|pizza|thai-green-curry|mediterranean-quiche)-umami[.]jpg(?:[.]avif)?$~iD', $key)) {
+      if ($path === 'web/sites/default/files' && !preg_match('~^web/sites/default/files/(?:styles/\w+/public/)?(?:watercress-soup|veggie-pasta-bake|pizza|thai-green-curry|mediterranean-quiche|mushrooms)-umami[.]jpg(?:[.]avif)?$~iD', $key)) {
         continue;
       }
       // Omit the editor, CLI tooling, screenshots, unused themes and test

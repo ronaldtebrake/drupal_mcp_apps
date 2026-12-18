@@ -2,10 +2,34 @@
 
 [Open the hosted dinner picker](https://ronaldtebrake.github.io/drupal_mcp_apps/) · [Renderer project](https://www.drupal.org/project/openui) · [Build and browser tests](https://github.com/ronaldtebrake/drupal_mcp_apps/actions/workflows/sandbox.yml)
 
-Favourite the pasta, show ingredients, and click **Next recipe** four times.
-The same watercress soup card stays mounted. The pasta’s heart returns with
-the pasta. **View Recipe** reads the ingredients and method from Umami.
-Open **Inspect OpenUI Lang** to see the program and watch the state change.
+## Try all three interactions
+
+**[`@Set` in Browse mains](https://ronaldtebrake.github.io/drupal_mcp_apps/)**
+
+Favourite the pasta, choose **Show ingredients** and click **Next recipe** four
+times. The matching ingredients change, the soup stays mounted and the pasta
+returns with its heart. **View Recipe** reads the ingredients and method
+from Drupal. Open **Inspect OpenUI Lang** to watch the selection (`$index`)
+and ingredient visibility (`$expanded`) change without a new conversation turn.
+
+**[`@ToAssistant` in Chat follow-up](https://ronaldtebrake.github.io/drupal_mcp_apps/#follow-up)**
+
+Favourite the soup. Open **Inspect OpenUI Lang** to see the button in the
+[first reply](buildathon/evidence/first.openui), then click **Find a quicker main**.
+The button passes its visible question to the sandbox once. The sandbox
+matches that question to the next [recorded turn](buildathon/evidence/recording.json)
+and displays the reply. Both replies are from the Drupal AI Chatbot session in
+the [film](buildathon/README.md). There is no live model or MCP server here.
+
+**Incremental editing in the same follow-up**
+
+The pasta bake changes to garlic mushrooms on toast. Look for the soup’s
+heart, then inspect the [one-line edit](buildathon/evidence/edit.openui)
+and merged program. Only `main` changes, from node 3 to node 20. The viewer
+keeps the original soup card (node 4) mounted. **Bring pasta back** starts
+the exchange again in the same preview. Any hearts you selected are local
+to that preview. The [Umami shortlist behaviour](../modules/openui_umami/ui/shortlist.js)
+remembers favourites independently of OpenUI state.
 
 ## What runs where
 
@@ -25,9 +49,22 @@ Its `@Set` actions select the recipe and ingredient fields. The
 content bindings, access checks, card view mode, Twig templates and Drupal
 behaviours are active. A sandboxed iframe displays the result.
 
-The program is preset. This experience makes no model calls and opens no MCP
-endpoint. [Run the local MCP host](../examples/umami-site/README.md) to inspect the
-actual MCP exchange, or [watch Drupal AI Chatbot and an MCP App](buildathon/README.md).
+For **Chat follow-up**, the [build](../examples/sandbox/build.mjs) extracts the
+questions, text and OpenUI Lang blocks from the recording. The host calls
+`renderer.triggerAction()` and receives the question through `onToAssistant`.
+When that dispatch completes, it passes the recorded assignment to
+`renderer.patch()`. The [renderer](https://git.drupalcode.org/project/openui/-/blob/1.0.x/ui/patch.js)
+uses OpenUI Lang’s `mergeStatements`. Drupal validates and renders the full
+pair again. The [preview](https://git.drupalcode.org/project/openui/-/blob/1.0.x/ui/preview-frame.js)
+replaces just the changed column. The heart lets you see what stayed in place.
+
+The sandbox [recreates the extra mushroom recipe](../examples/sandbox/follow-up.php)
+with Umami’s mushroom photo and a demo ingredient list and method. The build
+checks the three recipe IDs, titles and total times against the recorded example.
+The reusable Drupal module and the local MCP installation contain no such addition.
+
+[Run the local MCP host](../examples/umami-site/README.md) to inspect the MCP
+exchange. For a live model, see [Drupal AI Chatbot setup](buildathon/README.md#install-on-drupal).
 
 ## Build and test
 
@@ -48,12 +85,15 @@ in `examples/sandbox`, run `npm run smoke -- http://127.0.0.1:8922/`.
 Use Ctrl+C to stop the server. Choose a new output directory for each build.
 
 The [workflow](../.github/workflows/sandbox.yml) builds from a fresh demo
-installation, runs the interaction checks and publishes only the generated
-output. It never uses an existing site's database. The site archive is
-public, so use only stock demonstration content. The [packager](../examples/sandbox/pack.php)
+installation and [tests both examples in Chrome](../examples/sandbox/smoke.mjs)
+before publishing the generated output. The checks compare both turns with
+the evidence, verify that the same soup card survives the edit, open the new
+recipe and check for additional network requests during interaction.
+It never uses an existing site's database. The site archive is
+public, so use only demonstration content intended for publication. The [packager](../examples/sandbox/pack.php)
 clears credentials, sessions, logs, caches and site keys from a database
 copy, vacuums it, and replaces the installation settings. It includes the
-five recipe photos and [prebuilt Drupal image styles](../examples/sandbox/images.php) because
+six recipe photos and [prebuilt Drupal image styles](../examples/sandbox/images.php) because
 the browser's GD build cannot reliably encode AVIF. The browser-specific
 [service provider](../examples/sandbox/settings.php) runs render contexts synchronously because
 this PHP build lacks native fiber switching.

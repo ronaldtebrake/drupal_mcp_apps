@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#153b32">
-  <link rel="icon" href="./tomatoes.webp">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='18' r='13' fill='%23c54224'/%3E%3Cpath fill='%23153b32' d='m16 8-8-4 4 5-6 3 8-1 2 6 2-6 8 1-6-3 4-5-6 3 1-6h-3z'/%3E%3C/svg%3E">
   <title>Dinner picker · OpenUI for Drupal</title>
   <link rel="stylesheet" href="./picker.css">
   <script type="module" src="./app.js"></script>
@@ -21,23 +21,47 @@
   <main>
     <section class="intro">
       <img src="./tomatoes.webp" alt="" width="180" height="120">
-      <h1>What goes with <em>watercress soup?</em></h1>
-      <p>Save the pasta bake with the heart, show ingredients and switch mains. Come back to the pasta to see your favourite again.</p>
+      <div id="browse-guide">
+        <h1>What goes with <em>watercress soup?</em></h1>
+        <p>Favourite the pasta, show ingredients and cycle through the mains. When you get back to the pasta, look for your heart.</p>
+        <p class="explain"><code>@Set</code> changes the selection without asking the assistant again.</p>
+      </div>
+      <div id="chat-guide" hidden>
+        <h1>Need a <em>quicker main?</em></h1>
+        <p>Favourite the soup, then ask for a quicker main. Watch what happens to the soup’s heart.</p>
+        <p class="explain"><code>@ToAssistant</code> passes your question to a replay of Drupal AI Chatbot. OpenUI uses incremental editing to change only <code>main</code>.</p>
+      </div>
     </section>
 
     <section id="picker" aria-label="Interactive dinner picker" aria-busy="true">
+      <nav id="examples" aria-label="Sandbox examples">
+        <a href="#browse">Browse mains</a>
+        <a href="#follow-up">Chat follow-up</a>
+      </nav>
       <noscript>Enable JavaScript to run the dinner picker in this browser.</noscript>
       <div id="loading" role="status" hidden>
         <progress aria-label="Preparing Drupal"></progress>
         <strong id="stage">Getting Drupal ready…</strong>
         <span>The first visit downloads about 21 MB. Your choices stay in this tab.</span>
       </div>
+      <div id="turn" aria-live="polite" aria-atomic="true" hidden>
+        <strong id="speaker">Question</strong> <span id="question"></span>
+        <strong>Recorded reply</strong> <span id="answer"></span>
+      </div>
       <div id="actions" hidden>
-        <button id="next" type="button" aria-controls="preview">
+        <button id="next" hidden type="button" aria-controls="preview">
           <span></span>
           <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
         </button>
-        <button id="toggle" type="button" aria-controls="preview"></button>
+        <button id="toggle" hidden type="button" aria-controls="preview"></button>
+        <button id="ask" type="button" aria-controls="turn preview" hidden>
+          <span></span>
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 5H4v12h4v4l5-4h7zM8 10h8m-8 3h4"/></svg>
+        </button>
+        <button id="restart" type="button" aria-controls="turn preview" hidden>
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/></svg>
+          Bring pasta back
+        </button>
         <span id="position" role="status"></span>
       </div>
       <p id="error" role="alert" hidden>Drupal couldn’t show this selection.
@@ -52,16 +76,21 @@
         <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m7 6-6 6 6 6m10-12 6 6-6 6M14 3l-4 18"/></svg>
         Inspect OpenUI Lang
       </summary>
-      <p>Both buttons use <code>@Set</code>. One changes the main, the other toggles ingredients. Drupal checks each selection and renders the cards with Umami’s Twig templates. The viewer keeps the soup in place.</p>
+      <p id="browse-note">Both buttons use <code>@Set</code>. One changes the main, the other toggles ingredients. Drupal checks each selection and renders the cards with Umami’s Twig templates. The viewer keeps the soup in place.</p>
+      <p id="chat-note" hidden>The button passes its visible question to the host once. The host replays the second reply from the Drupal AI Chatbot recording. OpenUI merges its one-line edit, Drupal checks and renders both cards, and the viewer replaces just the changed column.</p>
+      <div id="change" class="source" hidden>
+        <div>One-line edit from the recorded reply</div>
+        <pre id="edit" tabindex="0" aria-label="Recorded OpenUI Lang edit"></pre>
+      </div>
       <div class="source">
-        <div>Current state <code id="state"></code></div>
-        <pre id="program" tabindex="0" aria-label="Original OpenUI Lang program"></pre>
+        <div><span id="source-title">Current state</span> <code id="state"></code></div>
+        <pre id="program" tabindex="0" aria-label="OpenUI Lang program"></pre>
       </div>
     </details>
   </main>
 
   <footer>
-    <span>Drupal 11 and SQLite run in this tab via WebAssembly. This preset OpenUI program needs no model or MCP server.</span>
+    <span>Drupal 11 and SQLite run in this tab via WebAssembly. No API key or live AI connection is needed.</span>
     <nav aria-label="About this demo">
       <a href="https://github.com/ronaldtebrake/drupal_mcp_apps#quick-start-for-judges">Watch the AI and MCP demo</a>
       <a href="./credits.txt">Credits and source</a>

@@ -1,6 +1,6 @@
 # OpenUI for Drupal
 
-[Drupal.org project](https://www.drupal.org/project/openui) · [Run the checks](../../README.md#verify-the-demo) · [Try the live picker](../../README.md#try-it-on-a-live-drupal-site)
+[Drupal.org project](https://www.drupal.org/project/openui) · [Run the checks](../../README.md#verify-the-demo) · [Open the browser sandbox](https://ronaldtebrake.github.io/drupal_mcp_apps/) · [Run the local MCP host](../../README.md#try-it-on-a-live-drupal-site)
 
 **From a component to a conversation · 1 minute 59.6 seconds**
 
@@ -13,6 +13,13 @@ OpenUI brings Drupal’s native components into AI conversations, both on your w
 [Listen to the first 27 seconds](OpenUI-for-Drupal-intro.m4a). For a quick look, [watch the 35-second follow-up sequence](ToAssistant-in-Drupal.mp4). It runs from 00:27.40 to 01:02.40 in the full film. To see the original conversations without narration, watch the [Drupal AI Chatbot take](evidence/Drupal-AI-continuous.mp4) or the [MCP App take](evidence/MCP-App-continuous.mp4).
 
 Both conversations use [the Drupal renderer](https://git.drupalcode.org/project/openui/-/blob/00cedb603278e4078483b56a0f4c5031adf5a3d1/ui/renderer.js) and the Umami `card` view mode. In the first one, a click sends a new message. In the second, a click selects from choices already in the reply.
+
+## Try the film’s interactions without an API key
+
+- **[Chat follow-up](https://ronaldtebrake.github.io/drupal_mcp_apps/#follow-up)** (00:38–00:53). Favourite the soup and click **Find a quicker main**. The sandbox receives the question through `@ToAssistant` and applies the recorded reply’s one-line edit. Open **Inspect OpenUI Lang** to see how `main` changed and `soup` stayed the same. **Bring pasta back** restarts the exchange.
+- **[Browse mains](https://ronaldtebrake.github.io/drupal_mcp_apps/)** (01:26–01:36). Show ingredients and cycle through the four mains. The inspector shows the live values of `$index` and `$expanded` set by `@Set`.
+
+The [browser sandbox](../sandbox.md) runs the OpenUI renderer and Drupal locally. The film shows the original conversations. The sandbox uses the two recorded chatbot replies and the picker program from the MCP App, with no live model or MCP server.
 
 ## Follow the implementation
 
@@ -44,7 +51,7 @@ The [display comparison](evidence/card-display.json) records the active display 
 
 ## The three operations
 
-**Continue the conversation.** The [first response](evidence/first.openui) includes this button. The renderer requires the visible label to match the message. The prefix **Ask AI** identifies the action and stays in the toolbar. Clicking consumes the control. A new model request follows.
+**Continue the conversation.** In the filmed Drupal AI Chatbot session the [first response](evidence/first.openui) includes this button. The renderer requires the visible label to match the message. The prefix **Ask AI** identifies the action and stays in the toolbar. Clicking consumes the control. A new model request follows.
 
 ```text
 ask = Button("Find a quicker main", @ToAssistant("Find a quicker main"))
@@ -75,7 +82,7 @@ To use a different checkout path, run `npm run verify -- /path/to/openui`. A mis
 
 The check compares the stored display snapshots and checks the recorded layout for both cards. It then uses the shipped browser renderer to parse the streaming program and trigger the action. It tries the expired control again to check that the question reached the host callback only once. It then applies the recorded edit with `renderer.patch()`. It compares all four resulting compositions with the recorded requests. The transport records compositions locally. The recording shows the browser result. The request data and DOM checks are in [recording.json](evidence/recording.json).
 
-The last test runs the [MCP dinner picker](../../examples/umami-codex/browser/picker.mjs) against a separate sample catalog. It exercises `@Set` for four mains, the matching ingredients, wraparound and the absence of another chat message. For real Drupal rendering and browser behaviour, [start the local MCP App](../../README.md#try-it-on-a-live-drupal-site).
+The last test runs the [MCP dinner picker](../../examples/umami-codex/browser/picker.mjs) against a separate sample catalog. It exercises `@Set` for four mains, the matching ingredients, wraparound and the absence of another chat message. For Drupal rendering in the browser, [try the sandbox](https://ronaldtebrake.github.io/drupal_mcp_apps/). To run the MCP transport too, [start the local MCP App](../../README.md#try-it-on-a-live-drupal-site).
 
 ## Install on Drupal
 

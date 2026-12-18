@@ -4,12 +4,19 @@ declare(strict_types=1);
 
 // Run through Drush in the disposable build site. Browser PHP can read
 // Drupal's AVIF derivatives, but its GD build cannot reliably encode them.
+require __DIR__ . '/follow-up.php';
 \Drupal::service('account_switcher')->switchTo(user_load_by_name('umami_demo'));
 $catalog = \Drupal::service('openui_umami.catalog')->catalog()['recipes'];
 $renderer = \Drupal::service('openui_umami.renderer');
 $session = $renderer->start()['session_id'];
+// Reject changes in the stock content that would contradict the conversation.
+foreach ([3 => ['Super easy vegetarian pasta bake', 25], 4 => ['Watercress soup', 30], 20 => ['Garlic mushrooms on toast', 10]] as $id => [$title, $minutes]) {
+  if (($catalog[$id]['title'] ?? NULL) !== $title || ($catalog[$id]['total_minutes'] ?? NULL) !== $minutes) {
+    throw new RuntimeException('The recorded recipe or time does not match the readable catalog.');
+  }
+}
 foreach ($catalog as $recipe) {
-  if (preg_match('/pasta bake|watercress soup|quiche|pizza|green curry/i', $recipe['title'])) {
+  if (preg_match('/pasta bake|watercress soup|quiche|pizza|green curry|garlic mushrooms/i', $recipe['title'])) {
     $renderer->preview($session, [[
       'component' => 'openui_content:entity',
       'props' => ['entity_type' => 'node', 'entity_id' => $recipe['entity_id'], 'view_mode' => 'card'],

@@ -19,7 +19,16 @@ for (const file of [
 ]) {
   await copyFile(file, join(out, basename(file)));
 }
+// Ship just the two exchanges. The verification job also checks both blocks
+// against the standalone OpenUI Lang examples from the recording.
+const recording = JSON.parse(await readFile('../../docs/buildathon/evidence/recording.json', 'utf8'));
+const turns = recording.turns.map(({ input, output }) => {
+  const match = /^(.+?)\n\n```openui-lang\n(.+)\n```$/s.exec(output);
+  if (!match) throw new Error('Expected a recorded reply and OpenUI Lang block.');
+  return { input, reply: match[1], program: match[2] };
+});
 await build({
+  define: { RECORDED_TURNS: JSON.stringify(turns) },
   entryPoints: ['app.js', 'worker.js'],
   bundle: true,
   format: 'esm',

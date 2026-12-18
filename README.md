@@ -9,11 +9,15 @@ Render streaming, interactive AI responses using Drupal’s existing Single Dire
 
 ## Quick start for judges
 
-1. **[Try the dinner picker in your browser](https://ronaldtebrake.github.io/drupal_mcp_apps/)**. No install or sign-in. Favourite the pasta, show ingredients and click **Next recipe** four times. The soup stays in place and the pasta returns with its heart.
-2. **[Watch the two-minute demo (MP4, 24 MB)](https://raw.githubusercontent.com/ronaldtebrake/drupal_mcp_apps/main/docs/buildathon/OpenUI-for-Drupal-Buildathon.mp4)** · [17-second teaser](https://raw.githubusercontent.com/ronaldtebrake/drupal_mcp_apps/main/docs/buildathon/OpenUI-for-Drupal-Teaser.mp4) · [Transcript](docs/buildathon/Transcript.md)
-3. **[Inspect the checks and evidence](#verify-the-demo)** or [read the three OpenUI operations](docs/buildathon/README.md#the-three-operations) behind the interactions.
+Try all three OpenUI interactions in your browser. **No installation, account or API key.**
 
-The sandbox runs Drupal 11 and SQLite in your tab using WebAssembly (about 21 MB on first load). Open **Inspect OpenUI Lang** to watch `@Set` change the selection. The sandbox uses a preset program. The film shows Drupal AI Chatbot and an MCP App with real conversations.
+1. **[`@Set` · Browse mains](https://ronaldtebrake.github.io/drupal_mcp_apps/)**. Favourite the pasta, choose **Show ingredients**, then click **Next recipe** four times. The ingredients follow each main. The pasta returns with its heart.
+2. **[`@ToAssistant` · Chat follow-up](https://ronaldtebrake.github.io/drupal_mcp_apps/#follow-up)**. Favourite the soup and click **Find a quicker main**. The button passes that exact question to the sandbox, which plays the recorded Drupal AI Chatbot reply.
+3. **Incremental editing**. Watch the 25-minute pasta bake change to 10-minute garlic mushrooms on toast. The soup stays in place with its heart. Open **Inspect OpenUI Lang** to compare the [one-line edit](docs/buildathon/evidence/edit.openui) with the merged program. Choose **Bring pasta back** to try again.
+
+The [sandbox](docs/sandbox.md) runs Drupal 11 and SQLite in your tab via WebAssembly (about 21 MB on first load). The OpenUI actions, merge, access checks and Twig rendering run as you click. The two chat replies come from the film. There is no live model or MCP connection in the sandbox.
+
+**[Watch the two-minute demo (MP4, 24 MB)](https://raw.githubusercontent.com/ronaldtebrake/drupal_mcp_apps/main/docs/buildathon/OpenUI-for-Drupal-Buildathon.mp4)** for the original Drupal AI Chatbot and MCP App conversations · [17-second teaser](https://raw.githubusercontent.com/ronaldtebrake/drupal_mcp_apps/main/docs/buildathon/OpenUI-for-Drupal-Teaser.mp4) · [Transcript](docs/buildathon/Transcript.md) · [How the three operations work](docs/buildathon/README.md#the-three-operations) · [Verify the demo](#verify-the-demo)
 
 [![Demo verification](https://github.com/ronaldtebrake/drupal_mcp_apps/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/ronaldtebrake/drupal_mcp_apps/actions/workflows/verify.yml) · [Drupal CI for the pinned renderer](https://git.drupalcode.org/project/openui/-/pipelines/1101929) · [Run the replay locally](#run-the-replay-locally) · [Run the MCP host locally](#try-it-on-a-live-drupal-site)
 
@@ -66,7 +70,7 @@ locally. A passing badge means the following checks succeeded.
 | [`@Set` picker](examples/umami-codex/browser/picker.mjs) | Using sample recipes, the picker cycles through four mains and back, shows and hides matching ingredients and sends no chat message. |
 | [Recording files](docs/buildathon/SHA256SUMS) | The film, source recordings and supporting files match the published checksums. |
 
-The replay runs without a Drupal server or model. [Try the browser sandbox](https://ronaldtebrake.github.io/drupal_mcp_apps/) for real Drupal rendering or [run the local MCP host](#try-it-on-a-live-drupal-site) to inspect the protocol.
+The command-line replay runs without a Drupal server or model. The separate [sandbox workflow](https://github.com/ronaldtebrake/drupal_mcp_apps/actions/workflows/sandbox.yml) builds Drupal and [tests both examples in Chrome](examples/sandbox/smoke.mjs) before publishing. It checks that the original soup card stays mounted through the edit and that the replacement recipe opens. To inspect the MCP exchange, [run the local host](#try-it-on-a-live-drupal-site).
 
 ### Run the replay locally
 

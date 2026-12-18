@@ -8,6 +8,9 @@ const preview = createPreviewFrame(frame);
 const dialog = byId('recipe');
 const next = byId('next');
 const toggle = byId('toggle');
+const ask = byId('ask');
+const restart = byId('restart');
+const [first, followUp] = RECORDED_TURNS;
 const progress = text => { byId('stage').textContent = text; };
 
 function reportFailure() {
@@ -44,23 +47,39 @@ async function showRecipe(recipe, detail) {
   }
 }
 
+function showGuide() {
+  const chat = location.hash === '#follow-up';
+  const fragment = chat ? '#follow-up' : '#browse';
+  for (const link of byId('examples').querySelectorAll('a')) {
+    if (link.hash === fragment) link.setAttribute('aria-current', 'page');
+    else link.removeAttribute('aria-current');
+  }
+  byId('browse-guide').hidden = byId('browse-note').hidden = chat;
+  byId('chat-guide').hidden = byId('chat-note').hidden = !chat;
+}
+
 async function start() {
   byId('loading').hidden = false;
   const { recipes, transport, detail } = await connect(progress);
   const picker = dinnerPicker(recipes);
   if (!picker) throw new Error('No matching recipes.');
-  byId('program').textContent = picker.program;
+  byId('edit').textContent = followUp.program;
   progress('Rendering the first pair…');
 
   let navigation = {};
-  let actions = [];
+  let ready = false;
+  function setReady(value) {
+    ready = value;
+    byId('picker').setAttribute('aria-busy', String(!ready));
+    for (const button of [next, toggle, ask, restart]) button.setAttribute('aria-disabled', String(!ready));
+  }
   window.addEventListener('message', event => {
     if (!frame.contentWindow || event.source !== frame.contentWindow) return;
     const { type, height, id } = event.data || {};
     if (type === 'openui:resize' && Number.isFinite(height) && height > 0) {
       frame.style.height = Math.min(8000, Math.ceil(height)) + 'px';
     }
-    if (type !== 'openui:navigate' || !actions.length || dialog.open
+    if (type !== 'openui:navigate' || !ready || dialog.open
         || typeof id !== 'string' || !/^[a-f0-9]{64}$/.test(id) || !Object.hasOwn(navigation, id)) return;
     // The preview sends only a digest. Match its authorized destination to
     // a known catalog entry and display it locally, never follow a raw URL.
@@ -72,44 +91,112 @@ async function start() {
     if (recipe) void showRecipe(recipe, detail);
   });
 
-  const renderer = createDrupalRenderer({
-    transport,
-    interactive: true,
-    onPreview(html, metadata) {
-      navigation = metadata.navigation;
-      preview.render(html);
-      frame.hidden = false;
-      byId('loading').hidden = true;
-    },
-    onState(state) {
-      // Keep the controls mounted and focused while the renderer revokes
-      // the previous snapshot and Drupal checks the new selection.
-      actions = state.busy ? [] : state.actions;
-      const pending = !actions.length;
-      byId('picker').setAttribute('aria-busy', String(pending));
-      for (const button of [next, toggle]) button.setAttribute('aria-disabled', String(pending));
-      byId('error').hidden = !state.error;
-      if (state.error) reportFailure();
-      if (pending) return;
-      const [cycle, ingredients] = actions;
-      next.querySelector('span').textContent = cycle.label;
-      byId('position').textContent = 'Main ' + (cycle.value + 1) + ' of ' + cycle.size;
-      toggle.hidden = !ingredients;
-      if (ingredients) {
-        toggle.textContent = ingredients.label;
-        toggle.setAttribute('aria-expanded', String(ingredients.value));
-      }
-      byId('state').textContent = actions.map(action => action.variable + ' = ' + action.value).join('   ');
-      byId('actions').hidden = false;
-      byId('inspector').hidden = false;
-    },
-  });
-  [next, toggle].forEach((button, index) => {
-    button.addEventListener('click', () => {
-      if (actions[index]) void renderer.triggerAction(index, actions);
+  function showTurn(question, turn, program) {
+    const edited = turn === followUp;
+    byId('speaker').textContent = edited ? 'Follow-up' : 'Question';
+    byId('question').textContent = question;
+    byId('answer').textContent = turn.reply;
+    byId('turn').hidden = false;
+    const minutes = id => recipes.find(recipe => recipe.entity_id === id).total_minutes;
+    byId('position').textContent = edited
+      ? 'Main changed · ' + minutes('3') + ' min → ' + minutes('20') + ' min'
+      : 'Pasta bake · ' + minutes('3') + ' min';
+    byId('source-title').textContent = edited ? 'Merged program' : 'First reply';
+    byId('change').hidden = !edited;
+    byId('state').textContent = '';
+    byId('program').textContent = program;
+    const moveFocus = document.activeElement === (edited ? ask : restart);
+    ask.hidden = edited;
+    restart.hidden = !edited;
+    if (moveFocus) (edited ? restart : ask).focus({ preventScroll: true });
+  }
+
+  function showPicker(actions, program) {
+    const [cycle, ingredients] = actions;
+    next.querySelector('span').textContent = cycle.label;
+    next.hidden = false;
+    byId('position').textContent = 'Main ' + (cycle.value + 1) + ' of ' + cycle.size;
+    toggle.hidden = !ingredients;
+    if (ingredients) {
+      toggle.textContent = ingredients.label;
+      toggle.setAttribute('aria-expanded', String(ingredients.value));
+    }
+    byId('source-title').textContent = 'Current state';
+    byId('state').textContent = actions.map(action => action.variable + ' = ' + action.value).join('   ');
+    byId('program').textContent = program;
+  }
+
+  // A replay starts a new conversation with a fresh one-shot action. Reuse
+  // the Drupal worker and the preview document, including its shortlist.
+  let renderer;
+  function openExample() {
+    renderer?.dispose();
+    setReady(false);
+    const chat = location.hash === '#follow-up';
+    byId('error').hidden = true;
+    if (dialog.open) dialog.close();
+
+    let snapshot, message;
+    const instance = createDrupalRenderer({
+      transport,
+      interactive: true,
+      onToAssistant: chat ? label => {
+        if (label !== followUp.input || message) throw new Error('No matching recorded turn.');
+        message = label;
+      } : undefined,
+      onPreview(html, metadata) {
+        navigation = metadata.navigation;
+        preview.render(html);
+        frame.hidden = false;
+        byId('loading').hidden = true;
+      },
+      onState(state) {
+        snapshot = state;
+        setReady(false);
+        if (state.error) return reportFailure();
+        // An outbound action is consumed before dispatch. The edit below
+        // explicitly releases the UI after the new program is accepted.
+        if (state.busy || !state.actions.length) return;
+        if (chat) {
+          next.hidden = toggle.hidden = true;
+          ask.querySelector('span').textContent = state.action.label;
+          showTurn(first.input, first, state.program);
+        } else {
+          ask.hidden = restart.hidden = byId('turn').hidden = byId('change').hidden = true;
+          showPicker(state.actions, state.program);
+        }
+        byId('actions').hidden = byId('inspector').hidden = false;
+        setReady(true);
+      },
     });
-  });
-  await renderer.update(picker.program);
+    renderer = instance;
+    [next, toggle].forEach((button, index) => {
+      button.onclick = () => {
+        if (ready && !chat && snapshot.actions[index]) void instance.triggerAction(index, snapshot.actions);
+      };
+    });
+    ask.onclick = async () => {
+      if (!ready || !chat || message) return;
+      try {
+        // Wait for the renderer to finish dispatch before editing the same
+        // preview. Only the exact question delivered by @ToAssistant matches.
+        await instance.triggerAction(0, snapshot.actions);
+        if (renderer !== instance || !message) return;
+        await instance.patch([followUp.program]);
+        if (renderer !== instance) return;
+        showTurn(message, followUp, snapshot.program);
+        setReady(true);
+      } catch {
+        if (renderer === instance) reportFailure();
+      }
+    };
+    void instance.update(chat ? first.program : picker.program);
+  }
+  restart.onclick = () => { if (ready) openExample(); };
+  window.addEventListener('hashchange', openExample);
+  openExample();
 }
 
+window.addEventListener('hashchange', showGuide);
+showGuide();
 start().catch(reportFailure);

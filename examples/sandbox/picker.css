@@ -90,6 +90,32 @@ em { color: var(--accent); font-style: normal; }
   text-wrap: pretty;
 }
 
+.intro .explain { font-size: 1rem; }
+.explain code { color: var(--accent); font-size: .94em; }
+#examples { margin: 0 .25rem 1.15rem; border-bottom: 1px solid var(--rule); gap: 1.5rem; }
+#examples a {
+  padding: .65rem 0;
+  color: var(--muted);
+  border-bottom: 3px solid transparent;
+  margin-bottom: -1px;
+  font-size: 1rem;
+}
+#examples a[aria-current], #examples a:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  text-decoration: none;
+}
+#turn {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: .55rem 1.15rem;
+  margin: 0 .25rem 1rem;
+  line-height: 1.42;
+  text-wrap: pretty;
+}
+#turn strong { font-weight: 680; }
+#turn span { color: var(--muted); }
+#answer { min-height: 2lh; }
 #loading {
   min-height: 24rem;
   background: var(--paper);
@@ -126,8 +152,8 @@ button {
   padding: .6rem 1.2rem;
 }
 button:hover { background: #edf3eb; }
-#next { background: var(--ink); color: white; border-color: transparent; }
-#next:hover { background: #265e4d; }
+#next, #ask { background: var(--ink); color: white; border-color: transparent; }
+#next:hover, #ask:hover { background: #265e4d; }
 [aria-disabled=true] { cursor: progress; opacity: .7; }
 #position { margin-left: auto; font-size: .9rem; color: var(--muted); font-variant-numeric: tabular-nums; }
 iframe { display: block; width: 100%; height: 24rem; border: 0; }
@@ -154,6 +180,8 @@ code, pre { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; }
   border-radius: 1rem;
   overflow: hidden;
 }
+.source + .source { margin-top: .75rem; }
+#edit { color: #ffce96; }
 .source div { padding: .9rem 1.1rem; border-bottom: 1px solid #ffffff36; }
 .source code { white-space: pre-wrap; color: #ffce96; margin-left: .55rem; }
 pre {
@@ -209,6 +237,11 @@ li::marker { color: var(--accent); font-weight: 650; }
   .brand { font-size: 1.05rem; }
   .brand span { display: none; }
   nav a, #actions button { font-size: .875rem; }
+  #examples { margin-bottom: .75rem; gap: 1rem; }
+  #examples a { font-size: .9375rem; }
+  #turn { display: block; font-size: .925rem; }
+  #turn strong { margin-right: .25rem; }
+  #question::after { content: ""; display: block; height: .35rem; }
   #actions { gap: .5rem; }
   #actions button { flex: auto; padding: .65rem .6rem; }
   #position { display: none; }

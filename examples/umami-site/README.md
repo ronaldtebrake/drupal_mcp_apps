@@ -1,5 +1,9 @@
 # Run the Umami MCP App
 
+To try the dinner picker and the [recorded chatbot follow-up](https://ronaldtebrake.github.io/drupal_mcp_apps/#follow-up)
+without installing anything, use the [browser sandbox](../../docs/sandbox.md).
+The steps below run the actual MCP transport on your machine.
+
 Use the [two checkouts from the verification steps](../../README.md#verify-the-demo).
 Run commands from `drupal_mcp_apps`. The examples require Bash, PHP 8.3+
 with SQLite 3.45+, Composer 2, Git, Node.js 22+, npm and internet access
