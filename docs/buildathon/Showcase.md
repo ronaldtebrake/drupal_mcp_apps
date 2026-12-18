@@ -2,11 +2,12 @@
 
 [Watch the two-minute walkthrough](OpenUI-for-Drupal-Extended.mp4) · [Watch the one-minute cut](OpenUI-for-Drupal-Showcase.mp4) · [Try it in your browser](https://ronaldtebrake.github.io/drupal_mcp_apps/)
 
-The toast takes 12 minutes to prepare. The menu still includes it, but a View limited to 10 minutes no longer does. Raise the limit to 15 and the toast returns. One Drupal edit changes both results without another model call.
+OpenUI for Drupal renders AI replies with the site’s own components. We set up Drupal’s Umami demo site and connected its recipes to Drupal AI Chatbot. The walkthrough follows a single answer from two recipe cards to an editable Canvas page.
 
 | Scene | Extended · 2:00 | Buildathon · 1:00 |
 | --- | --- | --- |
-| The pasta appears first in Drupal AI Chatbot | 00:03 | 00:03 |
+| OpenUI for Drupal and the Umami demo site | 00:00 | — |
+| The pasta appears first in Drupal AI Chatbot | 00:09 | 00:03 |
 | A follow-up replaces one recipe | 00:14 | 00:13 |
 | Review the same pair in the browser | 00:22 | — |
 | Translation and access checks | 00:29 | — |
@@ -16,6 +17,7 @@ The toast takes 12 minutes to prepare. The menu still includes it, but a View li
 | Correct a recipe and compare the menu with the View | 01:11 | 00:43 |
 | Change a view mode and move a block in Drupal Canvas | 01:29 | 00:23 |
 | The same renderer in Codex | 01:48 | 00:08 |
+| Native Drupal features in the renderer | 01:53 | — |
 
 Both MP4s include 1080p video, stereo sound, selectable English captions and chapter markers.
 
@@ -79,13 +81,11 @@ Both MP4s include 1080p video, stereo sound, selectable English captions and cha
 
 ## Extended transcript
 
-**00:00** What goes with watercress soup?
+**00:00** OpenUI for Drupal renders AI replies with your site’s own components.
 
-**00:03** In Drupal’s chatbot, the pasta arrives first.
+**00:05** For this demo, we set up Umami, Drupal’s sample food magazine, and connected its recipes to Drupal AI Chatbot.
 
-**00:07** OpenUI names a component and a recipe.
-
-**00:10** Drupal checks access, then renders the card with the site’s Twig template.
+**00:11** Here, the chatbot compares pasta and soup.
 
 **00:14** Can we make it quicker?
 
@@ -145,8 +145,6 @@ Both MP4s include 1080p video, stereo sound, selectable English captions and cha
 
 **01:44** And I’ll move the soup up to serve it first.
 
-**01:48** Here’s that same renderer in Drupal’s chatbot and in Codex, through an MCP app.
+**01:48** The same cards work in Codex through an MCP app.
 
-**01:54** Drupal supplies the cards in both.
-
-**01:57** OpenUI for Drupal.
+**01:51** That’s OpenUI for Drupal, a renderer built around native Drupal features, from Twig templates and permissions to Views and Canvas.

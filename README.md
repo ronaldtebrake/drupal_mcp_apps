@@ -11,7 +11,7 @@ Render streaming, interactive AI responses using Drupal’s existing Single Dire
 
 [**Watch the two-minute walkthrough**](https://raw.githubusercontent.com/ronaldtebrake/drupal_mcp_apps/main/docs/buildathon/OpenUI-for-Drupal-Extended.mp4) · [**Try it in your browser**](https://ronaldtebrake.github.io/drupal_mcp_apps/) · [One-minute cut](https://raw.githubusercontent.com/ronaldtebrake/drupal_mcp_apps/main/docs/buildathon/OpenUI-for-Drupal-Showcase.mp4) · [Chapters and captions](docs/buildathon/Showcase.md)
 
-What goes with watercress soup? Follow one answer from Drupal AI Chatbot to a menu you can edit in Drupal Canvas. OpenUI identifies the components and recipes. Drupal checks access, renders the cards with Twig and keeps the saved menu connected to the recipes.
+OpenUI for Drupal renders AI replies with your site’s own components. For the demo, we connected Drupal AI Chatbot to recipes on Umami, Drupal’s sample food magazine. Follow one answer from two Twig-rendered recipe cards to an editable page in Drupal Canvas.
 
 [![Watch the two-minute walkthrough. The guest menu shows garlic mushrooms on toast and watercress soup.](docs/buildathon/OpenUI-for-Drupal-Extended.jpg)](https://raw.githubusercontent.com/ronaldtebrake/drupal_mcp_apps/main/docs/buildathon/OpenUI-for-Drupal-Extended.mp4)
 

@@ -83,6 +83,7 @@ async function showRecipe(recipe, detail) {
 }
 
 function showGuide(step) {
+  byId('intro-title').hidden = step === 'browse';
   for (const name of ['stream', 'chat', 'browse']) {
     byId(name + '-guide').hidden = name !== step;
   }

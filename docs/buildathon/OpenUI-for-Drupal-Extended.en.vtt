@@ -1,18 +1,19 @@
 WEBVTT
 
-00:00:00.570 --> 00:00:02.580
-What goes with watercress soup?
+00:00:00.320 --> 00:00:04.980
+OpenUI for Drupal renders AI replies
+with your site’s own components.
 
-00:00:03.550 --> 00:00:06.633
-In Drupal’s chatbot,
-the pasta arrives first.
+00:00:05.178 --> 00:00:08.897
+For this demo, we set up Umami,
+Drupal’s sample food magazine,
 
-00:00:07.260 --> 00:00:09.974
-OpenUI names a component and a recipe.
+00:00:08.947 --> 00:00:11.664
+and connected its recipes
+to Drupal AI Chatbot.
 
-00:00:10.380 --> 00:00:14.434
-Drupal checks access, then renders
-the card with the site’s Twig template.
+00:00:11.894 --> 00:00:14.605
+Here, the chatbot compares pasta and soup.
 
 00:00:14.950 --> 00:00:16.450
 Can we make it quicker?
@@ -114,12 +115,17 @@ There’s our twelve-minute prep time.
 And I’ll move the soup
 up to serve it first.
 
-00:01:48.640 --> 00:01:53.553
-Here’s that same renderer in Drupal’s
-chatbot and in Codex, through an MCP app.
+00:01:48.345 --> 00:01:51.153
+The same cards work in
+Codex through an MCP app.
 
-00:01:54.020 --> 00:01:56.143
-Drupal supplies the cards in both.
+00:01:51.442 --> 00:01:53.323
+That’s OpenUI for Drupal,
 
-00:01:57.360 --> 00:01:58.954
-OpenUI for Drupal.
+00:01:53.405 --> 00:01:55.976
+a renderer built around
+native Drupal features,
+
+00:01:56.026 --> 00:01:59.121
+from Twig templates and permissions
+to Views and Canvas.

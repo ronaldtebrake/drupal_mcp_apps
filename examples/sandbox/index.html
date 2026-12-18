@@ -30,16 +30,17 @@
   <main id="dinner-page">
     <section class="intro">
       <img src="./tomatoes.webp" alt="" width="180" height="120">
-      <h1>What goes with <em>watercress soup?</em></h1>
+      <h1 id="intro-title">OpenUI <em>for Drupal</em></h1>
       <div id="stream-guide">
-        <p>Start with Drupal’s answer. Ask for a quicker main, then turn the two recipes into a menu.</p>
-        <p class="explain">The replies come from a recorded Drupal AI Chatbot conversation. Drupal renders the cards live in this tab.</p>
+        <p>OpenUI renders AI replies with your site’s own components.</p>
+        <p class="explain">We connected Drupal AI Chatbot to Umami, Drupal’s sample food magazine. This demo replays the conversation and renders the cards live in your tab.</p>
       </div>
       <div id="chat-guide" hidden>
-        <p>Favourite the soup, then ask for a quicker main. The soup keeps its heart when the pasta changes.</p>
-        <p class="explain"><code>@ToAssistant</code> sends the question to the replay. The recorded reply edits one line of OpenUI Lang.</p>
+        <p>Try the recipe cards. Favourite the soup, then ask for a quicker main. The soup keeps its heart when the pasta changes.</p>
+        <p class="explain">Drupal renders these Umami cards live from a recorded chatbot reply. <code>@ToAssistant</code> sends the follow-up to the replay.</p>
       </div>
       <div id="browse-guide" hidden>
+        <h1>What goes with <em>watercress soup?</em></h1>
         <a class="return" id="take-to-studio" href="#studio">Review these recipes →</a>
         <p id="return-tip">Keep this pair for your menu or choose <strong>Next recipe</strong> to browse other mains.</p>
         <p id="compare-tip" hidden>Keep the soup and try another main. Your favourites stay with each recipe as you browse.</p>

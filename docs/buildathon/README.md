@@ -6,9 +6,9 @@
 
 [Watch the two-minute walkthrough](OpenUI-for-Drupal-Extended.mp4) · [Try the same menu](https://ronaldtebrake.github.io/drupal_mcp_apps/) · [One-minute showcase](OpenUI-for-Drupal-Showcase.mp4) · [Chapters, captions and recording notes](Showcase.md)
 
-How does a chatbot answer stay useful after an editor changes a recipe? Follow the toast and soup from a one-line OpenUI edit through Drupal’s access checks, translations and four view modes. Watch a correction change a filtered View while the menu keeps both recipes. Then see the corrected time in the full Drupal Canvas editor.
+OpenUI for Drupal renders AI replies with native Drupal components. We connected Drupal AI Chatbot to the recipes on Drupal’s Umami demo site. Follow one reply through access checks, translations and four view modes. See how a corrected prep time changes a filtered View while the saved menu keeps both recipes.
 
-The closing comparison shows the same Drupal renderer in Drupal AI Chatbot and a Codex MCP App. The notes below cover the original film.
+The walkthrough shows the full Canvas editor and compares Drupal AI Chatbot with a Codex MCP App. Both use the same Drupal renderer. The notes below cover the original film.
 
 ## Original film · From a component to a conversation · 1 minute 59.6 seconds
 
