@@ -1,0 +1,81 @@
+name: Dinner picker
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/sandbox.yml'
+      - 'examples/sandbox/**'
+      - 'examples/umami-codex/browser/picker.mjs'
+      - 'examples/umami-site/**'
+      - 'modules/openui_umami/**'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: dinner-picker-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      DO_NOT_TRACK: '1'
+      RENDERER_SHA: a54bdb9ccfb226e2353e2b91dae490b4913e8069
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: drupal_mcp_apps
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - uses: shivammathur/setup-php@c91f2a269170e088f7ac26baf75b2ed61772ce8a # v2
+        with:
+          php-version: '8.3'
+          extensions: gd, pdo_sqlite, sqlite3, mbstring, xml, zip, curl
+          tools: composer:v2
+          coverage: none
+
+      - name: Verify the pinned Drupal renderer
+        run: |
+          git clone --single-branch --branch 1.0.x https://git.drupalcode.org/project/openui.git drupal_openui
+          git -C drupal_openui checkout --detach "$RENDERER_SHA"
+          cd drupal_mcp_apps
+          npm run verify
+
+      - name: Build a fresh browser-only Umami site
+        working-directory: drupal_mcp_apps/examples/sandbox
+        run: |
+          npm ci --no-fund --no-audit
+          npm run build -- "$RUNNER_TEMP/public"
+
+      - name: Exercise the actual picker in Chrome before publishing
+        working-directory: drupal_mcp_apps/examples/sandbox
+        run: |
+          python3 -m http.server 8922 --bind 127.0.0.1 --directory "$RUNNER_TEMP/public" &
+          server=$!
+          trap 'kill "$server"' EXIT
+          npm run smoke -- http://127.0.0.1:8922/
+
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: ${{ runner.temp }}/public
+
+  deploy:
+    needs: build
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

@@ -1,0 +1,28 @@
+OpenUI for Drupal · Dinner picker
+
+Demo source and build instructions
+https://github.com/ronaldtebrake/drupal_mcp_apps/tree/main/examples/sandbox
+
+Drupal renderer
+https://www.drupal.org/project/openui
+https://git.drupalcode.org/project/openui/-/tree/a54bdb9ccfb226e2353e2b91dae490b4913e8069
+
+Drupal 11.4.15, Umami and the bundled PHP packages are included as source
+in umami.bin (gzip-compressed ZIP). The site's user data and settings are
+disposable. The PHP-WASM-specific service provider and worker are part of
+the demo. The renderer is unchanged.
+https://www.drupal.org/project/drupal/releases/11.4.15
+
+Umami recipe photographs by Keith Jay, cropped and converted by Drupal.
+The adapted photos are licensed under Creative Commons BY-SA 4.0.
+https://creativecommons.org/licenses/by-sa/4.0/
+The tomato illustration was generated for the Umami demo with OpenAI.
+https://github.com/ronaldtebrake/drupal_mcp_apps/blob/main/modules/openui_umami/ui/ARTWORK.md
+
+PHP 8.4 WebAssembly runtime and browser bindings from the WordPress Playground
+contributors, @php-wasm/web-8-4 and @php-wasm/universal 3.1.71 (GPL-2.0-or-later).
+https://github.com/WordPress/wordpress-playground
+https://www.npmjs.com/package/@php-wasm/web-8-4/v/3.1.71
+https://www.php.net/license/3_01.txt
+
+GPL, ini, demo font and renderer license notices follow.

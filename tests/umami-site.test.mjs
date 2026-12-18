@@ -69,7 +69,7 @@ test('new project manifest pins the promised core release and excludes fixture/d
   const prepared = spawnSync('php', [join(source, 'examples/umami-site/prepare.php'), 'project', source, directory, '8910'], { encoding: 'utf8' });
   assert.equal(prepared.status, 0, prepared.stderr);
   const manifest = JSON.parse(await readFile(join(directory, 'composer.json'), 'utf8'));
-  for (const name of core) assert.equal(manifest.require[name], '11.4.14');
+  for (const name of core) assert.equal(manifest.require[name], '11.4.15');
   assert.equal(manifest.require['drupal/ai'], undefined);
   assert.equal(manifest.require['drupal/openui'], '1.0.x-dev');
   assert.equal(manifest.repositories[0].options.versions['drupal/openui'], manifest.require['drupal/openui']);

@@ -8,7 +8,7 @@ usage() {
   cat <<'HELP'
 Usage: bash examples/umami-site/create.sh NEW_DIRECTORY [PORT] [--mcp]
 
-Installs Drupal 11.4.14's stock Umami demo profile and recipe content, plus
+Installs Drupal 11.4.15's stock Umami demo profile and recipe content, plus
 the HTTP OpenUI module and a limited demo account. --mcp also installs the
 reviewed MCP dependency commits and patches and enables the Umami MCP App.
 PORT defaults to 8920. Keep drupal_openui beside drupal_mcp_apps and choose
@@ -50,7 +50,7 @@ command -v composer >/dev/null || fail 'composer is required.'
 composer --version --no-ansi
 
 printf 'Creating a new disposable site at %s\n' "$target"
-composer create-project --no-interaction --prefer-dist --no-install 'drupal/recommended-project:11.4.14' "$target"
+composer create-project --no-interaction --prefer-dist --no-install 'drupal/recommended-project:11.4.15' "$target"
 cd -- "$target"
 mkdir -m 700 private
 trap 'printf "Setup did not finish. The new directory is preserved at %s; existing sites were not changed.\n" "$target" >&2' ERR

@@ -1,0 +1,54 @@
+import { build } from 'esbuild';
+import { execFileSync } from 'node:child_process';
+import { copyFile, mkdir, mkdtemp, readFile, readdir, rm, writeFile } from 'node:fs/promises';
+import { basename, join, resolve } from 'node:path';
+import { gzipSync } from 'node:zlib';
+import { tmpdir } from 'node:os';
+
+if (process.argv.length !== 3) throw new Error('Provide a new output directory.');
+const out = resolve(process.argv[2]);
+const php = 'node_modules/@php-wasm/web-8-4/asyncify';
+const moduleDir = '../../../drupal_openui';
+const umami = '../../modules/openui_umami';
+await mkdir(out);
+
+// Only explicitly selected browser assets go into the Pages artifact.
+for (const file of [
+  'index.html', 'picker.css', php + '/php_8_4.js', moduleDir + '/dist/renderer.js',
+  umami + '/dist/dm.woff2', umami + '/dist/fraunces.woff2', umami + '/ui/tomatoes.webp',
+]) {
+  await copyFile(file, join(out, basename(file)));
+}
+await build({
+  entryPoints: ['app.js', 'worker.js'],
+  bundle: true,
+  format: 'esm',
+  external: ['worker_threads', './php_8_4.js', './renderer.js'],
+  outdir: out,
+});
+// Always provision a fresh site. There is deliberately no site path option.
+const staging = await mkdtemp(join(tmpdir(), 'openui-umami-'));
+try {
+  const site = join(staging, 'site');
+  const archive = join(site, 'private', 'sandbox.zip');
+  execFileSync('bash', ['../umami-site/create.sh', site], { stdio: 'inherit' });
+  execFileSync('php', [
+    '-d', 'memory_limit=512M', 'vendor/drush/drush/drush.php', '--root=' + site + '/web',
+    '--uri=http://127.0.0.1:8920', 'php:script', resolve('images.php'),
+  ], { cwd: site, stdio: 'inherit' });
+  execFileSync('php', ['pack.php', site, archive], { stdio: 'inherit' });
+  const variant = (await readdir(php)).find(name => /^8_4_\d+$/.test(name));
+  for (const [file, name] of [[archive, 'umami'], [join(php, variant, 'php_8_4.wasm'), 'php']]) {
+    const compressed = gzipSync(await readFile(file), { level: 9 });
+    await writeFile(join(out, name + '.bin'), compressed);
+    console.log(name, compressed.length, 'compressed bytes');
+  }
+} finally {
+  await rm(staging, { recursive: true, force: true });
+}
+
+const notices = await Promise.all([
+  'credits.txt', '../../LICENSE.txt', 'node_modules/ini/LICENSE', '../../THIRD_PARTY_NOTICES.md',
+  moduleDir + '/THIRD_PARTY_NOTICES.md',
+].map(path => readFile(path, 'utf8')));
+await writeFile(join(out, 'credits.txt'), notices.join('\n\n'));

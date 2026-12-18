@@ -18,7 +18,7 @@ target="$(cd "$(dirname "$target")" && pwd -P)/$(basename "$target")"
 php "$tools/prepare.php" preflight "$apps" "$target"
 
 # Drupal gets OpenUI from Drupal Git through Composer, independent of the Node checkout.
-composer create-project --no-progress drupal/recommended-project:11.4.14 "$target"
+composer create-project --no-progress drupal/recommended-project:11.4.15 "$target"
 cd "$target"
 composer config repositories.openui vcs https://git.drupalcode.org/project/openui.git
 composer require 'drupal/openui:1.0.x-dev' 'drush/drush:^13.7' --no-progress

@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#153b32">
+  <link rel="icon" href="./tomatoes.webp">
+  <title>Dinner picker · OpenUI for Drupal</title>
+  <link rel="stylesheet" href="./picker.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <header>
+    <div class="brand">OpenUI for Drupal <span>Dinner picker</span></div>
+    <nav aria-label="Project links">
+      <a href="https://www.drupal.org/project/openui">Drupal.org</a>
+      <a href="https://github.com/ronaldtebrake/drupal_mcp_apps">GitHub</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="intro">
+      <img src="./tomatoes.webp" alt="" width="180" height="120">
+      <h1>What goes with <em>watercress soup?</em></h1>
+      <p>Save the pasta bake with the heart, show ingredients and switch mains. Come back to the pasta to see your favourite again.</p>
+    </section>
+
+    <section id="picker" aria-label="Interactive dinner picker" aria-busy="true">
+      <noscript>Enable JavaScript to run the dinner picker in this browser.</noscript>
+      <div id="loading" role="status" hidden>
+        <progress aria-label="Preparing Drupal"></progress>
+        <strong id="stage">Getting Drupal ready…</strong>
+        <span>The first visit downloads about 21 MB. Your choices stay in this tab.</span>
+      </div>
+      <div id="actions" hidden>
+        <button id="next" type="button" aria-controls="preview">
+          <span></span>
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+        </button>
+        <button id="toggle" type="button" aria-controls="preview"></button>
+        <span id="position" role="status"></span>
+      </div>
+      <p id="error" role="alert" hidden>Drupal couldn’t show this selection.
+        <a href="./">Reload the picker</a> or
+        <a href="https://github.com/ronaldtebrake/drupal_mcp_apps#quick-start-for-judges">watch the demo</a>.
+      </p>
+      <iframe id="preview" title="Umami recipe cards and ingredients" sandbox="allow-scripts" referrerpolicy="no-referrer" hidden></iframe>
+    </section>
+
+    <details id="inspector" hidden>
+      <summary>
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m7 6-6 6 6 6m10-12 6 6-6 6M14 3l-4 18"/></svg>
+        Inspect OpenUI Lang
+      </summary>
+      <p>Both buttons use <code>@Set</code>. One changes the main, the other toggles ingredients. Drupal checks each selection and renders the cards with Umami’s Twig templates. The viewer keeps the soup in place.</p>
+      <div class="source">
+        <div>Current state <code id="state"></code></div>
+        <pre id="program" tabindex="0" aria-label="Original OpenUI Lang program"></pre>
+      </div>
+    </details>
+  </main>
+
+  <footer>
+    <span>Drupal 11 and SQLite run in this tab via WebAssembly. This preset OpenUI program needs no model or MCP server.</span>
+    <nav aria-label="About this demo">
+      <a href="https://github.com/ronaldtebrake/drupal_mcp_apps#quick-start-for-judges">Watch the AI and MCP demo</a>
+      <a href="./credits.txt">Credits and source</a>
+    </nav>
+  </footer>
+
+  <dialog id="recipe" aria-labelledby="name">
+    <form method="dialog"><button autofocus>Close</button></form>
+    <h2 id="name"></h2>
+    <div id="steps" aria-live="polite"></div>
+  </dialog>
+</body>
+</html>

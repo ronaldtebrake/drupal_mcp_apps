@@ -127,7 +127,7 @@ if ($operation === 'project') {
   array_unshift($manifest['repositories'], ['type' => 'path', 'url' => 'packages/openui', 'options' => ['symlink' => TRUE, 'versions' => ['drupal/openui' => '1.0.x-dev']]]);
   foreach (array_keys($manifest['require']) as $package) {
     if ($package === 'drupal/core' || str_starts_with($package, 'drupal/core-')) {
-      $manifest['require'][$package] = '11.4.14';
+      $manifest['require'][$package] = '11.4.15';
     }
   }
   $manifest['require']['drupal/openui'] = '1.0.x-dev';

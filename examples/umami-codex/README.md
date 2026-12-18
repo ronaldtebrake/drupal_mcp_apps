@@ -160,7 +160,7 @@ bash examples/umami-codex/install.sh ../openui-demo-site
 bash ../openui-demo-site/judge.sh
 ```
 
-The installer creates a Drupal 11.4.14 Umami site, adds the two demo adapters
+The installer creates a Drupal 11.4.15 Umami site, adds the two demo adapters
 under `web/modules/custom`, applies the three MCP dependency patches and
 creates a limited demo account. Composer installs `drupal/openui` into
 `web/modules/contrib` using the public Drupal Git repository. This fallback

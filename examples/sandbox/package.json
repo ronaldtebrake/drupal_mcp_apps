@@ -1,0 +1,15 @@
+{
+  "name": "openui-umami-sandbox",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "smoke": "node smoke.mjs"
+  },
+  "devDependencies": {
+    "@php-wasm/universal": "3.1.71",
+    "@php-wasm/web-8-4": "3.1.71",
+    "esbuild": "0.25.12",
+    "playwright-core": "1.58.2"
+  }
+}
