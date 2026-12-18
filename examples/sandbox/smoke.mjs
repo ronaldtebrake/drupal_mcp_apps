@@ -72,7 +72,7 @@ try {
   const readExample = async file => (await readFile(new URL('../../docs/buildathon/evidence/' + file, import.meta.url), 'utf8')).trim();
   const first = await readExample('first.openui');
   const edit = await readExample('edit.openui');
-  const { turns } = JSON.parse(await readExample('recording.json'));
+  const { turns, operations } = JSON.parse(await readExample('recording.json'));
   const checkTurn = async index => {
     assert.equal(await page.locator('#question').textContent(), turns[index].input);
     assert.equal(await page.locator('#answer').textContent(), turns[index].output.split('\n')[0]);
@@ -132,9 +132,72 @@ try {
   await followUp.click();
   await loaded(/garlic mushrooms/i);
   assert.equal(await page.locator('#error').isVisible(), false);
+  // Load the judge link with a fresh iframe and capture the actual preview
+  // compositions sent to the Drupal worker before the app code runs.
+  await page.addInitScript(() => {
+    window.previews = [];
+    const post = Worker.prototype.postMessage;
+    Worker.prototype.postMessage = function (message, ...args) {
+      if (message.call?.method === 'preview') window.previews.push(message.call.composition);
+      return post.call(this, message, ...args);
+    };
+  });
+  await page.goto('about:blank');
+  await page.setViewportSize({ width: 1280, height: 840 });
+  await page.goto(new URL('#stream', target).href);
+  const pause = page.locator('#pause');
+  await page.locator('#pause:visible, #error:visible').first().waitFor({ timeout: 90000 });
+  assert.equal(await page.locator('#error').isVisible(), false, errors.join('\n'));
+  await page.locator('#line').filter({ hasText: /^soup = / }).waitFor();
+  await pause.click();
+  const streamRequests = requests.length;
+  const partial = await page.locator('#program').textContent();
+  assert(first.startsWith(partial) && first.length > partial.length);
+  assert.equal(await pause.textContent(), 'Resume stream');
+  assert.equal(await followUp.isVisible(), false);
+  assert.equal(await cards.count(), 1);
+  assert.match(await cards.first().innerText(), /pasta bake/i);
+  assert(await cards.first().isVisible());
+  assert(await page.locator('#incoming').isVisible());
+  const pasta = await cards.first().elementHandle();
+  await hearts.first().click();
+  await page.locator('#inspector summary').click();
+  await cards.first().locator('.umami-card__read-more').click();
+  await page.locator('dialog[open] ol li').first().waitFor();
+  await page.keyboard.press('Escape');
+  assert.equal(await page.locator('#program').textContent(), partial);
+  const expected = operations.filter(op => op.operation === 'preview').map(op => op.composition);
+  assert.deepEqual(await page.evaluate(() => window.previews), expected.slice(0, 2));
+  await pause.click();
+  await followUp.waitFor();
+  await loaded(/pasta bake/i);
+  await checkTurn(0);
+  assert(await pasta.evaluate(node => node.isConnected), 'The first card stayed mounted through streaming.');
+  assert.equal(await hearts.first().getAttribute('aria-pressed'), 'true');
+  assert.equal(await page.locator('#incoming').isVisible(), false);
+  await followUp.click();
+  await loaded(/garlic mushrooms/i);
+  await checkTurn(1);
+  assert.deepEqual(await page.evaluate(() => window.previews), expected);
+
+  // The replay also works on a phone. Leaving it cancels future chunks.
+  await page.setViewportSize({ width: 375, height: 800 });
+  await page.locator('#replay').click();
+  await pause.waitFor();
+  await page.locator('#line').filter({ hasText: /^soup = / }).waitFor();
+  assert.equal(await cards.count(), 1);
+  assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+  await page.locator('a[href="#browse"]').click();
+  await page.locator('#next').waitFor();
+  await loaded(/pasta bake/i);
+  await page.locator('#next').click();
+  await loaded(/quiche/i);
+  assert.match(await page.locator('#program').textContent(), /@Set\(\$index,/);
+  assert.equal(await page.locator('#incoming').isVisible(), false);
+  assert.equal(requests.length, streamRequests, 'Streaming should run entirely inside the browser.');
   assert(requests.every(url => url.startsWith(target.href)), 'The replay should only load sandbox assets.');
   assert.deepEqual(errors, []);
-  console.log('PASS Drupal in the browser: four mains, stable soup, ingredients, hearts, recipe details, @Set, @ToAssistant, incremental edit, replay, mobile and direct link.');
+  console.log('PASS Drupal in the browser: four mains, stable soup, ingredients, hearts, recipe details, @Set, @ToAssistant, incremental edit, streamed cards, pause, replay, mobile and direct links.');
 }
 finally {
   await browser.close();

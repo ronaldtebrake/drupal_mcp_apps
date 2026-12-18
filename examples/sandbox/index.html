@@ -26,6 +26,12 @@
         <p>Favourite the pasta, show ingredients and cycle through the mains. When you get back to the pasta, look for your heart.</p>
         <p class="explain"><code>@Set</code> changes the selection without asking the assistant again.</p>
       </div>
+      <div id="stream-guide" hidden>
+        <h1>One card <em>at a time</em></h1>
+        <p id="stream-hint">Try the heart on the pasta while the soup is still on its way. The first card stays in place as the second arrives.</p>
+        <p id="stream-result" hidden>Drupal kept the first card in place as the second arrived. Try the follow-up to see how a one-line edit changes the main.</p>
+        <p class="explain">We’ve slowed down the recorded OpenUI Lang reply. Drupal renders each preview in your browser.</p>
+      </div>
       <div id="chat-guide" hidden>
         <h1>Need a <em>quicker main?</em></h1>
         <p>Favourite the soup, then ask for a quicker main. Watch what happens to the soup’s heart.</p>
@@ -36,6 +42,7 @@
     <section id="picker" aria-label="Interactive dinner picker" aria-busy="true">
       <nav id="examples" aria-label="Sandbox examples">
         <a href="#browse">Browse mains</a>
+        <a href="#stream">Stream reply</a>
         <a href="#follow-up">Chat follow-up</a>
       </nav>
       <noscript>Enable JavaScript to run the dinner picker in this browser.</noscript>
@@ -62,13 +69,22 @@
           <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/></svg>
           Bring pasta back
         </button>
+        <span id="stream-status" role="status" hidden></span>
+        <button id="pause" type="button" aria-controls="preview program" hidden>Pause stream</button>
+        <button id="replay" type="button" aria-controls="preview program" hidden>Replay stream</button>
         <span id="position" role="status"></span>
       </div>
       <p id="error" role="alert" hidden>Drupal couldn’t show this selection.
         <a href="./">Reload the picker</a> or
         <a href="https://github.com/ronaldtebrake/drupal_mcp_apps#quick-start-for-judges">watch the demo</a>.
       </p>
-      <iframe id="preview" title="Umami recipe cards and ingredients" sandbox="allow-scripts" referrerpolicy="no-referrer" hidden></iframe>
+      <div class="stage">
+        <iframe id="preview" title="Umami recipe cards and ingredients" sandbox="allow-scripts" referrerpolicy="no-referrer" hidden></iframe>
+        <div id="incoming" hidden>
+          <strong>Incoming OpenUI Lang</strong>
+          <code id="line"></code>
+        </div>
+      </div>
     </section>
 
     <details id="inspector" hidden>
@@ -77,6 +93,7 @@
         Inspect OpenUI Lang
       </summary>
       <p id="browse-note">Both buttons use <code>@Set</code>. One changes the main, the other toggles ingredients. Drupal checks each selection and renders the cards with Umami’s Twig templates. The viewer keeps the soup in place.</p>
+      <p id="stream-note" hidden>The first three lines define the page, button and columns. Drupal renders the pasta as soon as the <code>main</code> statement is ready. Watch <code>soup</code> arrive below. The follow-up button becomes available when the full reply passes validation.</p>
       <p id="chat-note" hidden>The button passes its visible question to the host once. The host replays the second reply from the Drupal AI Chatbot recording. OpenUI merges its one-line edit, Drupal checks and renders both cards, and the viewer replaces just the changed column.</p>
       <div id="change" class="source" hidden>
         <div>One-line edit from the recorded reply</div>

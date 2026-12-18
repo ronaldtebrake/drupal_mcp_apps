@@ -9,13 +9,14 @@ Render streaming, interactive AI responses using Drupal’s existing Single Dire
 
 ## Quick start for judges
 
-Try all three OpenUI interactions in your browser. **No installation, account or API key.**
+[**Start with the streaming reply**](https://ronaldtebrake.github.io/drupal_mcp_apps/#stream). No installation, account or API key required.
 
-1. **[`@Set` · Browse mains](https://ronaldtebrake.github.io/drupal_mcp_apps/)**. Favourite the pasta, choose **Show ingredients**, then click **Next recipe** four times. The ingredients follow each main. The pasta returns with its heart.
-2. **[`@ToAssistant` · Chat follow-up](https://ronaldtebrake.github.io/drupal_mcp_apps/#follow-up)**. Favourite the soup and click **Find a quicker main**. The button passes that exact question to the sandbox, which plays the recorded Drupal AI Chatbot reply.
-3. **Incremental editing**. Watch the 25-minute pasta bake change to 10-minute garlic mushrooms on toast. The soup stays in place with its heart. Open **Inspect OpenUI Lang** to compare the [one-line edit](docs/buildathon/evidence/edit.openui) with the merged program. Choose **Bring pasta back** to try again.
+1. **Streaming**. Favourite the pasta while the soup’s OpenUI Lang statement is arriving. **Pause stream** lets you inspect the incomplete program. Resume to see the soup appear alongside the same pasta card.
+2. **`@ToAssistant`**. Once both cards appear, favourite the soup and click **Find a quicker main**. The button sends that exact question to the local replay. You can also [jump straight to the follow-up](https://ronaldtebrake.github.io/drupal_mcp_apps/#follow-up).
+3. **Incremental editing**. The recorded reply replaces the 25-minute pasta bake with 10-minute garlic mushrooms on toast. The soup keeps its heart. Open **Inspect OpenUI Lang** to compare the [one-line edit](docs/buildathon/evidence/edit.openui) with the merged program.
+4. **[`@Set` · Browse mains](https://ronaldtebrake.github.io/drupal_mcp_apps/)**. Choose **Show ingredients**, then click **Next recipe** four times. The ingredients follow each main without another conversation turn.
 
-The [sandbox](docs/sandbox.md) runs Drupal 11 and SQLite in your tab via WebAssembly (about 21 MB on first load). The OpenUI actions, merge, access checks and Twig rendering run as you click. The two chat replies come from the film. There is no live model or MCP connection in the sandbox.
+The [sandbox](docs/sandbox.md) runs Drupal 11 and SQLite in your tab via WebAssembly (about 21 MB on first load). The OpenUI actions, merge, access checks and Twig rendering run as you click. The chat replies come from the film, with the stream slowed down for inspection. There is no live model or MCP connection in the sandbox.
 
 **[Watch the two-minute demo (MP4, 24 MB)](https://raw.githubusercontent.com/ronaldtebrake/drupal_mcp_apps/main/docs/buildathon/OpenUI-for-Drupal-Buildathon.mp4)** for the original Drupal AI Chatbot and MCP App conversations · [17-second teaser](https://raw.githubusercontent.com/ronaldtebrake/drupal_mcp_apps/main/docs/buildathon/OpenUI-for-Drupal-Teaser.mp4) · [Transcript](docs/buildathon/Transcript.md) · [How the three operations work](docs/buildathon/README.md#the-three-operations) · [Verify the demo](#verify-the-demo)
 
@@ -48,7 +49,7 @@ In this excerpt (01:24–01:40.8), `@Set` changes the selected main and toggles 
 | In the film | What happens | Inspect it |
 | --- | --- | --- |
 | 00:13 | A site builder limits the components an assistant can use. The policy applies to prompts and previews. | [Component libraries](https://git.drupalcode.org/project/openui/-/blob/1.0.x/docs/libraries.md) |
-| 00:33 | The first Drupal card appears while the answer is streaming. | [First OpenUI Lang program](docs/buildathon/evidence/first.openui) |
+| 00:33 | The first Drupal card appears while the answer is streaming. | [Try the stream](https://ronaldtebrake.github.io/drupal_mcp_apps/#stream) · [First OpenUI Lang program](docs/buildathon/evidence/first.openui) |
 | 00:38 | **Ask AI** sends the visible question into the same conversation with `@ToAssistant`. | [Recorded turns and browser events](docs/buildathon/evidence/recording.json) |
 | 00:53 | The next turn replaces one named statement. OpenUI merges it, Drupal validates the full selection again and the soup stays mounted. | [One-line edit](docs/buildathon/evidence/edit.openui) · [Merge code](https://git.drupalcode.org/project/openui/-/blob/00cedb603278e4078483b56a0f4c5031adf5a3d1/ui/patch.js) |
 | 01:26 | `@Set` switches mains and toggles ingredients. Drupal renders the selection over MCP without another model turn. | [Runnable dinner picker](examples/umami-codex/browser/picker.mjs) |
@@ -70,7 +71,7 @@ locally. A passing badge means the following checks succeeded.
 | [`@Set` picker](examples/umami-codex/browser/picker.mjs) | Using sample recipes, the picker cycles through four mains and back, shows and hides matching ingredients and sends no chat message. |
 | [Recording files](docs/buildathon/SHA256SUMS) | The film, source recordings and supporting files match the published checksums. |
 
-The command-line replay runs without a Drupal server or model. The separate [sandbox workflow](https://github.com/ronaldtebrake/drupal_mcp_apps/actions/workflows/sandbox.yml) builds Drupal and [tests both examples in Chrome](examples/sandbox/smoke.mjs) before publishing. It checks that the original soup card stays mounted through the edit and that the replacement recipe opens. To inspect the MCP exchange, [run the local host](#try-it-on-a-live-drupal-site).
+The command-line replay runs without a Drupal server or model. The separate [sandbox workflow](https://github.com/ronaldtebrake/drupal_mcp_apps/actions/workflows/sandbox.yml) builds Drupal and [tests the sandbox in Chrome](examples/sandbox/smoke.mjs) before publishing. It compares the browser’s four preview requests with the recording and checks that the pasta stays mounted during streaming and the soup stays mounted during the edit. To inspect the MCP exchange, [run the local host](#try-it-on-a-live-drupal-site).
 
 ### Run the replay locally
 

@@ -2,7 +2,19 @@
 
 [Open the hosted dinner picker](https://ronaldtebrake.github.io/drupal_mcp_apps/) · [Renderer project](https://www.drupal.org/project/openui) · [Build and browser tests](https://github.com/ronaldtebrake/drupal_mcp_apps/actions/workflows/sandbox.yml)
 
-## Try all three interactions
+## Try the sandbox
+
+**[Stream reply](https://ronaldtebrake.github.io/drupal_mcp_apps/#stream)**
+
+Watch the pasta appear while OpenUI Lang for the soup is still coming in.
+Choose **Pause stream**, favourite the pasta and open **Inspect OpenUI Lang**.
+The program ends partway through the `soup` statement. **Resume stream**
+completes it. The same pasta card keeps its heart when the soup appears.
+Choose **Replay stream** to watch again or continue with **Find a quicker main**.
+
+The stream replays the [first reply](buildathon/evidence/first.openui) at a
+slower pace. The recording captured the preview requests, so the sandbox can
+reproduce their order. The chunk sizes and delays are specific to this demo.
 
 **[`@Set` in Browse mains](https://ronaldtebrake.github.io/drupal_mcp_apps/)**
 
@@ -49,6 +61,15 @@ Its `@Set` actions select the recipe and ingredient fields. The
 content bindings, access checks, card view mode, Twig templates and Drupal
 behaviours are active. A sandboxed iframe displays the result.
 
+For **Stream reply**, the [replay code](../examples/sandbox/stream.js)
+feeds cumulative OpenUI Lang source to `renderer.update()` with
+`streaming: true`. The [streaming parser](https://git.drupalcode.org/project/openui/-/blob/1.0.x/ui/stream-parser.js)
+resolves the layout first and then the main. The sandbox waits for Drupal to
+render the pasta before sending the soup statement in smaller chunks. The
+renderer skips duplicate previews while that statement is incomplete.
+The last update uses `streaming: false` for full validation. Only then
+can the follow-up button send a question.
+
 For **Chat follow-up**, the [build](../examples/sandbox/build.mjs) extracts the
 questions, text and OpenUI Lang blocks from the recording. The host calls
 `renderer.triggerAction()` and receives the question through `onToAssistant`.
@@ -85,10 +106,11 @@ in `examples/sandbox`, run `npm run smoke -- http://127.0.0.1:8922/`.
 Use Ctrl+C to stop the server. Choose a new output directory for each build.
 
 The [workflow](../.github/workflows/sandbox.yml) builds from a fresh demo
-installation and [tests both examples in Chrome](../examples/sandbox/smoke.mjs)
-before publishing the generated output. The checks compare both turns with
-the evidence, verify that the same soup card survives the edit, open the new
-recipe and check for additional network requests during interaction.
+installation and [tests the sandbox in Chrome](../examples/sandbox/smoke.mjs)
+before publishing the generated output. The checks compare the four
+compositions sent to the Drupal worker against the recording. They also
+verify that the first card stays mounted when the second arrives, the soup
+survives the edit, and no interaction requires another network request.
 It never uses an existing site's database. The site archive is
 public, so use only demonstration content intended for publication. The [packager](../examples/sandbox/pack.php)
 clears credentials, sessions, logs, caches and site keys from a database

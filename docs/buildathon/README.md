@@ -16,6 +16,7 @@ Both conversations use [the Drupal renderer](https://git.drupalcode.org/project/
 
 ## Try the film’s interactions without an API key
 
+- **[Stream reply](https://ronaldtebrake.github.io/drupal_mcp_apps/#stream)** (00:24–00:33). Pause after the pasta appears. Favourite it and inspect the incomplete OpenUI Lang program. Resume to see the soup join the same pasta card. The sandbox slows down the recorded response so you can follow the three Drupal previews.
 - **[Chat follow-up](https://ronaldtebrake.github.io/drupal_mcp_apps/#follow-up)** (00:38–00:53). Favourite the soup and click **Find a quicker main**. The sandbox receives the question through `@ToAssistant` and applies the recorded reply’s one-line edit. Open **Inspect OpenUI Lang** to see how `main` changed and `soup` stayed the same. **Bring pasta back** restarts the exchange.
 - **[Browse mains](https://ronaldtebrake.github.io/drupal_mcp_apps/)** (01:26–01:36). Show ingredients and cycle through the four mains. The inspector shows the live values of `$index` and `$expanded` set by `@Set`.
 
