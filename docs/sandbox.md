@@ -9,12 +9,50 @@
 3. **Keep browsing the same pair.** Click **Show ingredients** and **Next recipe**. The pasta returns with its heart and ingredients. Keep cycling through the five mains. The inspector shows the live values of `$index` and `$expanded`. **View Recipe** opens Drupal’s ingredients and method.
 4. **Replay from start** restarts the conversation in the same preview. The [Umami shortlist behaviour](../modules/openui_umami/ui/shortlist.js) remembers hearts independently of OpenUI state. Refresh the page to clear them.
 
+## Experiment with a real Drupal site
+
+- [Studio](https://ronaldtebrake.github.io/drupal_mcp_apps/#studio) compiles
+  two compact aliases from Drupal’s catalog. The shorter program is a
+  hand-authored equivalent of the recording. Compare the full expansion,
+  then try the 23-byte edit `main = RecipeCard("20")`. Byte counts measure
+  UTF-8 source only, excluding prompts, model tokens and Drupal assets.
+- Rename recipe 4 or change its difficulty. The local editor saves a new
+  English revision and opens a fresh session with unchanged OpenUI.
+  **Español** uses the existing Spanish translation. **Restricted** replays
+  the same composition as an account without content rendering permission.
+  It clears the old preview before requesting a new one.
+- Return to **English** and choose **Save as draft**. The first step
+  reviews the current selection. Confirming submits a one-use token to
+  [OpenUI drafts](https://git.drupalcode.org/project/openui/-/tree/1.0.x/modules/openui_drafts).
+  Drupal stores a title and ordered node references and reads the new node
+  back to verify that it is editable and unpublished.
+- [Prep time](https://ronaldtebrake.github.io/drupal_mcp_apps/#views) binds
+  `$minutes` to an approved [Views query](https://git.drupalcode.org/project/openui/-/tree/1.0.x/modules/openui_views).
+  The source shows the starting value, and the header shows the current
+  store value. The filter counts preparation time only. It can return up to
+  six readable recipe IDs. The renderer rechecks each selected card.
+- [Challenge Drupal](https://ronaldtebrake.github.io/drupal_mcp_apps/#challenge)
+  sends real requests for an inaccessible draft, an unexposed field, an
+  unknown component, an unexpected prop and a stale edit. Each check requires
+  a specific Drupal rejection. The last test starts a partial preview and
+  cancels the renderer before Drupal responds.
+
+The live counters start when replay begins after Drupal boots. First-card
+time ends when the renderer delivers the first populated HTML with its
+assets. It excludes painting time. The iframe observes DOM node identity
+after Drupal behaviours attach, counting marked slots or whole regions.
+The one-line edit and picker initialization are separate DOM updates.
+The static demo has no model connection.
+
 ## What runs where
 
 GitHub Pages serves the static files. On the first visit a modern browser
 downloads about 21 MB, including PHP 8.4 WebAssembly and a disposable Drupal
 11.4.15 Umami site. The [worker](../examples/sandbox/worker.js) opens a fresh in-memory SQLite
-database for each page load. Refreshing resets the comparison and favourites.
+database for each page load. Refreshing resets the comparison, favourites, recipe edits and drafts.
+The audience selector switches between real Drupal accounts inside this
+public, disposable fixture. Anyone with the archive can read its database.
+Never place confidential data in it.
 No account, model key or local installation is required.
 
 The [same dinner picker](../examples/umami-codex/browser/picker.mjs) used in the MCP
@@ -23,7 +61,7 @@ The [host](../examples/sandbox/app.js) runs the unmodified browser renderer from
 [drupal/openui repository](https://git.drupalcode.org/project/openui/-/tree/1.0.x).
 Its `@Set` actions select the recipe and ingredient fields. The
 [worker transport](../examples/sandbox/transport.js) sends each selected composition to the
-[Drupal kernel](../examples/sandbox/sandbox.php) in this tab. The Umami reader account, OpenUI
+[Drupal kernel](../examples/sandbox/sandbox.php) in this tab. The Umami demo account, OpenUI
 content bindings, access checks, card view mode, Twig templates and Drupal
 behaviours are active. A sandboxed iframe displays the result.
 
@@ -79,7 +117,13 @@ python3 -m http.server 8922 --bind 127.0.0.1 --directory ../../../picker-public
 ```
 
 Open [the local sandbox](http://127.0.0.1:8922/). From a second terminal
-in `examples/sandbox`, run `npm run smoke -- http://127.0.0.1:8922/`.
+in `examples/sandbox`, run both checks.
+
+```sh
+npm run smoke -- http://127.0.0.1:8922/
+node studio-smoke.mjs http://127.0.0.1:8922/
+```
+
 Use Ctrl+C to stop the server. Choose a new output directory for each build.
 
 The [workflow](../.github/workflows/sandbox.yml) builds from a fresh demo

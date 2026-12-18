@@ -1,4 +1,5 @@
 import { build } from 'esbuild';
+import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 import { copyFile, mkdir, mkdtemp, readFile, readdir, rm, writeFile } from 'node:fs/promises';
 import { basename, join, resolve } from 'node:path';
@@ -19,6 +20,7 @@ for (const file of [
 ]) {
   await copyFile(file, join(out, basename(file)));
 }
+await copyFile('../../docs/buildathon/OpenUI-for-Drupal-Showcase.mp4', join(out, 'showcase.mp4'));
 // The trace captures preview request times. Use the actual gap between the
 // first card and the full pair, without slowing down the recorded answer.
 const recording = JSON.parse(await readFile('../../docs/buildathon/evidence/recording.json', 'utf8'));
@@ -43,7 +45,13 @@ const staging = await mkdtemp(join(tmpdir(), 'openui-umami-'));
 try {
   const site = join(staging, 'site');
   const archive = join(site, 'private', 'sandbox.zip');
-  execFileSync('bash', ['../umami-site/create.sh', site], { stdio: 'inherit' });
+  execFileSync('bash', ['../umami-site/create.sh', site], {
+    stdio: 'inherit', env: { ...process.env, OPENUI_BROWSER_SANDBOX: '1' },
+  });
+  execFileSync('php', [
+    'vendor/drush/drush/drush.php', '--root=' + site + '/web',
+    '--uri=http://127.0.0.1:8920', 'en', 'openui_views', 'openui_drafts', '-y',
+  ], { cwd: site, stdio: 'inherit' });
   execFileSync('php', [
     '-d', 'memory_limit=512M', 'vendor/drush/drush/drush.php', '--root=' + site + '/web',
     '--uri=http://127.0.0.1:8920', 'php:script', resolve('images.php'),
@@ -57,6 +65,23 @@ try {
   }
 } finally {
   await rm(staging, { recursive: true, force: true });
+}
+
+// Keep an older cached page from mixing with a different PHP/JS release.
+// Hash dependencies before their importers so any update reaches index.html.
+for (const [file, dependencies] of [
+  ['worker.js', ['php.bin', 'umami.bin', 'php_8_4.js']],
+  ['app.js', ['worker.js', 'renderer.js']],
+  ['index.html', ['picker.css', 'app.js', 'showcase.mp4']],
+]) {
+  const path = join(out, file);
+  let source = await readFile(path, 'utf8');
+  for (const asset of dependencies) {
+    const version = createHash('sha256').update(await readFile(join(out, asset))).digest('hex').slice(0, 12);
+    if (!source.includes('./' + asset)) throw new Error('Missing asset reference ' + asset);
+    source = source.replaceAll('./' + asset, './' + asset + '?v=' + version);
+  }
+  await writeFile(path, source);
 }
 
 const notices = await Promise.all([

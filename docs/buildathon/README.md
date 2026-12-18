@@ -2,7 +2,13 @@
 
 [Drupal.org project](https://www.drupal.org/project/openui) · [Run the checks](../../README.md#verify-the-demo) · [Open the browser sandbox](https://ronaldtebrake.github.io/drupal_mcp_apps/) · [Run the local MCP host](../../README.md#try-it-on-a-live-drupal-site)
 
-**From a component to a conversation · 1 minute 59.6 seconds**
+## One minute inside Drupal
+
+[Watch the showcase](OpenUI-for-Drupal-Showcase.mp4) · [Transcript and reproduction steps](Showcase.md) · [English captions](OpenUI-for-Drupal-Showcase.en.vtt)
+
+A recorded reply starts the comparison. Change one line, edit a Drupal recipe, switch languages and accounts, filter a View and review a collection before saving it. The [browser sandbox](../sandbox.md) runs its own disposable Drupal installation.
+
+## Original film · From a component to a conversation · 1 minute 59.6 seconds
 
 OpenUI brings Drupal’s native components into AI conversations, both on your website and beyond. With OpenUI, the same components can appear in your website’s chatbot and in AI clients that support MCP Apps.
 

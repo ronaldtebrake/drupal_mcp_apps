@@ -102,6 +102,13 @@ if ($operation === 'project') {
   foreach (['config', 'dist', 'patches', 'src', 'ui', 'composer.json', 'LICENSE.txt', 'THIRD_PARTY_NOTICES.md', 'README.md', 'modules/openui_content'] as $path) {
     copyPackage($openui . '/' . $path, $snapshot . '/' . $path);
   }
+  // Only the disposable browser application uses the Studio features.
+  // Keep the HTTP and MCP installers' minimal package snapshots intact.
+  if (getenv('OPENUI_BROWSER_SANDBOX') === '1') {
+    foreach (['openui_views', 'openui_drafts'] as $extension) {
+      copyPackage("$openui/modules/$extension", "$snapshot/modules/$extension");
+    }
+  }
   foreach (glob($openui . '/openui.*') as $path) {
     copyPackage($path, $snapshot . '/' . basename($path));
   }

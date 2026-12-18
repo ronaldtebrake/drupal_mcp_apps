@@ -9,19 +9,36 @@ Render streaming, interactive AI responses using Drupal’s existing Single Dire
 
 ## Quick start for judges
 
-[**Try the dinner picker in your browser**](https://ronaldtebrake.github.io/drupal_mcp_apps/). No installation, account or API key required.
+[**Try Drupal in your browser**](https://ronaldtebrake.github.io/drupal_mcp_apps/) · [**Watch the one-minute showcase**](https://raw.githubusercontent.com/ronaldtebrake/drupal_mcp_apps/main/docs/buildathon/OpenUI-for-Drupal-Showcase.mp4) · [Caption transcript](docs/buildathon/Showcase.md)
+
+Start with the recorded chat, then change the underlying Drupal content yourself. No installation, account or API key required.
+
+[![The OpenUI Studio renders a live pair of Drupal recipes beside the controls for editing the soup, switching readers and saving a draft.](docs/buildathon/OpenUI-for-Drupal-Showcase.jpg)](https://raw.githubusercontent.com/ronaldtebrake/drupal_mcp_apps/main/docs/buildathon/OpenUI-for-Drupal-Showcase.mp4)
 
 1. **Watch the reply stream.** The pasta appears first, followed by the soup. To inspect the incomplete OpenUI Lang program, choose **Pause on first card** during loading, then **Resume stream**.
 2. **Favourite both cards and choose Find a quicker main.** `@ToAssistant` sends the question to the replay. The recorded reply makes a [one-line edit](docs/buildathon/evidence/edit.openui). The pasta changes to garlic mushrooms on toast. The soup keeps its heart.
 3. **Choose Show ingredients, then Next recipe.** `@Set` brings back the pasta with its heart and ingredients. Keep browsing to compare five mains without another conversation turn.
 
-Open **Inspect OpenUI Lang** to see the recorded edit, the merged reply and the live picker state. **Replay from start** runs the same sequence again.
+Open **Inspect OpenUI Lang** for the source, preview request count, first-card timing, live picker state and DOM changes. **Replay from start** runs the same sequence again.
+
+### Change the answer without another model call
+
+| Try it | What to check |
+| --- | --- |
+| [Studio](https://ronaldtebrake.github.io/drupal_mcp_apps/#studio) | Choose **Find a quicker main**. Compact component calls reduce the first program from 406 to 170 UTF-8 bytes and the edit from 111 to 23. Expand the comparison to see the full program. |
+| **Edit in Drupal** | Rename the soup and save an English revision. The card updates. The OpenUI still says `soup = RecipeCard("4")`. |
+| **Español** and **Restricted** | Drupal serves the existing Spanish translation. A different demo account receives a permission denial and no preview HTML. |
+| **English** → **Save as draft** | Review the names, then explicitly create an unpublished Drupal collection. The receipt comes from reading the saved node and its ordered references. |
+| [Prep time](https://ronaldtebrake.github.io/drupal_mcp_apps/#views) | Set the preparation limit to 5 minutes. An OpenUI `Query` runs the approved Drupal View. Set it to 2 for an empty result. |
+| [Challenge Drupal](https://ronaldtebrake.github.io/drupal_mcp_apps/#challenge) | Request an unpublished recipe or hidden field, invent a component or prop, replay a stale edit or cancel an in-flight preview. Watch the valid cards stay mounted. |
+
+Reload the page to discard the local revisions, drafts and favourites.
 
 The [sandbox](docs/sandbox.md) runs Drupal 11 and SQLite in your tab via WebAssembly (about 21 MB on first load). It combines the recorded Drupal AI Chatbot replies with the MCP App’s picker controls. Drupal checks access and renders the cards live. No model or MCP server runs in the sandbox.
 
 **[Watch the two-minute demo (MP4, 24 MB)](https://raw.githubusercontent.com/ronaldtebrake/drupal_mcp_apps/main/docs/buildathon/OpenUI-for-Drupal-Buildathon.mp4)** for the original Drupal AI Chatbot and MCP App conversations · [17-second teaser](https://raw.githubusercontent.com/ronaldtebrake/drupal_mcp_apps/main/docs/buildathon/OpenUI-for-Drupal-Teaser.mp4) · [Transcript](docs/buildathon/Transcript.md) · [How the three operations work](docs/buildathon/README.md#the-three-operations) · [Verify the demo](#verify-the-demo)
 
-[![Demo verification](https://github.com/ronaldtebrake/drupal_mcp_apps/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/ronaldtebrake/drupal_mcp_apps/actions/workflows/verify.yml) · [Drupal CI for the pinned renderer](https://git.drupalcode.org/project/openui/-/pipelines/1101929) · [Run the replay locally](#run-the-replay-locally) · [Run the MCP host locally](#try-it-on-a-live-drupal-site)
+[![Demo verification](https://github.com/ronaldtebrake/drupal_mcp_apps/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/ronaldtebrake/drupal_mcp_apps/actions/workflows/verify.yml) · [Renderer pipelines](https://git.drupalcode.org/project/openui/-/pipelines) · [Coverage and limits](https://git.drupalcode.org/project/openui/-/blob/1.0.x/docs/coverage.md) · [Run the replay locally](#run-the-replay-locally) · [Run the MCP host locally](#try-it-on-a-live-drupal-site)
 
 [![The same Umami recipe cards in Drupal AI Chatbot and an MCP App. The chatbot offers a follow-up and the app offers browsing controls.](docs/buildathon/OpenUI-card-comparison.png)](https://raw.githubusercontent.com/ronaldtebrake/drupal_mcp_apps/main/docs/buildathon/OpenUI-for-Drupal-Buildathon.mp4)
 
@@ -43,7 +60,7 @@ In this excerpt (01:24–01:40.8), `@Set` changes the selected main and toggles 
 
 </details>
 
-## What to look for
+## Inside the original two-minute film
 
 [OpenUI Lang](https://www.openui.com/docs/openui-lang) describes the layout and interactions. Drupal checks access, loads the content and renders the site’s own Twig templates and field formatters.
 
@@ -72,21 +89,22 @@ locally. A passing badge means the following checks succeeded.
 | [`@Set` picker](examples/umami-codex/browser/picker.mjs) | Using sample recipes, the picker cycles through four mains and back, shows and hides matching ingredients and sends no chat message. |
 | [Recording files](docs/buildathon/SHA256SUMS) | The film, source recordings and supporting files match the published checksums. |
 
-The command-line replay runs without a Drupal server or model. The separate [sandbox workflow](https://github.com/ronaldtebrake/drupal_mcp_apps/actions/workflows/sandbox.yml) builds Drupal and [tests the sandbox in Chrome](examples/sandbox/smoke.mjs) before publishing. It compares the first four preview requests with the recording, then checks that browsing keeps the soup in place and restores the pasta’s heart and ingredients. To inspect the MCP exchange, [run the local host](#try-it-on-a-live-drupal-site).
+The command-line replay runs without a Drupal server or model. The separate [sandbox workflow](https://github.com/ronaldtebrake/drupal_mcp_apps/actions/workflows/sandbox.yml) builds Drupal and [tests the picker](examples/sandbox/smoke.mjs) and [Studio](examples/sandbox/studio-smoke.mjs) in Chrome before publishing. It compares the first four preview requests with the recording, then checks that browsing keeps the soup in place and restores the pasta’s heart and ingredients. To inspect the MCP exchange, [run the local host](#try-it-on-a-live-drupal-site).
 
 ### Run the replay locally
 
 Use **Git, Node.js 22+ and npm** in a new directory. Clone the demo
 (`drupal_mcp_apps`) and the renderer (`drupal_openui`) side by side.
-The commands below pin the renderer to a commit with the same bundle as
-the [recorded revision](https://git.drupalcode.org/project/openui/-/tree/00cedb603278e4078483b56a0f4c5031adf5a3d1).
+These commands pin the updated renderer used by the sandbox. The verifier
+checks the new bundle hash and compares its requests with the original
+[recorded revision](https://git.drupalcode.org/project/openui/-/tree/00cedb603278e4078483b56a0f4c5031adf5a3d1).
 After cloning, the check runs offline without installing dependencies or
 setting up a Drupal database, model or API key.
 
 ```sh
 git clone https://github.com/ronaldtebrake/drupal_mcp_apps.git
 git clone --branch 1.0.x --single-branch https://git.drupalcode.org/project/openui.git drupal_openui
-git -C drupal_openui checkout --detach a54bdb9ccfb226e2353e2b91dae490b4913e8069
+git -C drupal_openui checkout --detach 9e861a28e12d7d8943f11b6b7a840de2dbdc945b
 cd drupal_mcp_apps
 npm run verify
 ```
@@ -95,6 +113,15 @@ Look for **PASS @ToAssistant and incremental editing** and **PASS @Set fixture**
 [Read the verification script](docs/buildathon/evidence/verify.mjs) to inspect
 the assertions. The picker uses sample IDs because the MCP recording shows
 the tool result with its arguments collapsed.
+
+### Check OpenUI 1.0 coverage
+
+In `drupal_openui`, run `npm ci`, then `npm run conformance` for the
+59 program and validation cases and 12 interaction scenarios in the
+pinned upstream suite. These run against the language engine. Run
+`npm test` for the wider suite, including the five fixture adaptations
+that exercise Drupal-specific paths. The [coverage guide](https://git.drupalcode.org/project/openui/-/blob/1.0.x/docs/coverage.md)
+lists the supported Drupal components and actions.
 
 ## Try it on a live Drupal site
 

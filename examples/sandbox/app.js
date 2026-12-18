@@ -1,11 +1,26 @@
 import { createDrupalRenderer, createPreviewFrame } from './renderer.js';
 import { dinnerPicker } from '../umami-codex/browser/picker.mjs';
 import { createReplyStream } from './stream.js';
+import { matchRecipe, setupStudio } from './studio.js';
 import { connect } from './transport.js';
 
 const byId = id => document.getElementById(id);
 const frame = byId('preview');
-const preview = createPreviewFrame(frame);
+const bytes = source => new TextEncoder().encode(source).length;
+let started, previews, editing = false;
+const preview = createPreviewFrame(frame, {
+  onCommit({ type, retained, replaced, inserted }) {
+    const change = type === 'load' ? 'Frame loaded'
+      : [retained + ' kept', replaced + ' replaced', ...(inserted ? [inserted + ' added'] : [])].join(' · ');
+    if (editing && type === 'patch' && replaced) {
+      editing = false;
+      byId('patch-stats').textContent = change;
+    }
+    byId('dom').textContent = byId('patch-stats').textContent && byId('live-bytes').textContent.endsWith('edit')
+      ? 'Edit · ' + byId('patch-stats').textContent : change;
+    byId('latest-dom').textContent = change;
+  },
+});
 const dialog = byId('recipe');
 const next = byId('next');
 const toggle = byId('toggle');
@@ -83,7 +98,11 @@ async function start() {
   };
   byId('loading').hidden = byId('actions').hidden = false;
   showTurn(first.input, first);
-  const { recipes, transport, detail } = await connect(progress);
+  const connection = await connect(progress);
+  const { recipes, transport, detail } = connection;
+  // The recorded conversation identifies the soup before any local renames.
+  const recordedRecipes = structuredClone(recipes);
+  setupStudio(connection, { showRecipe, first, followUp, replay: play });
   const recipeFor = slot => recipes.find(recipe => recipe.entity_id === slot[0].props.entity_id);
   byId('edit').textContent = followUp.program;
   progress('Rendering the pasta…');
@@ -97,6 +116,7 @@ async function start() {
   }
   window.addEventListener('message', event => {
     if (!frame.contentWindow || event.source !== frame.contentWindow) return;
+    if (event.data?.type === 'openui:navigate' && byId('dinner-page').hidden) return;
     const { type, height, id } = event.data || {};
     if (type === 'openui:resize' && Number.isFinite(height) && height > 0) {
       frame.style.height = Math.min(8000, Math.ceil(height)) + 'px';
@@ -107,11 +127,7 @@ async function start() {
         || typeof id !== 'string' || !/^[a-f0-9]{64}$/.test(id) || !Object.hasOwn(navigation, id)) return;
     // The preview sends only a digest. Match its authorized destination to
     // a known catalog entry and display it locally, never follow a raw URL.
-    const target = navigation[id];
-    if (typeof target !== 'string' || !URL.canParse(target)) return;
-    const url = new URL(target);
-    if (!/^https?:$/.test(url.protocol) || url.username || url.password) return;
-    const recipe = recipes.find(item => new URL(item.url, url.origin).href === url.href);
+    const recipe = matchRecipe(navigation, recipes, id);
     if (recipe) void showRecipe(recipe, detail);
   });
 
@@ -144,6 +160,10 @@ async function start() {
     }
     byId('state').textContent = state.actions.map(action => action.variable + ' = ' + action.value).join('   ');
     byId('picker-program').textContent = state.program;
+    if (browsing || ingredients?.value) {
+      byId('live-bytes').textContent = bytes(state.program) + ' B picker';
+      byId('dom').textContent = byId('latest-dom').textContent;
+    }
     byId('picker-source').hidden = false;
     if (moveFocus) next.focus({ preventScroll: true });
   }
@@ -153,6 +173,9 @@ async function start() {
       stream.preview(snapshot.program);
       // The first validated composition is just the empty two-column layout.
       if (!snapshot.tree[0]?.slots.first?.length) return;
+    }
+    if (!byId('first-card').textContent) {
+      byId('first-card').textContent = 'First card ' + Math.round(performance.now() - started) + ' ms';
     }
     navigation = metadata.navigation;
     preview.render(html);
@@ -192,6 +215,12 @@ async function start() {
 
   function play() {
     renderer?.dispose();
+    stream?.stop();
+    started = performance.now();
+    previews = 0;
+    editing = false;
+    byId('metrics').hidden = false;
+    for (const id of ['first-card', 'dom', 'patch-stats']) byId(id).textContent = '';
     message = null;
     browsing = false;
     setReady(false);
@@ -204,13 +233,21 @@ async function start() {
     byId('source-title').textContent = 'Streaming reply';
     showPauseState();
     renderer = createDrupalRenderer({
-      transport, interactive: true, onState, onPreview,
+      transport: {
+        ...transport,
+        preview(args) {
+          byId('requests').textContent = (++previews) + (previews === 1 ? ' preview' : ' previews');
+          return transport.preview(args);
+        },
+      },
+      interactive: true, onState, onPreview,
       onToAssistant(label) {
         if (label !== followUp.input || message) throw new Error('No matching recorded turn.');
         message = label;
       },
     });
     stream = createReplyStream(first.program, CARD_INTERVAL_MS, (source, partial) => {
+      byId('live-bytes').textContent = bytes(source) + ' B received';
       byId('program').textContent = source;
       byId('line').textContent = source.split('\n').at(-1);
       if (!partial) {
@@ -229,6 +266,9 @@ async function start() {
     try {
       await renderer.triggerAction(0, snapshot.actions);
       if (!message) return;
+      editing = true;
+      byId('change').hidden = false;
+      byId('live-bytes').textContent = bytes(followUp.program) + ' B edit';
       await renderer.patch([followUp.program]);
       showTurn(message, followUp);
       byId('stream-note').hidden = true;
@@ -239,7 +279,7 @@ async function start() {
       // Preserve the recorded edit verbatim. Start the picker's @Set controls
       // on that same pair, reusing the iframe, Drupal session and asset cache.
       const firstMainId = snapshot.tree[0].slots.first[0].props.entity_id;
-      const picker = dinnerPicker(recipes, { firstMainId });
+      const picker = dinnerPicker(recordedRecipes, { firstMainId });
       if (!picker) throw new Error('The edited recipe is not available.');
       await renderer.update(picker.program);
     } catch {

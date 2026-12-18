@@ -5,7 +5,7 @@ https://github.com/ronaldtebrake/drupal_mcp_apps/tree/main/examples/sandbox
 
 Drupal renderer
 https://www.drupal.org/project/openui
-https://git.drupalcode.org/project/openui/-/tree/a54bdb9ccfb226e2353e2b91dae490b4913e8069
+https://git.drupalcode.org/project/openui/-/tree/9e861a28e12d7d8943f11b6b7a840de2dbdc945b
 
 Drupal 11.4.15, Umami and the bundled PHP packages are included as source
 in umami.bin (gzip-compressed ZIP). The site's user data and settings are
