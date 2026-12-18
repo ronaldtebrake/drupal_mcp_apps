@@ -66,7 +66,6 @@ try {
   const pause = page.locator('#pause');
   const lists = frame.locator('.field--name-field-ingredients');
 
-  // Both entry and replay start a new renderer session in the PHP worker.
   // Stop immediately on a visible failure instead of timing out on a card.
   const alert = page.locator('#error:visible');
   const waitForStage = async (control, timeout = 30000) => {
@@ -150,9 +149,18 @@ try {
 
   // One uninterrupted replay on a phone, including a fresh one-shot action.
   await page.setViewportSize({ width: 375, height: 800 });
+  // The cards stack before the iframe posts its new height. Replay sits
+  // below the iframe and can move between pointerdown and pointerup.
+  const preview = await (await page.locator('#preview').elementHandle()).contentFrame();
+  await preview.waitForFunction(() => {
+    const [main, soup] = document.querySelectorAll('.umami-card.node--type-recipe');
+    return soup.getBoundingClientRect().top >= main.getBoundingClientRect().bottom
+      && innerHeight === Math.ceil(document.querySelector('main').getBoundingClientRect().height);
+  });
   const offset = (await compositions()).length;
   await page.locator('#replay').click();
-  await waitForStage(ask, 90000);
+  assert.equal(await next.isVisible(), false, 'Replay should leave browsing immediately.');
+  await waitForStage(ask);
   assert(await ask.evaluate(button => {
     const rect = button.getBoundingClientRect();
     return rect.top >= 0 && rect.bottom <= innerHeight;
