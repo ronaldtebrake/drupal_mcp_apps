@@ -2,11 +2,13 @@
 
 [Drupal.org project](https://www.drupal.org/project/openui) · [Run the checks](../../README.md#verify-the-demo) · [Open the browser sandbox](https://ronaldtebrake.github.io/drupal_mcp_apps/) · [Run the local MCP host](../../README.md#try-it-on-a-live-drupal-site)
 
-## One minute inside Drupal
+## Living answers in Drupal
 
-[Watch the showcase](OpenUI-for-Drupal-Showcase.mp4) · [Transcript and reproduction steps](Showcase.md) · [English captions](OpenUI-for-Drupal-Showcase.en.vtt)
+[Watch the one-minute showcase](OpenUI-for-Drupal-Showcase.mp4) · [Watch the two-minute walkthrough](OpenUI-for-Drupal-Extended.mp4) · [Chapters, captions and recording notes](Showcase.md)
 
-A recorded reply starts the comparison. Change one line, edit a Drupal recipe, switch languages and accounts, filter a View and review a collection before saving it. The [browser sandbox](../sandbox.md) runs its own disposable Drupal installation.
+What happens when an editor corrects a recipe after someone has saved an AI answer? In both cuts, follow a menu from Drupal AI Chatbot and Codex to an unpublished collection. Watch an editor move a block in Drupal Canvas, then see four Drupal view modes and the effect of one correction on a filtered View.
+
+The longer cut includes the native Canvas handoff, the Layers menu, Manage display, Views configuration and Drupal’s translation and permission checks. The notes below cover the original film.
 
 ## Original film · From a component to a conversation · 1 minute 59.6 seconds
 

@@ -1,52 +1,64 @@
 WEBVTT
 
-00:00:00.113 --> 00:00:03.983
-Drupal renders the pasta before the reply finishes.
+00:00:00.190 --> 00:00:02.880
+What if an AI answer
+could stay up to date?
 
-00:00:04.163 --> 00:00:07.793
-Favourite the soup. Now ask for a quicker main.
+00:00:03.190 --> 00:00:06.912
+OpenUI streams real recipe
+cards into Drupal’s chatbot.
 
-00:00:07.973 --> 00:00:11.483
-One line changes the main. The soup keeps its heart.
+00:00:07.840 --> 00:00:11.755
+In Codex, the same Drupal
+cards run inside an MCP App.
 
-00:00:11.563 --> 00:00:13.853
-@Set brings the pasta back.
+00:00:12.840 --> 00:00:15.280
+Back in the chatbot,
+I ask for a quicker main.
 
-00:00:14.053 --> 00:00:17.433
-The compact OpenUI program takes 170 bytes.
+00:00:15.330 --> 00:00:17.200
+One line replaces the pasta.
 
-00:00:17.653 --> 00:00:20.313
-The compact edit takes 23 bytes.
+00:00:17.250 --> 00:00:18.750
+The soup stays put.
 
-00:00:20.483 --> 00:00:24.133
-Let’s rename the soup in Drupal.
+00:00:19.100 --> 00:00:22.155
+I review the recipes
+and save an unpublished menu.
 
-00:00:24.433 --> 00:00:28.533
-The title changes. The OpenUI stays the same.
+00:00:23.170 --> 00:00:27.150
+On a full Drupal site, I can open
+the same pair in Drupal Canvas.
 
-00:00:28.733 --> 00:00:32.433
-Drupal loads the Spanish translation.
+00:00:27.520 --> 00:00:30.570
+Each recipe is a block
+I can move or configure.
 
-00:00:32.633 --> 00:00:35.233
-This reader gets no preview.
+00:00:31.980 --> 00:00:36.180
+Back in the browser, four Drupal
+view modes use the same two recipes.
 
-00:00:35.483 --> 00:00:38.983
-Four recipes take ten minutes or less to prep.
+00:00:37.070 --> 00:00:39.270
+Drupal Views supplies the filters.
 
-00:00:39.133 --> 00:00:42.083
-Set a five-minute limit. OpenUI reruns the View.
+00:00:39.580 --> 00:00:43.040
+Set a five-minute prep limit,
+and four recipes become two.
 
-00:00:42.213 --> 00:00:44.933
-Two recipes qualify. No new AI call.
+00:00:43.700 --> 00:00:46.850
+The toast takes twelve minutes
+to prepare, instead of three.
 
-00:00:45.133 --> 00:00:48.333
-Back in Studio, save the pair as a collection.
+00:00:47.570 --> 00:00:50.980
+It stays on the saved menu,
+but drops out of the ten-minute View.
 
-00:00:48.433 --> 00:00:51.413
-Review the recipes before saving.
+00:00:51.580 --> 00:00:53.920
+Raise the limit to fifteen, and it’s back.
 
-00:00:51.613 --> 00:00:54.233
-Drupal saved an unpublished draft.
+00:00:54.300 --> 00:00:57.400
+That’s a living answer,
+without another AI call.
 
-00:00:54.383 --> 00:00:57.193
-Drupal, PHP and SQLite ran in this tab.
+00:00:57.950 --> 00:00:59.800
+OpenUI for Drupal.

@@ -9,11 +9,13 @@ Render streaming, interactive AI responses using Drupal’s existing Single Dire
 
 ## Quick start for judges
 
-[**Try Drupal in your browser**](https://ronaldtebrake.github.io/drupal_mcp_apps/) · [**Watch the one-minute showcase**](https://raw.githubusercontent.com/ronaldtebrake/drupal_mcp_apps/main/docs/buildathon/OpenUI-for-Drupal-Showcase.mp4) · [Caption transcript](docs/buildathon/Showcase.md)
+[**Try Drupal in your browser**](https://ronaldtebrake.github.io/drupal_mcp_apps/) · [**Watch the one-minute showcase**](https://raw.githubusercontent.com/ronaldtebrake/drupal_mcp_apps/main/docs/buildathon/OpenUI-for-Drupal-Showcase.mp4) · [**Watch the two-minute walkthrough**](https://raw.githubusercontent.com/ronaldtebrake/drupal_mcp_apps/main/docs/buildathon/OpenUI-for-Drupal-Extended.mp4) · [Chapters and captions](docs/buildathon/Showcase.md)
 
-Start with the recorded chat, then change the underlying Drupal content yourself. No installation, account or API key required.
+Watch Drupal AI Chatbot and Codex render the same recipe cards. Then see how a saved answer becomes an editable Drupal Canvas page. Try changing the prep time in the browser demo. The saved menu and a filtered View respond differently to the same edit.
 
-[![The OpenUI Studio renders a live pair of Drupal recipes beside the controls for editing the soup, switching readers and saving a draft.](docs/buildathon/OpenUI-for-Drupal-Showcase.jpg)](https://raw.githubusercontent.com/ronaldtebrake/drupal_mcp_apps/main/docs/buildathon/OpenUI-for-Drupal-Showcase.mp4)
+[![OpenUI streams native Umami recipe cards into Drupal AI Chatbot. Watch the one-minute showcase.](docs/buildathon/OpenUI-for-Drupal-Showcase.jpg)](https://raw.githubusercontent.com/ronaldtebrake/drupal_mcp_apps/main/docs/buildathon/OpenUI-for-Drupal-Showcase.mp4)
+
+The browser demo needs no installation, account or API key.
 
 1. **Watch the reply stream.** The pasta appears first, followed by the soup. To inspect the incomplete OpenUI Lang program, choose **Pause on first card** during loading, then **Resume stream**.
 2. **Favourite both cards and choose Find a quicker main.** `@ToAssistant` sends the question to the replay. The recorded reply makes a [one-line edit](docs/buildathon/evidence/edit.openui). The pasta changes to garlic mushrooms on toast. The soup keeps its heart.
@@ -40,7 +42,7 @@ The sandbox edits real unpublished Canvas pages through a small set of controls.
 
 [![Native Drupal Canvas showing two OpenUI blocks with Kitchen selected for the first recipe.](docs/buildathon/Canvas-editor.png)](docs/buildathon/Canvas-editor.png)
 
-**[Watch the two-minute demo (MP4, 24 MB)](https://raw.githubusercontent.com/ronaldtebrake/drupal_mcp_apps/main/docs/buildathon/OpenUI-for-Drupal-Buildathon.mp4)** for the original Drupal AI Chatbot and MCP App conversations · [17-second teaser](https://raw.githubusercontent.com/ronaldtebrake/drupal_mcp_apps/main/docs/buildathon/OpenUI-for-Drupal-Teaser.mp4) · [Transcript](docs/buildathon/Transcript.md) · [How the three operations work](docs/buildathon/README.md#the-three-operations) · [Verify the demo](#verify-the-demo)
+**[Watch the original film (MP4, 24 MB)](https://raw.githubusercontent.com/ronaldtebrake/drupal_mcp_apps/main/docs/buildathon/OpenUI-for-Drupal-Buildathon.mp4)** for the original Drupal AI Chatbot and MCP App conversations · [17-second teaser](https://raw.githubusercontent.com/ronaldtebrake/drupal_mcp_apps/main/docs/buildathon/OpenUI-for-Drupal-Teaser.mp4) · [Transcript](docs/buildathon/Transcript.md) · [How the three operations work](docs/buildathon/README.md#the-three-operations) · [Verify the demo](#verify-the-demo)
 
 [![Demo verification](https://github.com/ronaldtebrake/drupal_mcp_apps/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/ronaldtebrake/drupal_mcp_apps/actions/workflows/verify.yml) · [Renderer pipelines](https://git.drupalcode.org/project/openui/-/pipelines) · [Coverage and limits](https://git.drupalcode.org/project/openui/-/blob/1.0.x/docs/coverage.md) · [Run the replay locally](#run-the-replay-locally) · [Run the MCP host locally](#try-it-on-a-live-drupal-site)
 
