@@ -453,3 +453,55 @@ dialog .controls button { margin: 0; }
   #watch { padding-inline: .55rem; font-size: .8rem; }
   header nav:last-child a { display: none; }
 }
+
+#support { padding: .5rem 0; background: transparent; border: 0; font-size: .9375rem; }
+#support:hover { color: var(--accent); text-decoration: underline; text-underline-offset: .23em; }
+#coverage { width: min(94vw, 72rem); max-height: 92dvh; }
+#coverage form { display: flex; align-items: center; gap: .75rem; z-index: 1; padding-block: 1.4rem 1rem; }
+#coverage h2 { font-size: clamp(1.7rem, 3.4vw, 2.75rem); }
+.catalog-total { margin: 0; font-size: 1.1rem; text-wrap: pretty; }
+#catalog-summary { margin: .2rem 0 1.2rem; color: var(--muted); text-wrap: pretty; }
+#element-demo, #coverage .criteria { display: grid; gap: 1.6rem; }
+#element-demo { grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); align-items: start; }
+#element-demo > div:last-child { padding: 1rem; background: white; border-radius: 1rem; min-height: 12rem; }
+#element-demo :is(strong, label) { display: block; font-size: .94rem; font-weight: 700; margin: 0 0 .45rem; }
+#element-demo span, .limits, #element-reply { color: var(--muted); font-size: .9rem; font-weight: 500; }
+#element-reply { color: var(--ink); margin: .45rem 0; }
+#element-reply:empty { display: none; }
+#element-demo button { font-size: .9rem; min-height: 2.45rem; margin: 0; padding: .55rem 1rem; }
+#element-demo button:is([aria-pressed=true], #run-elements) { background: var(--ink); color: white; }
+#element-demo button:disabled { opacity: .65; cursor: progress; }
+#element-demo .example-tabs, .run-row { display: flex; gap: .75rem; align-items: center; flex-wrap: wrap; }
+.example-tabs { margin-bottom: .95rem; }
+#element-source, #element-signatures {
+  box-sizing: border-box; display: block; width: 100%; margin: 0 0 .8rem;
+  font: .9rem/1.55 ui-monospace, monospace; color: #fffcf3; background: var(--ink);
+  padding: 1rem; border: 0; border-radius: .8rem; resize: vertical; white-space: pre-wrap; overflow-wrap: anywhere;
+}
+#element-source:focus-visible { outline-offset: 2px; }
+#element-frame { background: white; width: 100%; border: 0; margin-bottom: .5rem; }
+#element-status { flex: 1; min-width: 10rem; }
+#element-details { margin: 1.1rem 0 .2rem; }
+#element-details summary { padding: .6rem 0; }
+#catalog-ids { overflow-wrap: anywhere; }
+#coverage .criteria { grid-template-columns: repeat(3,minmax(0,1fr)); border-block: 1px solid var(--rule); padding: 1.2rem 0; }
+.criteria h3 { margin: 0; }
+.criteria p { font-size: .96rem; color: var(--muted); margin: .65rem 0; }
+.criteria a, #coverage-dinner { color: var(--accent); font-size: .93rem; font-weight: 650; }
+#coverage-dinner { display: inline; padding: 0; margin: 0; min-height: auto; border: none; background: transparent; text-decoration: underline; text-underline-offset: .23em; }
+#coverage .limits { margin: .8rem 0 0; }
+@media (max-width: 53rem) {
+  #element-demo, #coverage .criteria { grid-template-columns: minmax(0,1fr); gap: 1.2rem; }
+  #coverage { padding-inline: 1rem; }
+  #coverage form { padding-block: .9rem; }
+  #coverage form button { padding: .5rem .85rem; }
+  #element-demo button { padding: .45rem .7rem; font-size: .84rem; }
+  #element-demo .example-tabs { gap: .45rem; }
+  #element-source { font-size: 1rem; }
+}
+@media (max-width: 31rem) {
+  #support { font-size: .82rem; }
+  header nav:last-child { gap: .9rem; }
+  .brand { font-size: 1.08rem; }
+}
+#element-details summary { max-width: 100%; }

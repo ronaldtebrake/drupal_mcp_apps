@@ -23,7 +23,7 @@
     </nav>
     <nav aria-label="Project links">
       <button id="watch" type="button" aria-haspopup="dialog">Watch 2 min</button>
-      <a rel="noopener noreferrer" target="_blank" href="https://github.com/ronaldtebrake/drupal_mcp_apps">GitHub</a>
+      <button id="support" type="button" aria-haspopup="dialog">Compatibility</button>
     </nav>
   </header>
 
@@ -71,7 +71,7 @@
       <div id="loading" role="status" hidden>
         <progress aria-label="Preparing Drupal"></progress>
         <strong id="stage">Getting Drupal ready…</strong>
-        <span>The first visit downloads about 22 MB. Your choices stay in this tab.</span>
+        <span>The first visit downloads about 24 MB. Your choices stay in this tab.</span>
       </div>
       <p id="error" role="alert" hidden>Drupal couldn’t show this selection.
         <a href="./">Reload the picker</a> or
@@ -242,11 +242,66 @@
   <footer>
     <span>Drupal 11 and SQLite run in this tab via WebAssembly. Use sample text only. No API key needed. Reload to reset.</span>
     <nav aria-label="About this demo">
+      <a rel="noopener noreferrer" target="_blank" href="https://github.com/ronaldtebrake/drupal_mcp_apps">GitHub</a>
       <a href="./showcase.mp4" target="_blank" rel="noopener">Watch 1 min</a>
       <a rel="noopener noreferrer" target="_blank" href="https://www.drupal.org/project/openui">Drupal.org</a>
       <a href="./credits.txt">Credits and source</a>
     </nav>
   </footer>
+
+  <dialog id="coverage" aria-labelledby="coverage-title">
+    <form method="dialog">
+      <h2 id="coverage-title">Renderer <em>coverage</em></h2>
+      <button autofocus>Close</button>
+    </form>
+    <p class="catalog-total"><strong>25 of 25 Drupal components rendered</strong> in the demo installation’s build checks.</p>
+    <p id="catalog-summary">Reading the two component libraries from Drupal…</p>
+    <div id="element-demo">
+      <div>
+        <div class="example-tabs" role="group" aria-label="OpenUI examples">
+          <button type="button" aria-pressed="true" data-example="card">Buildathon card</button>
+          <button type="button" aria-pressed="false" data-example="list">Numbered list</button>
+        </div>
+        <label for="element-source">OpenUI Lang <span>· Edit the sample and run it again</span></label>
+        <textarea id="element-source" rows="7" maxlength="1800" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"></textarea>
+        <div class="run-row">
+          <button type="button" id="run-elements" disabled>Stream in Drupal</button>
+          <span id="element-status" role="status">Preparing Drupal…</span>
+        </div>
+      </div>
+      <div>
+        <strong>Live Twig output</strong>
+        <iframe id="element-frame" title="Drupal component example" sandbox="allow-scripts" referrerpolicy="no-referrer" hidden></iframe>
+        <p id="element-reply" role="status"></p>
+        <span id="element-progress"></span>
+      </div>
+    </div>
+    <details id="element-details">
+      <summary>Available calls and Drupal component IDs</summary>
+      <pre id="element-signatures" tabindex="0"></pre>
+      <p>The build runs one native example for each installed Single Directory Component before the browser permissions are applied. That covers 9 Umami, 4 Navigation, 1 Canvas, 8 OpenUI Elements and 3 OpenUI Content components. The two browser libraries expose only the last 11 directly.</p>
+      <p id="catalog-ids"></p>
+      <p>Release checks cover all 11 recipes in English and Spanish. Across five view modes and six fields, that gives 110 entity renders and 132 field checks. Four of the nine Umami components also appear inside the recipe previews.</p>
+    </details>
+    <section class="criteria" aria-label="Renderer judging criteria">
+      <div>
+        <h3>Language coverage</h3>
+        <p>Try both examples for cards, text, lists and buttons. The card’s “188” is sample data. Its button reports a local choice. The dinner picker adds state, follow-ups and edits by name.</p>
+        <a href="https://git.drupalcode.org/project/openui/-/blob/1.0.x/docs/coverage.md" target="_blank" rel="noopener noreferrer">Language tests and limits ↗</a>
+      </div>
+      <div>
+        <h3>Streaming</h3>
+        <p>Watch each reference resolve as its line arrives. In Dinner picker, pause on the first card. Favourite the soup, ask for a quicker main and check which card Drupal kept.</p>
+        <button type="button" id="coverage-dinner">Open dinner picker →</button>
+      </div>
+      <div>
+        <h3>Native Drupal</h3>
+        <p>Review a recipe in two languages, try restricted access or edit a Canvas block. Five view modes and six field formatters use the same recipes. Views supplies three live filters.</p>
+        <a href="https://github.com/ronaldtebrake/drupal_mcp_apps/blob/main/docs/compatibility.md" target="_blank" rel="noopener noreferrer">Source and reproducible checks ↗</a>
+      </div>
+    </section>
+    <p class="limits">This demo replays recorded replies and runs Drupal locally. The examples accept plain text and numbered lists. General forms, arbitrary tools and mutations are outside this renderer’s scope.</p>
+  </dialog>
 
   <dialog id="film" aria-label="Two-minute walkthrough">
     <form method="dialog"><button autofocus>Close</button></form>

@@ -10,6 +10,10 @@ OpenUI for Drupal renders AI replies with native Drupal components. We connected
 
 The walkthrough shows the full Canvas editor and compares Drupal AI Chatbot with a Codex MCP App. Both use the same Drupal renderer. The notes below cover the original film.
 
+## Renderer compatibility
+
+[Run the buildathon card and numbered list](https://ronaldtebrake.github.io/drupal_mcp_apps/#compatibility) or [check the evidence for all three judging criteria](../compatibility.md). Each of the 25 installed Drupal components passed a sample render before the sandbox applied its two limited libraries. The card’s “188” is the buildathon’s example value.
+
 ## Original film · From a component to a conversation · 1 minute 59.6 seconds
 
 OpenUI brings Drupal’s native components into AI conversations, both on your website and beyond. With OpenUI, the same components can appear in your website’s chatbot and in AI clients that support MCP Apps.

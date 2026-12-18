@@ -28,7 +28,7 @@ export async function connect(onProgress) {
   const { recipes, ...session } = await request('start');
   let first = true;
   return {
-    request, recipes,
+    request, recipes, catalog: session.catalog,
     detail: id => request('detail', { id }),
     transport: {
       // A replay starts a fresh renderer without the previous asset cache.

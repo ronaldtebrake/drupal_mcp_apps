@@ -5,7 +5,7 @@ https://github.com/ronaldtebrake/drupal_mcp_apps/tree/main/examples/sandbox
 
 Drupal renderer
 https://www.drupal.org/project/openui
-https://git.drupalcode.org/project/openui/-/tree/e62afcb9f0b4f1cbc017905843704fde88e21291
+https://git.drupalcode.org/project/openui/-/tree/cdb3fd25ce302b0beb477df996aef85fcefb12ed
 
 Drupal 11.4.15, Umami and the bundled PHP packages are included as source
 in umami.bin (gzip-compressed ZIP). The site's user data and settings are
@@ -17,8 +17,10 @@ Drupal Canvas 1.14.2 (GPL-2.0-or-later) provides page and component storage.
 The browser demo omits the visual editor and uses the Canvas PHP API.
 https://www.drupal.org/project/canvas/releases/1.14.2
 
-Umami recipe photographs by Keith Jay, cropped and converted by Drupal.
-The adapted photos are licensed under Creative Commons BY-SA 4.0.
+Umami photographs from the Drupal demo_umami profile, cropped and converted
+by Drupal. See UMAMI-CREDITS.txt in umami.bin for the CC BY-SA 4.0 photos
+by Keith Jay, Cristina Chumillas (crema catalana) and Elliot Ward (chili
+sauce). The borscht photograph is included with Drupal core.
 https://creativecommons.org/licenses/by-sa/4.0/
 The tomato illustration was generated for the Umami demo with OpenAI.
 https://github.com/ronaldtebrake/drupal_mcp_apps/blob/main/modules/openui_umami/ui/ARTWORK.md

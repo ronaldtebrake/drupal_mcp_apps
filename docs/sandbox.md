@@ -6,6 +6,12 @@
 
 Choose **Watch 2 min** to play the captioned film in place. Close the player to continue where you left off. To follow the same menu, choose **Find a quicker main** and go directly to **Review these recipes**. Save the English pair as a draft. Edit the toast to 12 minutes, raise the View limit to **15 min**, then choose **Create Canvas page**. Select **Kitchen** for the toast and move the soup first.
 
+## Check compatibility
+
+Open [Compatibility](https://ronaldtebrake.github.io/drupal_mcp_apps/#compatibility) to stream the Renderer FAQ card and a numbered list. Edit the OpenUI source and select **Stream in Drupal**. These samples run in a separate, read-only library with eight native elements. The button returns a single local selection. Each run has its own preview session and cannot request recipe data. Closing the panel keeps the dinner picker’s existing session.
+
+Before building the browser archive, [the native check](../examples/sandbox/catalog-check.php) renders one example for each installed component as the limited demo reader. The build then restricts the default recipe library to three content components and the sample library to eight elements. See the [complete inventory and limitations](compatibility.md).
+
 ## Explore the dinner picker
 
 1. **Watch the first reply.** Drupal renders the pasta while the soup statement is still arriving. The stream finishes automatically. To look closer, click **Pause on first card** during loading. Open **Inspect OpenUI Lang** and check where the program stops, then click **Resume stream**.
@@ -66,7 +72,7 @@ The static demo has no model connection.
 ## What runs where
 
 GitHub Pages serves the static files. On the first visit a modern browser
-downloads about 22 MB, including PHP 8.4 WebAssembly and a disposable Drupal
+downloads about 24 MB, including PHP 8.4 WebAssembly and a disposable Drupal
 11.4.15 Umami site with Canvas 1.14.2. The [worker](../examples/sandbox/worker.js) opens a fresh in-memory SQLite
 database for each page load. Refreshing resets the comparison, favourites, recipe edits and drafts.
 The audience selector switches between real Drupal accounts inside this
@@ -165,12 +171,14 @@ python3 -m http.server 8922 --bind 127.0.0.1 --directory ../../../picker-public
 ```
 
 Open [the local sandbox](http://127.0.0.1:8922/). From a second terminal
-in `examples/sandbox`, run all three checks. For seeking in the film, use a static server with HTTP byte-range support. The basic Python server supports sequential playback.
+in `examples/sandbox`, run all five checks. For seeking in the film, use a static server with HTTP byte-range support. The basic Python server supports sequential playback.
 
 ```sh
 npm run smoke -- http://127.0.0.1:8922/
 node studio-smoke.mjs http://127.0.0.1:8922/
 node story-smoke.mjs http://127.0.0.1:8922/
+node coverage-smoke.mjs http://127.0.0.1:8922/
+node catalog-smoke.mjs http://127.0.0.1:8922/
 ```
 
 Use Ctrl+C to stop the server. Choose a new output directory for each build.
@@ -186,7 +194,9 @@ the initial static files, takes the browser offline and exercises the full
 menu and Canvas flow, including a phone viewport. It checks cookies, web
 storage, IndexedDB, Cache Storage and service worker registrations.
 
-The packager includes the six recipe photos and [prebuilt Drupal image styles](../examples/sandbox/images.php) because
+The [compatibility test](../examples/sandbox/coverage-smoke.mjs) edits and streams both samples, tests a local button and rejects unsupported calls. The [recipe inventory test](../examples/sandbox/catalog-smoke.mjs) exercises every recipe in both languages and rejects attempts to cross component libraries. Both tests take the browser offline after loading the static files.
+
+The packager includes all 11 recipe photos and [prebuilt Drupal image styles](../examples/sandbox/images.php) because
 the browser's GD build cannot reliably encode AVIF. The browser-specific
 [service provider](../examples/sandbox/settings.php) runs render contexts synchronously because
 this PHP build lacks native fiber switching.

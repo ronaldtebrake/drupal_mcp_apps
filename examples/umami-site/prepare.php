@@ -105,7 +105,7 @@ if ($operation === 'project') {
   // Keep the standard HTTP and MCP installers' minimal snapshots intact.
   $studio = ($argv[6] ?? '') === '1';
   if ($studio) {
-    foreach (['openui_views', 'openui_drafts', 'openui_canvas', 'openui_recipe_modes'] as $extension) {
+    foreach (['openui_views', 'openui_drafts', 'openui_canvas', 'openui_recipe_modes', 'openui_elements'] as $extension) {
       copyPackage("$openui/modules/$extension", "$snapshot/modules/$extension");
     }
   }

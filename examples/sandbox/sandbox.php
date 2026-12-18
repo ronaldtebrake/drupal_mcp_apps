@@ -38,6 +38,19 @@ if ($restricted && !in_array($call['method'], ['start', 'preview'], TRUE)) {
   throw new InvalidArgumentException('This reader can only request a preview.');
 }
 switch ($call['method']) {
+  case 'elements_start':
+    $boot = $composer->open('OpenUI elements', 'umami', '', 'elements')['ui'];
+    $result = ['session_id' => $boot['session_id'], 'catalog' => $boot['catalog']];
+    break;
+
+  case 'elements_preview':
+    $result = $composer->preview($call['session_id'], $call['composition'], ['openui_content/host'], 'elements')['ui'];
+    break;
+
+  case 'elements_asset':
+    $result = $composer->asset($call['session_id'], $call['asset_id'], $call['offset'], 'elements')['ui'];
+    break;
+
   case 'start':
     if ($restricted) {
       // Give this account its own session. The renderer must check its

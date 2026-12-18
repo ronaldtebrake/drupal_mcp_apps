@@ -9,6 +9,10 @@ Render streaming, interactive AI responses using Drupal’s existing Single Dire
 
 ## Quick start for judges
 
+[**Check renderer compatibility**](https://ronaldtebrake.github.io/drupal_mcp_apps/#compatibility) · [Results and test commands](docs/compatibility.md) · [Renderer source](https://git.drupalcode.org/project/openui/-/tree/1.0.x)
+
+**25 of 25 installed Drupal components** passed a sample render on the Umami demo site. Open **Compatibility** to edit the buildathon card and stream it through Drupal. Choose **Numbered list** to complete all eight OpenUI Elements. The two examples cover cards, text, lists and buttons. The dinner picker uses a separate library of three content components.
+
 [**Watch the two-minute walkthrough**](https://raw.githubusercontent.com/ronaldtebrake/drupal_mcp_apps/main/docs/buildathon/OpenUI-for-Drupal-Extended.mp4) · [**Try it in your browser**](https://ronaldtebrake.github.io/drupal_mcp_apps/) · [One-minute cut](https://raw.githubusercontent.com/ronaldtebrake/drupal_mcp_apps/main/docs/buildathon/OpenUI-for-Drupal-Showcase.mp4) · [Chapters and captions](docs/buildathon/Showcase.md)
 
 OpenUI for Drupal renders AI replies with your site’s own components. For the demo, we connected Drupal AI Chatbot to recipes on Umami, Drupal’s sample food magazine. Follow one answer from two Twig-rendered recipe cards to an editable page in Drupal Canvas.
@@ -37,7 +41,7 @@ Open **Inspect OpenUI Lang** for the source, preview request count, first-card t
 | **Create Canvas page** | Choose a view mode for one block and move it. Each Canvas revision stores the order and display choices. The original collection keeps its order. |
 | [Drupal Views](https://ronaldtebrake.github.io/drupal_mcp_apps/#views) | Choose 15 minutes, Easy and Main courses. OpenUI discovers the controls from Drupal and runs the approved View as you change them. |
 
-The [sandbox](docs/sandbox.md) runs Drupal 11, Canvas and SQLite in your tab via WebAssembly (about 22 MB on first load). It combines the recorded Drupal AI Chatbot replies with the MCP App’s picker controls. Drupal checks access and renders the cards live. Use sample data only. Reload to discard local changes. No model or MCP server runs in the sandbox. [What downloads and what stays in memory](docs/sandbox.md#privacy-and-the-public-bundle).
+The [sandbox](docs/sandbox.md) runs Drupal 11, Canvas and SQLite in your tab via WebAssembly (about 24 MB on first load). It combines the recorded Drupal AI Chatbot replies with the MCP App’s picker controls. Drupal checks access and renders the cards live. Use sample data only. Reload to discard local changes. No model or MCP server runs in the sandbox. [What downloads and what stays in memory](docs/sandbox.md#privacy-and-the-public-bundle).
 
 The sandbox edits real unpublished Canvas pages through a small set of controls. [Try the full visual editor locally](examples/umami-site/README.md#drupal-studio-and-canvas) to choose a different recipe by title, switch a single block to Kitchen or arrange the page in Layers.
 
@@ -111,7 +115,7 @@ setting up a Drupal database, model or API key.
 ```sh
 git clone https://github.com/ronaldtebrake/drupal_mcp_apps.git
 git clone --branch 1.0.x --single-branch https://git.drupalcode.org/project/openui.git drupal_openui
-git -C drupal_openui checkout --detach e62afcb9f0b4f1cbc017905843704fde88e21291
+git -C drupal_openui checkout --detach cdb3fd25ce302b0beb477df996aef85fcefb12ed
 cd drupal_mcp_apps
 npm run verify
 ```
@@ -126,7 +130,7 @@ the tool result with its arguments collapsed.
 In `drupal_openui`, run `npm ci`, then `npm run conformance` for the
 59 program and validation cases and 12 interaction scenarios in the
 pinned upstream suite. These run against the language engine. Run
-`npm test` for the wider suite, including the five fixture adaptations
+`npm test` for the wider suite, including the ten fixture adaptations
 that exercise Drupal-specific paths. The [coverage guide](https://git.drupalcode.org/project/openui/-/blob/1.0.x/docs/coverage.md)
 lists the supported Drupal components and actions.
 

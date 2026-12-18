@@ -88,7 +88,7 @@ try {
       if (!$file->isFile() || $file->isLink() || preg_match('~/(?:test|[Tt]ests|node_modules|default_content|fixtures|translations|[.][^/]+)(/|$)~', $key)) {
         continue;
       }
-      if ($path === 'web/sites/default/files' && !preg_match('~^web/sites/default/files/(?:styles/\w+/public/)?(?:watercress-soup|veggie-pasta-bake|pizza|thai-green-curry|mediterranean-quiche|mushrooms)-umami[.]jpg(?:[.]avif)?$~iD', $key)) {
+      if ($path === 'web/sites/default/files' && !preg_match('~^web/sites/default/files/(?:styles/\w+/public/)?(?:(?:watercress-soup|veggie-pasta-bake|pizza|thai-green-curry|mediterranean-quiche|mushrooms|victoria-sponge|crema-catalana|chili-sauce|borscht-with-pork-ribs)-umami|vegan-chocolate-nut-brownies)[.]jpg(?:[.]avif)?$~iD', $key)) {
         continue;
       }
       // Omit the editor, CLI tooling, screenshots, unused themes and test

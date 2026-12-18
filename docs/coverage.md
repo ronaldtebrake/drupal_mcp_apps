@@ -1,6 +1,6 @@
 # Timing the OpenUI stream
 
-See [language coverage](https://git.drupalcode.org/project/openui/-/blob/1.0.x/docs/coverage.md) for the renderer tests.
+See the [judge’s guide](compatibility.md) for native component counts and [language coverage](https://git.drupalcode.org/project/openui/-/blob/1.0.x/docs/coverage.md) for the renderer tests.
 
 ## Reproduce the checks
 

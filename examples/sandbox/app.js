@@ -2,8 +2,10 @@ import { createDrupalRenderer, createPreviewFrame } from './renderer.js';
 import { dinnerPicker } from '../umami-codex/browser/picker.mjs';
 import { createReplyStream } from './stream.js';
 import { matchRecipe, setupStudio } from './studio.js';
+import { setupCoverage } from './coverage.js';
 import { connect } from './transport.js';
 
+const coverage = setupCoverage();
 const byId = id => document.getElementById(id);
 const frame = byId('preview');
 const bytes = source => new TextEncoder().encode(source).length;
@@ -48,6 +50,7 @@ byId('watch').onclick = () => {
 film.onclose = () => movie.pause();
 
 function reportFailure() {
+  coverage.failed();
   byId('loading').hidden = true;
   byId('picker').setAttribute('aria-busy', 'false');
   byId('actions').hidden = incoming.hidden = replay.hidden = true;
@@ -114,6 +117,7 @@ async function start() {
   byId('loading').hidden = byId('actions').hidden = false;
   showTurn(first.input, first);
   const connection = await connect(progress);
+  coverage.ready(connection);
   const { recipes, transport, detail } = connection;
   // The recorded conversation identifies the soup before any local renames.
   const recordedRecipes = structuredClone(recipes);

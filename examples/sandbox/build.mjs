@@ -53,10 +53,14 @@ try {
   const site = join(staging, 'site');
   const archive = join(site, 'private', 'sandbox.zip');
   execFileSync('bash', ['../umami-site/create.sh', site, '--studio'], { stdio: 'inherit' });
-  execFileSync('php', [
+  const drush = [
     '-d', 'memory_limit=512M', 'vendor/drush/drush/drush.php', '--root=' + site + '/web',
-    '--uri=http://127.0.0.1:8920', 'php:script', resolve('images.php'),
-  ], { cwd: site, stdio: 'inherit' });
+    '--uri=http://127.0.0.1:8920',
+  ];
+  // Report discovery before images.php restricts the two browser libraries.
+  execFileSync('php', [...drush, 'openui:doctor', '--fail-on-warning'], { cwd: site, stdio: 'inherit' });
+  execFileSync('php', [...drush, 'php:script', resolve('catalog-check.php')], { cwd: site, stdio: 'inherit' });
+  execFileSync('php', [...drush, 'php:script', resolve('images.php')], { cwd: site, stdio: 'inherit' });
   execFileSync('php', ['pack.php', site, archive], { stdio: 'inherit' });
   const variant = (await readdir(php)).find(name => /^8_4_\d+$/.test(name));
   for (const [file, name] of [[archive, 'umami'], [join(php, variant, 'php_8_4.wasm'), 'php']]) {

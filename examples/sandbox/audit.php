@@ -72,7 +72,7 @@ function inspectMemberName(string $name): void {
     return;
   }
   $images = '~^web/sites/default/files/(?:styles/\w+/public/)?' .
-    '(?:watercress-soup|veggie-pasta-bake|pizza|thai-green-curry|mediterranean-quiche|mushrooms)-umami[.]jpg(?:[.]avif)?$~iD';
+    '(?:(?:watercress-soup|veggie-pasta-bake|pizza|thai-green-curry|mediterranean-quiche|mushrooms|victoria-sponge|crema-catalana|chili-sauce|borscht-with-pork-ribs)-umami|vegan-chocolate-nut-brownies)[.]jpg(?:[.]avif)?$~iD';
   if (preg_match($images, $name) === 1) {
     return;
   }

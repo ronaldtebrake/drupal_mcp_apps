@@ -30,7 +30,7 @@ jobs:
     timeout-minutes: 15
     env:
       DO_NOT_TRACK: '1'
-      RENDERER_SHA: e62afcb9f0b4f1cbc017905843704fde88e21291
+      RENDERER_SHA: cdb3fd25ce302b0beb477df996aef85fcefb12ed
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -70,6 +70,24 @@ jobs:
           npm run smoke -- http://127.0.0.1:8922/
           node studio-smoke.mjs http://127.0.0.1:8922/
           node story-smoke.mjs http://127.0.0.1:8922/
+          node coverage-smoke.mjs http://127.0.0.1:8922/
+          node catalog-smoke.mjs http://127.0.0.1:8922/
+          cat >> "$GITHUB_STEP_SUMMARY" <<'MARKDOWN'
+          ## Drupal renderer compatibility
+
+          | Verified during the build and offline in Chrome | Result |
+          | --- | --- |
+          | Drupal inventory | 25/25 installed components passed a native render with sample props and slots |
+          | OpenUI Elements | 8/8 native components, including all four recommended families |
+          | Streaming | Four successive Drupal previews of the buildathon card |
+          | Content | All three content components and four nested Umami templates |
+          | English and Spanish | 11 recipes × 5 view modes × 2 languages, 110 renders |
+          | Fields and photos | 132 field checks and 44 image decodes |
+          | Drupal Views | Prep time, difficulty and category with expected results |
+          | Editorial workflow | Draft review, live updates and editable Canvas blocks |
+
+          [Test details and limits](https://github.com/ronaldtebrake/drupal_mcp_apps/blob/main/docs/compatibility.md)
+          MARKDOWN
 
       - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:

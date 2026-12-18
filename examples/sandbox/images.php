@@ -13,6 +13,21 @@ $reader->grantPermission('use mcp apps composer')->save();
   'name' => 'limited_reader', 'status' => 1, 'roles' => ['restricted_reader'],
 ])->save();
 \Drupal::service('account_switcher')->switchTo(user_load_by_name('umami_demo'));
+// Bind the recipe demo and the standalone examples to disjoint libraries.
+// A component ID supplied by the browser can never extend either one.
+$elements = ['stack', 'card', 'card-header', 'stat', 'text-content', 'list-block', 'list-item', 'button'];
+\Drupal::configFactory()->getEditable('openui.settings')
+  ->set('default_library', 'recipes')
+  ->set('libraries', [
+    'recipes' => [
+      'label' => 'Umami recipes',
+      'components' => ['openui_content:columns', 'openui_content:entity', 'openui_content:field'],
+    ],
+    'elements' => [
+      'label' => 'OpenUI elements',
+      'components' => array_map(static fn(string $id) => 'openui_elements:' . $id, $elements),
+    ],
+  ])->save();
 $catalog = \Drupal::service('openui_umami.catalog')->catalog()['recipes'];
 $renderer = \Drupal::service('openui_umami.renderer');
 $session = $renderer->start()['session_id'];
@@ -22,14 +37,13 @@ foreach ([3 => ['Super easy vegetarian pasta bake', 25], 4 => ['Watercress soup'
     throw new RuntimeException('The recorded recipe or time does not match the readable catalog.');
   }
 }
+// Every advertised recipe must work even when its photo isn't in the film.
 foreach ($catalog as $recipe) {
-  if (preg_match('/pasta bake|watercress soup|quiche|pizza|green curry|garlic mushrooms/i', $recipe['title'])) {
-    foreach (['card', 'openui_guest'] as $display) {
-      $renderer->preview($session, [[
-        'component' => 'openui_content:entity',
-        'props' => ['entity_type' => 'node', 'entity_id' => $recipe['entity_id'], 'view_mode' => $display],
-        'slots' => [],
-      ]]);
-    }
+  foreach (['card', 'openui_guest'] as $display) {
+    $renderer->preview($session, [[
+      'component' => 'openui_content:entity',
+      'props' => ['entity_type' => 'node', 'entity_id' => $recipe['entity_id'], 'view_mode' => $display],
+      'slots' => [],
+    ]]);
   }
 }
