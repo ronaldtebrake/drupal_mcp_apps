@@ -44,7 +44,7 @@ try {
     const link = page.locator('a[href="#' + name + '"]');
     await link.scrollIntoViewIfNeeded();
     await link.click();
-    await page.waitForURL('**/#' + name);
+    await page.waitForURL(new URL('#' + name, target).href);
   };
   const click = selector => page.locator(selector + ':enabled').click();
   const source = () => page.locator('#work-source').textContent();
@@ -58,8 +58,12 @@ try {
     }
   };
 
-  await page.goto(target.href);
+  // Old bookmarks should open the Dinner picker.
+  await page.goto(new URL('#challenge', target).href);
   await page.locator('#ask').waitFor({ timeout: 90000 });
+  assert.equal(await page.locator('a[href$="#challenge"]').count(), 0);
+  assert.equal(await page.locator('a[href="#dinner"]').getAttribute('aria-current'), 'page');
+  assert.equal(await page.locator('#work').isVisible(), false);
   const downloaded = requests.length;
   await open('studio');
   await card(/pasta bake/i);
@@ -138,23 +142,25 @@ try {
     await image.evaluate(node => node.decode());
   }
 
-  await open('challenge');
-  await page.locator('[data-test="field"]:enabled').waitFor();
+  await open('studio');
+  await page.locator('[data-audience="en"][aria-pressed="true"]:enabled').waitFor();
+  await card(/garlic mushrooms/i);
   await card(soup);
-  const retained = await cards.first().elementHandle();
-  for (const test of ['field', 'unpublished', 'component', 'prop', 'stale', 'interrupt']) {
-    await click('[data-test="' + test + '"]');
-    await page.locator('#work-status[data-blocked="' + test + '"]').waitFor();
-    assert(await retained.evaluate(node => node.isConnected), 'Preview lost after ' + test);
-  }
+  assert.equal(await cards.count(), 2);
+  assert.equal(await source(), program);
   await fits();
   await open('dinner');
-  await page.frameLocator('#preview').getByText(soup).first().waitFor();
-  await page.locator('#ask').waitFor();
+  const dinner = page.frameLocator('#preview').locator('.umami-card.node--type-recipe');
+  await dinner.nth(1).filter({ hasText: soup }).waitFor();
+  await click('#ask');
+  await dinner.first().filter({ hasText: /garlic mushrooms/i }).waitFor();
+  await page.locator('#next').waitFor();
+  assert.match(await dinner.nth(1).filter({ hasText: soup }).innerText(), /medium/i);
+  await fits();
   assert.equal(requests.length, downloaded, 'All interactions should run entirely inside the browser.');
   assert(requests.every(url => url.startsWith(target.href)), 'Only the sandbox should receive requests.');
   assert.deepEqual(errors, []);
-  console.log('PASS Compact edit, live recipe, audiences, reviewed draft, reactive Views, six challenges and mobile layout.');
+  console.log('PASS Legacy bookmark, compact edit, live recipe, audiences, reviewed draft, reactive Views, return to Dinner and mobile layout.');
 }
 finally {
   await browser.close();

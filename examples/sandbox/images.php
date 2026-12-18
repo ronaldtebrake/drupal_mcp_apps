@@ -22,15 +22,6 @@ $reader->grantPermission('use mcp apps composer')->save();
 \Drupal\user\Entity\User::create([
   'name' => 'limited_reader', 'status' => 1, 'roles' => ['restricted_reader'],
 ])->save();
-$unpublished = \Drupal\node\Entity\Node::load(4)->createDuplicate();
-foreach ($unpublished->getTranslationLanguages(FALSE) as $language) {
-  $unpublished->removeTranslation($language->getId());
-}
-$unpublished->setTitle('Unpublished test recipe')->setUnpublished()->set('moderation_state', 'draft')->save();
-if ($unpublished->isPublished()) {
-  throw new RuntimeException('The unpublished fixture must stay private.');
-}
-\Drupal::state()->set('umami.unpublished', (string) $unpublished->id());
 \Drupal::service('account_switcher')->switchTo(user_load_by_name('umami_demo'));
 $catalog = \Drupal::service('openui_umami.catalog')->catalog()['recipes'];
 $renderer = \Drupal::service('openui_umami.renderer');

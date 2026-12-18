@@ -282,7 +282,7 @@ li::marker { color: var(--accent); font-weight: 650; }
   #actions button { padding-inline: .4rem; }
 }
 
-/* The same Drupal worker powers all four examples. */
+/* The same Drupal worker powers all three examples. */
 #sections { gap: clamp(.3rem, 1vw, 1rem); }
 #sections a {
   padding: .5rem .85rem;
@@ -325,7 +325,7 @@ button:disabled { opacity: .65; cursor: progress; }
 #toolbar, #live-source div { justify-content: space-between; }
 #toolbar, #work-status { margin-inline: .25rem; }
 #work-status { padding: .85rem 0; color: var(--muted); font-weight: 575; min-height: 3.25rem; }
-#work-status[data-blocked], #work-status[data-code=error] { color: var(--accent); }
+#work-status[data-code=error] { color: var(--accent); }
 #work-status[data-code=denied], #work-status[data-code=empty], #receipt {
   padding: 1.5rem;
   border-radius: 1rem;
@@ -343,8 +343,6 @@ button:disabled { opacity: .65; cursor: progress; }
 #live-source span, #live-source mark { color: #ffce96; background: none; }
 #expanded { margin-inline: .25rem; }
 #expanded summary { max-width: 100%; }
-#cases { align-items: start; flex-direction: column; }
-#cases [data-passed]::after { content: "✓"; color: var(--accent); }
 :is(#editor, #collection) { width: min(94vw, 33rem); padding-block: 1.5rem; }
 dialog label { display: block; font-weight: 650; margin-top: 1rem; }
 dialog input, dialog select {
@@ -366,12 +364,11 @@ dialog .controls button { margin: 0; }
   #work h1 br { display: none; }
   #work h1 br + em::before { content: " "; }
   #workspace { margin-top: 1rem; }
-  #cases { flex-direction: row; }
   .intro .controls { margin-top: 1rem; }
 }
 @media (max-width: 36rem) {
-  #sections { justify-content: space-between; gap: .15rem; flex-wrap: wrap; }
-  #sections a { font-size: clamp(.75rem, 3.5vw, .875rem); padding: .6rem .32rem; }
+  #sections { display: grid; grid-template-columns: auto 1fr 1fr; text-align: center; gap: .25rem; }
+  #sections a { font-size: .875rem; padding: .7rem .55rem; }
   header nav:last-child { gap: .7rem; }
   header nav:last-child a { font-size: .8rem; }
   #metrics { padding: 0; justify-content: center; }
@@ -379,9 +376,4 @@ dialog .controls button { margin: 0; }
   .controls button, #quick { font-size: .88rem; padding-inline: .76rem; }
   #work-status { font-size: .95rem; }
   #live-source { margin-inline: 0; font-size: .8rem; }
-  #cases button { font-size: .85rem; }
-}
-@media (max-width: 25rem) {
-  #sections { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); text-align: center; }
-  #sections a { font-size: .875rem; padding: .7rem .2rem; }
 }

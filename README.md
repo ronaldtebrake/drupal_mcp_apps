@@ -30,7 +30,6 @@ Open **Inspect OpenUI Lang** for the source, preview request count, first-card t
 | **Español** and **Restricted** | Drupal serves the existing Spanish translation. A different demo account receives a permission denial and no preview HTML. |
 | **English** → **Save as draft** | Review the names, then explicitly create an unpublished Drupal collection. The receipt comes from reading the saved node and its ordered references. |
 | [Prep time](https://ronaldtebrake.github.io/drupal_mcp_apps/#views) | Set the preparation limit to 5 minutes. An OpenUI `Query` runs the approved Drupal View. Set it to 2 for an empty result. |
-| [Challenge Drupal](https://ronaldtebrake.github.io/drupal_mcp_apps/#challenge) | Request an unpublished recipe or hidden field, invent a component or prop, replay a stale edit or cancel an in-flight preview. Watch the valid cards stay mounted. |
 
 Reload the page to discard the local revisions, drafts and favourites.
 

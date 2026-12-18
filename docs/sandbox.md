@@ -31,11 +31,6 @@
   The source shows the starting value, and the header shows the current
   store value. The filter counts preparation time only. It can return up to
   six readable recipe IDs. The renderer rechecks each selected card.
-- [Challenge Drupal](https://ronaldtebrake.github.io/drupal_mcp_apps/#challenge)
-  sends real requests for an inaccessible draft, an unexposed field, an
-  unknown component, an unexpected prop and a stale edit. Each check requires
-  a specific Drupal rejection. The last test starts a partial preview and
-  cancels the renderer before Drupal responds.
 
 The live counters start when replay begins after Drupal boots. First-card
 time ends when the renderer delivers the first populated HTML with its

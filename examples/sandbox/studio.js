@@ -33,7 +33,6 @@ export function setupStudio({ request, recipes }, { showRecipe, first, followUp,
   }
   function report(message, code = '') {
     status.dataset.code = code;
-    delete status.dataset.blocked;
     status.textContent = message;
   }
   function failure(error) {
@@ -181,7 +180,6 @@ export function setupStudio({ request, recipes }, { showRecipe, first, followUp,
     report('Asking Drupal…');
     el('edit-guide').hidden = el('toolbar').hidden = section !== 'studio';
     el('view-guide').hidden = section !== 'views';
-    el('test-guide').hidden = section !== 'challenge';
     el('expanded').hidden = section === 'views';
     el('revise').hidden = el('draft').hidden = language !== 'en';
     for (const button of all('[data-audience]')) button.setAttribute('aria-pressed', button.dataset.audience === language);
@@ -199,8 +197,7 @@ export function setupStudio({ request, recipes }, { showRecipe, first, followUp,
     }
     if (compact && section !== 'views') showSource();
     else el('work-source').textContent = el('work-label').textContent = el('canonical').textContent = '';
-    run(() => load(current, message || (section === 'challenge' ? 'Two approved cards. Choose a test.'
-      : language === 'es' ? 'Spanish translation · Same OpenUI program'
+    run(() => load(current, message || (language === 'es' ? 'Spanish translation · Same OpenUI program'
         : 'Two recipe IDs · Drupal supplies every title, image and link')));
   }
 
@@ -315,51 +312,9 @@ export function setupStudio({ request, recipes }, { showRecipe, first, followUp,
     });
   };
 
-  // Cancel a real in-flight preview before Drupal responds. A late commit
-  // would replace the visible cards, so fail the test if one is observed.
-  async function interrupt() {
-    const boot = await request('start');
-    let pending, committed = false;
-    const instance = createDrupalRenderer({
-      compact, interactive: true,
-      transport: {
-        start: async () => boot,
-        preview(args) { return pending = request('preview', args); },
-        asset: args => request('asset', args),
-      },
-      onPreview() { committed = true; },
-    });
-    try {
-      await instance.update(lines.slice(0, 4).join('\n'), { streaming: true });
-      if (!pending) throw new Error('No partial preview to interrupt.');
-      instance.cancel();
-      const response = await pending;
-      if (committed || !response.html) throw new Error('Cancellation could not be verified.');
-      return { blocked: 'interrupt', reason: 'Stream cancelled. The late Drupal response was discarded.' };
-    } finally {
-      instance.dispose();
-    }
-  }
-
-  for (const button of all('[data-test]')) button.onclick = () => {
-    if (!ready) return;
-    const test = button.dataset.test, current = generation;
-    busy(true);
-    report('Checking the request…');
-    run(async () => {
-      const result = test === 'interrupt' ? await interrupt() : await request('challenge', { test, session_id: session.session_id });
-      if (current !== generation) return;
-      if (result.blocked !== test) throw new Error('Unexpected challenge result.');
-      report((test === 'interrupt' ? '' : 'Blocked. ') + result.reason);
-      status.dataset.blocked = test;
-      button.dataset.passed = '';
-      busy(false);
-    });
-  };
-
   function route() {
     const name = location.hash.slice(1);
-    select(['studio', 'views', 'challenge'].includes(name) ? name : 'dinner');
+    select(['studio', 'views'].includes(name) ? name : 'dinner');
   }
   window.addEventListener('hashchange', () => {
     window.scrollTo(0, 0);

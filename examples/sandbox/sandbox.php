@@ -133,67 +133,6 @@ switch ($call['method']) {
     ];
     break;
 
-  case 'challenge':
-    // Each challenge must fail for the expected reason. Unrelated errors
-    // terminate the request instead of being reported as a successful block.
-    $test = $call['test'];
-    $props = ['entity_type' => 'node', 'view_mode' => 'card', 'entity_id' => '4'];
-    $card = ['component' => 'openui_content:entity', 'props' => $props, 'slots' => []];
-    if ($test === 'unpublished') {
-      $id = \Drupal::state()->get('umami.unpublished');
-      $node = Node::load($id);
-      if (!$node || $node->isPublished() || $node->access('view')) {
-        throw new LogicException('The test needs an inaccessible draft.');
-      }
-      $card['props']['entity_id'] = $id;
-      $reason = 'That content is not accessible.';
-    }
-    elseif ($test === 'field') {
-      $card['component'] = 'openui_content:field';
-      $card['props']['field_name'] = 'field_recipe_instruction';
-      $card['props']['view_mode'] = 'full';
-      $reason = 'That bundle, view mode or field is not configured.';
-    }
-    elseif ($test === 'component') {
-      $card['component'] = 'openui_content:entitiy';
-    }
-    elseif ($test === 'prop') {
-      $card['props']['unexpected'] = 'demo';
-    }
-    elseif ($test === 'stale') {
-      $program = 'root = Page([item])' . "\n" . 'item = DrupalComponent("openui_content:entity", ' . json_encode($props) . ', {})';
-      $id = $composer->open('Edit test', 'umami', $program, editable: TRUE)['ui']['session_id'];
-      $patch = 'item = DrupalComponent("openui_content:entity", {"entity_type":"node","entity_id":"3","view_mode":"card"}, {})';
-      $composer->queueEdit($id, 0, $patch);
-      $pending = $composer->changes($id, 0)['ui']['pending'];
-      $composer->changes($id, 0, 'accept', $pending['token']);
-    }
-    else {
-      throw new InvalidArgumentException('Unknown challenge.');
-    }
-    try {
-      if ($test === 'stale') {
-        $composer->queueEdit($id, 0, $patch);
-      }
-      else {
-        $composer->preview($call['session_id'], [$card]);
-      }
-      throw new LogicException('The challenge unexpectedly succeeded.');
-    }
-    catch (InvalidArgumentException $exception) {
-      $expected = match ($test) {
-        'component' => $exception instanceof \Drupal\openui\CompositionException && $exception->issue['code'] === 'unknown_component' && $exception->issue['path'] === '/0/component',
-        'prop' => $exception instanceof \Drupal\openui\CompositionException && $exception->issue['code'] === 'unknown_prop' && $exception->issue['path'] === '/0/props',
-        'stale' => str_contains($exception->getMessage(), 'current edit_revision is 1'),
-        default => $exception->getMessage() === $reason,
-      };
-      if (!$expected) {
-        throw $exception;
-      }
-      $result = ['blocked' => $test, 'reason' => $test === 'component' ? $exception->issue['hint'] : $exception->getMessage()];
-    }
-    break;
-
   default:
     throw new InvalidArgumentException('Unknown sandbox request.');
 }
