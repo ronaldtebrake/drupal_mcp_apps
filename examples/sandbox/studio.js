@@ -1,3 +1,4 @@
+import { setupPlanner } from './live.js';
 import { canvasAliases, canvasProgram } from './canvas.js';
 import { displayMenu, membership, menuProgram, printSheets } from './menu.js';
 import { createCompactLibrary, createDrupalRenderer, createPreviewFrame, createViewQuery } from './renderer.js';
@@ -27,6 +28,13 @@ export function setupStudio({ request, recipes }, { showRecipe, first, followUp,
   let section, audience, session, preview, renderer, view, navigation, compact, state;
   let menuLimit = 10, menuDishes, menuSchema;
   let generation = 0, changed = false, token, ready = false;
+  const planner = setupPlanner(request, (record, minutes) => {
+    draft = record;
+    menuLimit = minutes;
+    page = null;
+    display = 'guest';
+    location.hash = 'menu';
+  });
   function busy(value) {
     ready = !value;
     el('view-filters').disabled = value && !view;
@@ -226,6 +234,7 @@ export function setupStudio({ request, recipes }, { showRecipe, first, followUp,
     audience = language;
     programLines = lines;
     const dinner = section === 'dinner';
+    const live = section === 'live';
     const menu = section === 'menu';
     const studio = section === 'studio';
     const views = section === 'views';
@@ -236,7 +245,10 @@ export function setupStudio({ request, recipes }, { showRecipe, first, followUp,
       else link.removeAttribute('aria-current');
     }
     el('dinner-page').hidden = !dinner;
-    el('work').hidden = dinner;
+    el('work').hidden = dinner || live;
+    el('planner').hidden = !live;
+    if (live) return void planner.start();
+    planner.stop();
     if (dinner) {
       if (changed) replay();
       changed = false;
@@ -451,7 +463,7 @@ export function setupStudio({ request, recipes }, { showRecipe, first, followUp,
     const name = location.hash.slice(1);
     if (section === 'dinner' && (name === 'studio' || name === 'menu')) useSelection();
     if (name === 'canvas' && !page) return select('studio');
-    select(['studio', 'views', 'menu', 'canvas'].includes(name) ? name : 'dinner');
+    select(['studio', 'views', 'menu', 'canvas', 'live'].includes(name) ? name : 'dinner');
   }
   window.addEventListener('hashchange', () => {
     window.scrollTo(0, 0);

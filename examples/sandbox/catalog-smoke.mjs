@@ -157,6 +157,9 @@ try {
     // a broader component catalog or another preview session.
     const demo = await request('start');
     const elements = await request('elements_start');
+    const live = await request('live_start');
+    const available = boot => Object.values(boot.catalog).filter(component => component.supported).length;
+    check(available(live) === 16 && available(elements) === 8, 'Unexpected OpenUI libraries.');
     const text = { component: 'openui_elements:text-content', props: { text: 'Example' }, slots: {} };
     const recipe = { component: 'openui_content:entity',
       props: { entity_type: 'node', entity_id: '3', view_mode: 'card' }, slots: {} };
@@ -169,6 +172,13 @@ try {
       throw new Error('A cross-library or restricted request unexpectedly succeeded.');
     }
     await denied('elements_start', { audience: 'limited' });
+    await denied('live_start', { audience: 'limited' });
+    await denied('live_preview', { session_id: live.session_id, composition: [recipe] });
+    await denied('live_preview', { session_id: elements.session_id, composition: [text] });
+    await denied('elements_preview', { session_id: live.session_id, composition: [text] });
+    await denied('elements_preview', { session_id: elements.session_id, composition: [
+      { component: 'openui_elements:input', props: { name: 'title' }, slots: {} },
+    ] });
     await denied('elements_preview', { session_id: elements.session_id, composition: [recipe] });
     await denied('elements_preview', { session_id: demo.session_id, composition: [text] });
     await denied('preview', { session_id: demo.session_id, composition: [text] });

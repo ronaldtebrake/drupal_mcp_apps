@@ -6,11 +6,21 @@
 
 Choose **Watch 2 min** to play the captioned film in place. Close the player to continue where you left off. To follow the same menu, choose **Find a quicker main** and go directly to **Review these recipes**. Save the English pair as a draft. Edit the toast to 12 minutes, raise the View limit to **15 min**, then choose **Create Canvas page**. Select **Kitchen** for the toast and move the soup first.
 
+## Try the live form
+
+[Meal planner](https://ronaldtebrake.github.io/drupal_mcp_apps/#live) streams a fixed [OpenUI program](../examples/sandbox/planner.js). It uses the same browser installation as the dinner picker. The planner reads the latest recipe titles and preparation times, including revisions made through **Review**.
+
+1. Choose **Next pair**. Local OpenUI state changes the two suggested dishes. The View count stays the same.
+2. Select **Up to 5 minutes**. The approved `quick_recipes` View runs again. In a fresh tab, four matches become two. Use the arrow keys to switch from chart to table.
+3. Clear the name and select **Review two dishes**. Check the validation message. Type a sample name, review again and confirm **Create local draft** to see the view modes and Canvas option.
+
+The [host](../examples/sandbox/live.js) runs the approved query and requests a review. Drupal rechecks the recipe references. The single-use confirmation stays in host memory and expires if the review changes. No field value goes to a model or external endpoint.
+
 ## Check compatibility
 
 Open [Compatibility](https://ronaldtebrake.github.io/drupal_mcp_apps/#compatibility) to stream the Renderer FAQ card and a numbered list. Edit the OpenUI source and select **Stream in Drupal**. These samples run in a separate, read-only library with eight native elements. The button returns a single local selection. Each run has its own preview session and cannot request recipe data. Closing the panel keeps the dinner picker’s existing session.
 
-Before building the browser archive, [the native check](../examples/sandbox/catalog-check.php) renders one example for each installed component as the limited demo reader. The build then restricts the default recipe library to three content components and the sample library to eight elements. See the [complete inventory and limitations](compatibility.md).
+Before building the browser archive, [the native check](../examples/sandbox/catalog-check.php) renders one example for each installed component as the limited demo reader. The build then restricts the default recipe library to three content components, the editable examples to eight elements and Meal planner to 16 elements. See the [complete inventory and limitations](compatibility.md).
 
 ## Explore the dinner picker
 
@@ -171,13 +181,14 @@ python3 -m http.server 8922 --bind 127.0.0.1 --directory ../../../picker-public
 ```
 
 Open [the local sandbox](http://127.0.0.1:8922/). From a second terminal
-in `examples/sandbox`, run all five checks. For seeking in the film, use a static server with HTTP byte-range support. The basic Python server supports sequential playback.
+in `examples/sandbox`, run all six checks. For seeking in the film, use a static server with HTTP byte-range support. The basic Python server supports sequential playback.
 
 ```sh
 npm run smoke -- http://127.0.0.1:8922/
 node studio-smoke.mjs http://127.0.0.1:8922/
 node story-smoke.mjs http://127.0.0.1:8922/
 node coverage-smoke.mjs http://127.0.0.1:8922/
+node live-smoke.mjs http://127.0.0.1:8922/
 node catalog-smoke.mjs http://127.0.0.1:8922/
 ```
 
@@ -194,7 +205,7 @@ the initial static files, takes the browser offline and exercises the full
 menu and Canvas flow, including a phone viewport. It checks cookies, web
 storage, IndexedDB, Cache Storage and service worker registrations.
 
-The [compatibility test](../examples/sandbox/coverage-smoke.mjs) edits and streams both samples, tests a local button and rejects unsupported calls. The [recipe inventory test](../examples/sandbox/catalog-smoke.mjs) exercises every recipe in both languages and rejects attempts to cross component libraries. Both tests take the browser offline after loading the static files.
+The [planner test](../examples/sandbox/live-smoke.mjs) verifies the form, local state, validation, View, table, chart, confirmed draft and Canvas handoff. The [compatibility test](../examples/sandbox/coverage-smoke.mjs) edits and streams both samples, tests a local button and rejects unsupported calls. The [recipe inventory test](../examples/sandbox/catalog-smoke.mjs) exercises every recipe in both languages and rejects attempts to cross component libraries. All three tests take the browser offline after loading the static files.
 
 The packager includes all 11 recipe photos and [prebuilt Drupal image styles](../examples/sandbox/images.php) because
 the browser's GD build cannot reliably encode AVIF. The browser-specific

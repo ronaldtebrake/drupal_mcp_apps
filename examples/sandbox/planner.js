@@ -1,0 +1,27 @@
+// Fixed showcase program. The editable compatibility examples have neither
+// tool access nor a draft callback. Keep Drupal session data out of OpenUI.
+export const planner = [
+  'root = Stack([editor, results])',
+  'editor = Card([heading, form])',
+  'heading = TextContent("Choose your recipes", "large-heavy")',
+  '$title = "Friday supper"',
+  '$limit = "10"',
+  '$offset = 0',
+  'form = Form("Menu", actions, [name, time, pair])',
+  'name = FormControl("Menu name", Input("title", "Name your menu", "text", {required: true, maxLength: 80}, $title))',
+  'time = FormControl("Preparation time", Select("minutes", choices, "Choose a limit", {required: true}, $limit))',
+  'choices = [SelectItem("5", "Up to 5 minutes"), SelectItem("10", "Up to 10 minutes"), SelectItem("15", "Up to 15 minutes"), SelectItem("40", "Up to 40 minutes")]',
+  'actions = Buttons([review, count > 2 ? next : null, reset])',
+  'review = Button("Review two dishes", @Run(check))',
+  'next = Button("Next pair", @Set($offset, $offset + 1), "secondary")',
+  'reset = Button("Reset", Action([@Reset($title), @Reset($limit), @Reset($offset)]), "tertiary")',
+  'recipes = Query("quick_recipes", {minutes: $limit}, {ids: [], titles: [], times: []})',
+  'count = @Count(recipes.ids)',
+  'a = $offset % count',
+  'b = (a + 1) % count',
+  'pair = TextContent(count > 1 ? recipes.titles[a] + " + " + recipes.titles[b] : "Choose a limit with at least two matches.", "small-heavy")',
+  'check = Mutation("review_menu", {title: $title, ids: [recipes.ids[a], recipes.ids[b]]})',
+  'results = Tabs([TabItem("chart", "Prep time", chart), TabItem("table", "Recipes", table)])',
+  'chart = BarChart(recipes.titles, [Series("Minutes", recipes.times)], "grouped", "Recipe", "Preparation", 100)',
+  'table = Table([Col("Recipe", recipes.titles), Col("Minutes", recipes.times, "number")])',
+];

@@ -505,3 +505,23 @@ dialog .controls button { margin: 0; }
   .brand { font-size: 1.08rem; }
 }
 #element-details summary { max-width: 100%; }
+
+#planner { grid-template-columns: minmax(0, .85fr) minmax(0, 1.5fr); }
+#planner .intro { min-width: 0; grid-row: 1; }
+#planner h1 { font-size: clamp(2.5rem, 4.4vw, 3.9rem); }
+#planner #planner-status { color: var(--ink); font-size: 1rem; font-weight: 680; margin-bottom: .85rem; }
+#planner summary { max-width: 100%; }
+#planner-source { max-height: 18rem; white-space: pre-wrap; overflow-wrap: anywhere; }
+#planner-output { min-width: 0; grid-column: 2; grid-row: 1 / 3; }
+#planner-review { grid-column: 1; grid-row: 2; margin-top: 1.5rem; border-radius: 1rem; background: var(--paper); padding: 1.25rem; overflow-wrap: anywhere; }
+#planner-review h2 { font-size: 1.55rem; }
+#planner-items { padding-left: 1.35rem; }
+.planner-link a { font-weight: 730; margin-right: .4rem; color: var(--accent); }
+@media (max-width: 59rem) {
+  #planner { grid-template-columns: 1fr; gap: 1.25rem; }
+  #planner .intro p { max-width: 100%; }
+  /* Revoking a review must not move the opaque frame under the pointer. */
+  #planner #planner-status { min-height: 3em; }
+  #planner-output { grid-column: 1; grid-row: 2; }
+  #planner-review { grid-row: 3; margin-top: 0; }
+}

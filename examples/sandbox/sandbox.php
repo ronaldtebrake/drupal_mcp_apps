@@ -51,6 +51,19 @@ switch ($call['method']) {
     $result = $composer->asset($call['session_id'], $call['asset_id'], $call['offset'], 'elements')['ui'];
     break;
 
+  case 'live_start':
+    $boot = $composer->open('Live OpenUI elements', 'umami', '', 'live')['ui'];
+    $result = ['session_id' => $boot['session_id'], 'catalog' => $boot['catalog']];
+    break;
+
+  case 'live_preview':
+    $result = $composer->preview($call['session_id'], $call['composition'], ['openui_content/host'], 'live')['ui'];
+    break;
+
+  case 'live_asset':
+    $result = $composer->asset($call['session_id'], $call['asset_id'], $call['offset'], 'live')['ui'];
+    break;
+
   case 'start':
     if ($restricted) {
       // Give this account its own session. The renderer must check its

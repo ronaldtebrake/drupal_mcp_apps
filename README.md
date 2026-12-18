@@ -9,9 +9,11 @@ Render streaming, interactive AI responses using Drupal’s existing Single Dire
 
 ## Quick start for judges
 
-[**Check renderer compatibility**](https://ronaldtebrake.github.io/drupal_mcp_apps/#compatibility) · [Results and test commands](docs/compatibility.md) · [Renderer source](https://git.drupalcode.org/project/openui/-/tree/1.0.x)
+[**Try Meal planner**](https://ronaldtebrake.github.io/drupal_mcp_apps/#live) · [**Edit the buildathon examples**](https://ronaldtebrake.github.io/drupal_mcp_apps/#compatibility) · [Evidence by scoring criterion](docs/compatibility.md) · [Renderer source](https://git.drupalcode.org/project/openui/-/tree/1.0.x)
 
-**25 of 25 installed Drupal components** passed a sample render on the Umami demo site. Open **Compatibility** to edit the buildathon card and stream it through Drupal. Choose **Numbered list** to complete all eight OpenUI Elements. The two examples cover cards, text, lists and buttons. The dinner picker uses a separate library of three content components.
+**All 14 common OpenUI calls in one Drupal example.** Open **Meal planner** and select **Next pair**. The recipes change without another query. Choose **Up to 5 minutes** to run Drupal Views again. Check the two results in **Recipes**, then review the dishes. Confirm a local draft to switch view modes or create an unpublished Canvas page.
+
+**33 of 33 installed Drupal components** passed a sample render. The [live renderer](https://git.drupalcode.org/project/openui/-/blob/1.0.x/docs/coverage.md) passes all 71 checks in the pinned OpenUI 1.0 suite. Drupal rendered all 55 programs with displayable roots. In **Compatibility**, edit the card or numbered list to test the four recommended families.
 
 [**Watch the two-minute walkthrough**](https://raw.githubusercontent.com/ronaldtebrake/drupal_mcp_apps/main/docs/buildathon/OpenUI-for-Drupal-Extended.mp4) · [**Try it in your browser**](https://ronaldtebrake.github.io/drupal_mcp_apps/) · [One-minute cut](https://raw.githubusercontent.com/ronaldtebrake/drupal_mcp_apps/main/docs/buildathon/OpenUI-for-Drupal-Showcase.mp4) · [Chapters and captions](docs/buildathon/Showcase.md)
 
@@ -115,7 +117,7 @@ setting up a Drupal database, model or API key.
 ```sh
 git clone https://github.com/ronaldtebrake/drupal_mcp_apps.git
 git clone --branch 1.0.x --single-branch https://git.drupalcode.org/project/openui.git drupal_openui
-git -C drupal_openui checkout --detach cdb3fd25ce302b0beb477df996aef85fcefb12ed
+git -C drupal_openui checkout --detach 26734e0c3071b655b639a36ecabe2912de4c8e67
 cd drupal_mcp_apps
 npm run verify
 ```

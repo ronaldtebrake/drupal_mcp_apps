@@ -15,6 +15,12 @@ $image = $node('canvas:image', [
   'loading' => 'eager',
 ]);
 $item = $node('openui_elements:list-item', ['title' => 'Garden recipes']);
+$tab = $node('openui_elements:tab-item', ['trigger' => 'Recipes', 'value' => 'recipes'], ['children' => $text]);
+$input = $node('openui_elements:input', ['name' => 'servings', 'type' => 'number', 'value' => '2']);
+$control = $node('openui_elements:form-control', [
+  'label' => 'Servings',
+  'hint' => 'How many diners?',
+], ['input' => [$input]]);
 $recipe = ['entity_type' => 'node', 'entity_id' => '20'];
 $cases = [
   $node('openui_content:columns', [], ['first' => $text, 'second' => $text]),
@@ -28,6 +34,34 @@ $cases = [
   $node('openui_elements:stack', ['gap' => 's'], ['children' => $text]),
   $node('openui_elements:stat', ['label' => 'Garden recipes', 'value' => '11']),
   $node('openui_elements:text-content', ['text' => 'Garden recipes']),
+  $node('openui_elements:form', ['name' => 'Garden recipes'], [
+    'fields' => [$control],
+    'buttons' => [$node('openui_elements:button', ['label' => 'Apply'])],
+  ]),
+  $control,
+  $input,
+  $node('openui_elements:select', [
+    'name' => 'menu',
+    'placeholder' => 'Choose a menu',
+    'items' => [['label' => 'Winter recipes', 'value' => 'winter'], ['label' => 'Garden recipes', 'value' => 'garden']],
+    'value' => 'garden',
+  ]),
+  $node('openui_elements:tabs', [], ['children' => [
+    $tab,
+    $node('openui_elements:tab-item', ['trigger' => 'Shopping', 'value' => 'shopping'], [
+      'children' => [$node('openui_elements:text-content', ['text' => 'Buy fresh herbs'])],
+    ]),
+  ]]),
+  $tab,
+  $node('openui_elements:table', ['columns' => [
+    ['label' => 'Menu', 'data' => ['Garden recipes', 'Winter recipes']],
+    ['label' => 'Servings', 'type' => 'number', 'data' => [2, 4]],
+  ]]),
+  $node('openui_elements:bar-chart', [
+    'labels' => ['Garden recipes', 'Winter recipes'],
+    'series' => [['category' => 'Servings', 'values' => [2, 4]]],
+    'variant' => 'grouped',
+  ]),
   $node('umami:title', ['html_tag' => 'h2', 'label' => 'Garden recipes']),
   $node('umami:badge', ['icon' => 'timer'], ['text' => $text]),
   // Core declares "content" but the banner Twig template uses "banner_content".
@@ -49,7 +83,7 @@ $composition = \Drupal::service('openui.composition');
 $preview = \Drupal::service('openui.preview');
 $catalog = \Drupal::service('openui.catalog')->list();
 $fixtures = array_column($cases, 'component');
-if (count($fixtures) !== 25 || count($fixtures) !== count($catalog) || array_diff(array_keys($catalog), $fixtures)) {
+if (count($fixtures) !== 33 || count($fixtures) !== count($catalog) || array_diff(array_keys($catalog), $fixtures)) {
   throw new \RuntimeException('Expected one fixture per installed SDC before the browser policy is applied.');
 }
 $account = user_load_by_name('umami_demo');
@@ -63,9 +97,12 @@ try {
   foreach ($cases as $case) {
     $id = $case['component'];
     try {
-      // A list item needs its native parent in a valid document.
-      $parent = $id === 'openui_elements:list-item'
-        ? $node('openui_elements:list-block', [], ['children' => [$case]]) : $case;
+      // Exercise child components in their native parent.
+      $parent = match ($id) {
+        'openui_elements:list-item' => $node('openui_elements:list-block', [], ['children' => [$case]]),
+        'openui_elements:tab-item' => $node('openui_elements:tabs', [], ['children' => [$case]]),
+        default => $case,
+      };
       $tree = $composition->validate([$parent]);
       $html = $preview->render($tree, 'umami')['html'];
       // Native content bindings replace the SDC wrapper with Drupal output.
@@ -73,11 +110,28 @@ try {
         'openui_content:columns' => ['layout--twocol', 'Garden recipes'],
         'openui_content:entity' => ['openui-recipe--shopping', 'Garlic mushrooms on toast'],
         'openui_content:field' => ['field--name-field-summary', 'Golden mushrooms'],
+        'openui_elements:form-control' => ['data-component-id="' . $id . '"', 'How many diners?'],
+        'openui_elements:input' => ['data-component-id="' . $id . '"', 'data-openui-input="servings"'],
         default => ['data-component-id="' . $id . '"', 'Garden recipes'],
       };
       $end = strpos($html, '</main>');
       $body = substr($html, 0, $end ?: 0);
       if (!str_contains($body, $marker) || !str_contains($body, $value)) {
+        throw new \UnexpectedValueException();
+      }
+      // Verify the live controls and data, including the accessible chart table.
+      $expect = match ($id) {
+        'openui_elements:form' => 'not(//form) and //fieldset[@data-openui-form="Garden recipes"][.//input[@disabled]]//button[@disabled and @type="button" and normalize-space()="Apply"]',
+        'openui_elements:form-control' => '//label[@for=//input/@id and normalize-space()="Servings"] and //*[@id=//input/@aria-describedby and normalize-space()="How many diners?"]',
+        'openui_elements:input' => '//input[@type="number" and @value="2" and @disabled and @autocomplete="off"]',
+        'openui_elements:select' => '//select[@data-openui-input="menu" and @disabled and @autocomplete="off"]/option[@selected and @value="garden" and normalize-space()="Garden recipes"]',
+        'openui_elements:tabs' => 'count(//*[@data-tabs-label]/section)=2 and //section[@data-tab-value="shopping"][contains(., "Buy fresh herbs")]',
+        'openui_elements:tab-item' => '//section[@data-tab-value="recipes"][h3="Recipes" and contains(., "Garden recipes")]',
+        'openui_elements:table' => '//th[@scope="col" and normalize-space()="Servings"] and //tbody/tr[2]/td[2][@data-type="number" and normalize-space()="4"]',
+        'openui_elements:bar-chart' => 'count(//figure//*[local-name()="rect"])=2 and //figure/details//tbody/tr[1]/td[2][normalize-space()="2"]',
+        default => NULL,
+      };
+      if ($expect !== NULL && !(new DOMXPath(\Drupal\Component\Utility\Html::load($html)))->evaluate("boolean($expect)")) {
         throw new \UnexpectedValueException();
       }
       echo "PASS $id\n";

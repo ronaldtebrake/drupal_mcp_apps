@@ -12,7 +12,7 @@ The walkthrough shows the full Canvas editor and compares Drupal AI Chatbot with
 
 ## Renderer compatibility
 
-[Run the buildathon card and numbered list](https://ronaldtebrake.github.io/drupal_mcp_apps/#compatibility) or [check the evidence for all three judging criteria](../compatibility.md). Each of the 25 installed Drupal components passed a sample render before the sandbox applied its two limited libraries. The card’s “188” is the buildathon’s example value.
+[Try Meal planner](https://ronaldtebrake.github.io/drupal_mcp_apps/#live) to see all 14 common OpenUI calls drive Drupal Views, form controls, a chart and a table. [Edit the buildathon card and numbered list](https://ronaldtebrake.github.io/drupal_mcp_apps/#compatibility) or [check the evidence for all three judging criteria](../compatibility.md). Each of the 33 installed Drupal components passed a sample render before the sandbox restricted its three libraries. The card’s “188” is the buildathon’s example value.
 
 ## Original film · From a component to a conversation · 1 minute 59.6 seconds
 

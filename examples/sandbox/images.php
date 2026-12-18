@@ -13,9 +13,10 @@ $reader->grantPermission('use mcp apps composer')->save();
   'name' => 'limited_reader', 'status' => 1, 'roles' => ['restricted_reader'],
 ])->save();
 \Drupal::service('account_switcher')->switchTo(user_load_by_name('umami_demo'));
-// Bind the recipe demo and the standalone examples to disjoint libraries.
-// A component ID supplied by the browser can never extend either one.
+// The recipe renderer stays separate from both standalone OpenUI libraries.
+// The original example keeps its eight components. Only live adds controls.
 $elements = ['stack', 'card', 'card-header', 'stat', 'text-content', 'list-block', 'list-item', 'button'];
+$live = [...$elements, 'form', 'form-control', 'input', 'select', 'tabs', 'tab-item', 'table', 'bar-chart'];
 \Drupal::configFactory()->getEditable('openui.settings')
   ->set('default_library', 'recipes')
   ->set('libraries', [
@@ -26,6 +27,10 @@ $elements = ['stack', 'card', 'card-header', 'stat', 'text-content', 'list-block
     'elements' => [
       'label' => 'OpenUI elements',
       'components' => array_map(static fn(string $id) => 'openui_elements:' . $id, $elements),
+    ],
+    'live' => [
+      'label' => 'Live OpenUI elements',
+      'components' => array_map(static fn(string $id) => 'openui_elements:' . $id, $live),
     ],
   ])->save();
 $catalog = \Drupal::service('openui_umami.catalog')->catalog()['recipes'];

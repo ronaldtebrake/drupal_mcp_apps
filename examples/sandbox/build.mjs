@@ -57,7 +57,7 @@ try {
     '-d', 'memory_limit=512M', 'vendor/drush/drush/drush.php', '--root=' + site + '/web',
     '--uri=http://127.0.0.1:8920',
   ];
-  // Report discovery before images.php restricts the two browser libraries.
+  // Report discovery before images.php restricts the browser libraries.
   execFileSync('php', [...drush, 'openui:doctor', '--fail-on-warning'], { cwd: site, stdio: 'inherit' });
   execFileSync('php', [...drush, 'php:script', resolve('catalog-check.php')], { cwd: site, stdio: 'inherit' });
   execFileSync('php', [...drush, 'php:script', resolve('images.php')], { cwd: site, stdio: 'inherit' });

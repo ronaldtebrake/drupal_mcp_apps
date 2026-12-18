@@ -52,7 +52,7 @@ export function setupCoverage() {
       if (generation !== current) return;
       const compact = createElementLibrary(boot.catalog);
       const elements = supported(boot.catalog), bindings = supported(catalog);
-      byId('catalog-summary').textContent = 'In this tab · ' + elements.length + ' OpenUI elements · ' + bindings.length
+      byId('catalog-summary').textContent = 'Editable samples · ' + elements.length + ' OpenUI elements · ' + bindings.length
         + ' Drupal content components · ' + recipes.length + ' recipes in English and Spanish';
       byId('element-signatures').textContent = compact.prompt;
       byId('catalog-ids').textContent = 'Elements: ' + elements.join(', ') + '. Recipes: ' + bindings.join(', ') + '.';

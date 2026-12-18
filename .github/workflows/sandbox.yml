@@ -30,7 +30,7 @@ jobs:
     timeout-minutes: 15
     env:
       DO_NOT_TRACK: '1'
-      RENDERER_SHA: cdb3fd25ce302b0beb477df996aef85fcefb12ed
+      RENDERER_SHA: 26734e0c3071b655b639a36ecabe2912de4c8e67
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -51,6 +51,9 @@ jobs:
         run: |
           git clone --single-branch --branch 1.0.x https://git.drupalcode.org/project/openui.git drupal_openui
           git -C drupal_openui checkout --detach "$RENDERER_SHA"
+          npm --prefix drupal_openui ci --no-fund --no-audit
+          npm --prefix drupal_openui run conformance
+          npm --prefix drupal_openui run conformance:live
           cd drupal_mcp_apps
           npm run verify
 
@@ -71,14 +74,17 @@ jobs:
           node studio-smoke.mjs http://127.0.0.1:8922/
           node story-smoke.mjs http://127.0.0.1:8922/
           node coverage-smoke.mjs http://127.0.0.1:8922/
+          node live-smoke.mjs http://127.0.0.1:8922/
           node catalog-smoke.mjs http://127.0.0.1:8922/
           cat >> "$GITHUB_STEP_SUMMARY" <<'MARKDOWN'
           ## Drupal renderer compatibility
 
           | Verified during the build and offline in Chrome | Result |
           | --- | --- |
-          | Drupal inventory | 25/25 installed components passed a native render with sample props and slots |
-          | OpenUI Elements | 8/8 native components, including all four recommended families |
+          | OpenUI 1.0 | 71 pinned checks passed in both the engine and the live adapter |
+          | Drupal inventory | 33/33 installed components passed a native render with sample props and slots |
+          | OpenUI Elements | 16/16 native components, including all four recommended families |
+          | Meal planner | 14 common OpenUI calls, live form, Drupal View, tabs, chart, table, review and Canvas |
           | Streaming | Four successive Drupal previews of the buildathon card |
           | Content | All three content components and four nested Umami templates |
           | English and Spanish | 11 recipes × 5 view modes × 2 languages, 110 renders |

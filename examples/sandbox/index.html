@@ -16,6 +16,7 @@
     <div class="brand">OpenUI for Drupal</div>
     <nav id="sections" aria-label="Try the demo">
       <a href="#dinner" aria-current="page">Dinner picker</a>
+      <a href="#live">Meal planner</a>
       <a href="#studio">Review</a>
       <a href="#menu" hidden>Menu</a>
       <a href="#canvas" hidden>Canvas</a>
@@ -117,6 +118,29 @@
         <pre id="picker-program" tabindex="0" aria-label="Dinner picker OpenUI Lang program"></pre>
       </div>
     </details>
+  </main>
+
+  <main id="planner" hidden>
+    <section class="intro">
+      <h1>Plan a <em>menu</em></h1>
+      <p>Change the time limit. A Drupal View finds matching recipes and OpenUI updates the chart and table.</p>
+      <p class="explain">Try another pair, review the dishes and save an unpublished menu to explore view modes and Canvas. Everything stays in this tab.</p>
+      <p id="planner-status" role="status">Starting Drupal…</p>
+      <button id="planner-replay" type="button" disabled>Replay stream</button>
+      <details>
+        <summary>See OpenUI source</summary>
+        <p class="explain">This example uses all 14 common calls in the OpenUI syntax guide. Drupal renders the controls and results. <code>Query</code> runs the View and <code>@Run</code> requests a review.</p>
+        <pre tabindex="0" id="planner-source"></pre>
+      </details>
+    </section>
+    <section id="planner-output" aria-label="Live Drupal form and results">
+      <iframe id="planner-frame" title="Meal planner rendered by Drupal" sandbox="allow-scripts" referrerpolicy="no-referrer" hidden></iframe>
+    </section>
+    <section id="planner-review" tabindex="-1" hidden aria-labelledby="planner-title">
+      <h2 id="planner-title"></h2>
+      <ol id="planner-items"></ol>
+      <button id="planner-save" class="primary" type="button" disabled>Create local draft</button>
+    </section>
   </main>
 
   <main id="work" hidden>
@@ -254,8 +278,9 @@
       <h2 id="coverage-title">Renderer <em>coverage</em></h2>
       <button autofocus>Close</button>
     </form>
-    <p class="catalog-total"><strong>25 of 25 Drupal components rendered</strong> in the demo installation’s build checks.</p>
-    <p id="catalog-summary">Reading the two component libraries from Drupal…</p>
+    <p class="catalog-total"><strong>33 of 33 Drupal components rendered</strong> in the demo installation’s build checks.</p>
+    <p class="planner-link"><a href="#live">Try Meal planner →</a> See all 14 common OpenUI calls in one example with Drupal forms, Views, tabs, a chart and a table.</p>
+    <p id="catalog-summary">Reading the component libraries from Drupal…</p>
     <div id="element-demo">
       <div>
         <div class="example-tabs" role="group" aria-label="OpenUI examples">
@@ -279,14 +304,14 @@
     <details id="element-details">
       <summary>Available calls and Drupal component IDs</summary>
       <pre id="element-signatures" tabindex="0"></pre>
-      <p>The build runs one native example for each installed Single Directory Component before the browser permissions are applied. That covers 9 Umami, 4 Navigation, 1 Canvas, 8 OpenUI Elements and 3 OpenUI Content components. The two browser libraries expose only the last 11 directly.</p>
+      <p>The live library maps 20 OpenUI calls to 16 Drupal elements. Buttons reuses Stack. SelectItem, Col and Series supply data. The build runs one native example for each installed Single Directory Component before the browser permissions are applied. That covers 9 Umami, 4 Navigation, 1 Canvas, 16 OpenUI Elements and 3 OpenUI Content components. The browser allows those last 19 directly. The editable examples use eight of the 16 elements.</p>
       <p id="catalog-ids"></p>
       <p>Release checks cover all 11 recipes in English and Spanish. Across five view modes and six fields, that gives 110 entity renders and 132 field checks. Four of the nine Umami components also appear inside the recipe previews.</p>
     </details>
     <section class="criteria" aria-label="Renderer judging criteria">
       <div>
         <h3>Language coverage</h3>
-        <p>Try both examples for cards, text, lists and buttons. The card’s “188” is sample data. Its button reports a local choice. The dinner picker adds state, follow-ups and edits by name.</p>
+        <p>The live adapter passes all 71 pinned OpenUI 1.0 checks. Drupal rendered all 55 programs with a displayable root. The card’s “188” is sample data.</p>
         <a href="https://git.drupalcode.org/project/openui/-/blob/1.0.x/docs/coverage.md" target="_blank" rel="noopener noreferrer">Language tests and limits ↗</a>
       </div>
       <div>
@@ -300,7 +325,7 @@
         <a href="https://github.com/ronaldtebrake/drupal_mcp_apps/blob/main/docs/compatibility.md" target="_blank" rel="noopener noreferrer">Source and reproducible checks ↗</a>
       </div>
     </section>
-    <p class="limits">This demo replays recorded replies and runs Drupal locally. The examples accept plain text and numbered lists. General forms, arbitrary tools and mutations are outside this renderer’s scope.</p>
+    <p class="limits">This demo replays recorded replies and runs Drupal locally. The examples accept plain text and numbered lists. Meal planner adds input validation, a registered Views query and a review action. Only a separate confirmation can save a draft. Other widget libraries and unrestricted tools are outside this demo.</p>
   </dialog>
 
   <dialog id="film" aria-label="Two-minute walkthrough">
