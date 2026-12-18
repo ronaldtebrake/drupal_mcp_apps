@@ -1,7 +1,7 @@
 # Run the Umami MCP App
 
-To try the dinner picker and the [recorded chatbot follow-up](https://ronaldtebrake.github.io/drupal_mcp_apps/#follow-up)
-without installing anything, use the [browser sandbox](../../docs/sandbox.md).
+[Try the dinner picker](https://ronaldtebrake.github.io/drupal_mcp_apps/) to experience the
+streamed reply, follow-up and browsing controls in one [browser sandbox](../../docs/sandbox.md).
 The steps below run the actual MCP transport on your machine.
 
 Use the [two checkouts from the verification steps](../../README.md#verify-the-demo).

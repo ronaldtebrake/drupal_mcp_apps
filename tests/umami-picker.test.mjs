@@ -64,3 +64,21 @@ test('use only available dishes and require the starting pair plus another main'
   const { program } = dinnerPicker([...pair, catalog[1]]);
   assert.equal(readSwitch(program, library, false).evaluate().action.size, 2);
 });
+
+test('the picker continues from the edited main and retains its matching ingredients', async () => {
+  const available = [...catalog, { title: 'Mushrooms', entity_id: '20' }]
+    .map(item => ({ ...item, ingredients: ['sample'] }));
+  const { program } = dinnerPicker(available, { firstMainId: '20' });
+  const picker = () => readSwitch(program, library, false);
+  let state = await picker().trigger(0, 1, false);
+  for (const id of ['20', '15', '81', '71', '42', '20']) {
+    for (const region of state.tree) {
+      assert.equal(region.slots.first[0].props.entity_id, id);
+      assert.equal(region.slots.second[0].props.entity_id, '19');
+    }
+    state = await picker().trigger(state.action.value, 0, true);
+  }
+  assert.equal(dinnerPicker(available, { firstMainId: '19' }), null);
+  assert.equal(dinnerPicker(available, { firstMainId: '999' }), null);
+  assert.equal(dinnerPicker(available, { firstMainId: '15' }).program, dinnerPicker(available).program);
+});

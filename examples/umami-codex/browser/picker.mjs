@@ -1,5 +1,5 @@
 /** Choose readable Umami dishes. Only the numeric Drupal IDs enter the program. */
-export function dinnerPicker(recipes) {
+export function dinnerPicker(recipes, { firstMainId } = {}) {
   const available = recipes.filter(recipe => /^[1-9]\d{0,18}$/.test(String(recipe.entity_id)));
   const soup = available.find(recipe => /watercress soup/i.test(recipe.title));
   const mains = [];
@@ -9,6 +9,15 @@ export function dinnerPicker(recipes) {
     if (option) mains.push(option);
   }
   if (!soup || mains.length < 2 || !/pasta bake/i.test(mains[0].title)) return null;
+  // A host can continue from an already displayed main. Resolve its ID
+  // against the same readable catalog and keep the usual MCP order otherwise.
+  if (firstMainId !== undefined) {
+    const first = available.find(recipe => recipe.entity_id === firstMainId);
+    if (!first || first === soup) return null;
+    const index = mains.indexOf(first);
+    if (index >= 0) mains.splice(index, 1);
+    mains.unshift(first);
+  }
   const card = recipe => 'DrupalComponent("openui_content:entity", ' +
     JSON.stringify({ entity_type: 'node', entity_id: String(recipe.entity_id), view_mode: 'card' }) + ', {})';
   const choices = mains.map((_, i) => 'pair' + i);

@@ -19,16 +19,19 @@ for (const file of [
 ]) {
   await copyFile(file, join(out, basename(file)));
 }
-// Ship just the two exchanges. The verification job also checks both blocks
-// against the standalone OpenUI Lang examples from the recording.
+// The trace captures preview request times. Use the actual gap between the
+// first card and the full pair, without slowing down the recorded answer.
 const recording = JSON.parse(await readFile('../../docs/buildathon/evidence/recording.json', 'utf8'));
+const [, main, pair] = recording.operations.filter(op => op.operation === 'preview');
+const cardInterval = Math.round((pair.at - main.at) * 1000);
+if (!(cardInterval > 0)) throw new Error('Missing recorded card timing.');
 const turns = recording.turns.map(({ input, output }) => {
   const match = /^(.+?)\n\n```openui-lang\n(.+)\n```$/s.exec(output);
   if (!match) throw new Error('Expected a recorded reply and OpenUI Lang block.');
   return { input, reply: match[1], program: match[2] };
 });
 await build({
-  define: { RECORDED_TURNS: JSON.stringify(turns) },
+  define: { RECORDED_TURNS: JSON.stringify(turns), CARD_INTERVAL_MS: String(cardInterval) },
   entryPoints: ['app.js', 'worker.js'],
   bundle: true,
   format: 'esm',

@@ -1,10 +1,9 @@
 # OpenUI with Drupal Umami
 
 For the Buildathon film, [start here](../README.md#quick-start-for-judges).
-Try the [streaming reply](https://ronaldtebrake.github.io/drupal_mcp_apps/#stream),
-[`@Set` in the picker](https://ronaldtebrake.github.io/drupal_mcp_apps/) and
-[`@ToAssistant` with a recorded incremental edit](https://ronaldtebrake.github.io/drupal_mcp_apps/#follow-up)
-in the [browser sandbox](sandbox.md) without a key or installation.
+[Try the dinner picker](https://ronaldtebrake.github.io/drupal_mcp_apps/) to see streaming,
+`@ToAssistant`, incremental editing and `@Set` in one [browser sandbox](sandbox.md)
+without a key or installation.
 This page covers a separate streaming comparison, the Umami site and development.
 
 Keep this checkout and [drupal_openui](https://git.drupalcode.org/project/openui/-/blob/1.0.x/README.md) side

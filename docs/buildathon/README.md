@@ -16,11 +16,13 @@ Both conversations use [the Drupal renderer](https://git.drupalcode.org/project/
 
 ## Try the film’s interactions without an API key
 
-- **[Stream reply](https://ronaldtebrake.github.io/drupal_mcp_apps/#stream)** (00:24–00:33). Pause after the pasta appears. Favourite it and inspect the incomplete OpenUI Lang program. Resume to see the soup join the same pasta card. The sandbox slows down the recorded response so you can follow the three Drupal previews.
-- **[Chat follow-up](https://ronaldtebrake.github.io/drupal_mcp_apps/#follow-up)** (00:38–00:53). Favourite the soup and click **Find a quicker main**. The sandbox receives the question through `@ToAssistant` and applies the recorded reply’s one-line edit. Open **Inspect OpenUI Lang** to see how `main` changed and `soup` stayed the same. **Bring pasta back** restarts the exchange.
-- **[Browse mains](https://ronaldtebrake.github.io/drupal_mcp_apps/)** (01:26–01:36). Show ingredients and cycle through the four mains. The inspector shows the live values of `$index` and `$expanded` set by `@Set`.
+[**Open the dinner picker**](https://ronaldtebrake.github.io/drupal_mcp_apps/). The [browser sandbox](../sandbox.md) combines the two conversations from the film in one continuous exercise.
 
-The [browser sandbox](../sandbox.md) runs the OpenUI renderer and Drupal locally. The film shows the original conversations. The sandbox uses the two recorded chatbot replies and the picker program from the MCP App, with no live model or MCP server.
+1. **Streaming (00:24–00:33).** The pasta appears before the soup. Choose **Pause on first card** during loading to inspect the partial OpenUI Lang program, or let the reply finish automatically.
+2. **Follow-up and incremental edit (00:38–00:53).** Favourite both cards and click **Find a quicker main**. The sandbox receives the question through `@ToAssistant` and applies the recorded reply’s one-line edit. The soup stays mounted with its heart.
+3. **Local state (01:26–01:36).** The sandbox attaches the MCP App’s picker controls to the edited pair. Click **Show ingredients** and **Next recipe**. The pasta returns with its heart. Inspect `$index` and `$expanded` to see what `@Set` changed.
+
+The film shows the original chatbot and MCP App sessions. The sandbox renders both recorded replies in Drupal and includes the quicker main alongside the four mains from the MCP App. No live model or MCP server is needed.
 
 ## Follow the implementation
 

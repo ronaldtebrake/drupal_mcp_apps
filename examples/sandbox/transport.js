@@ -26,11 +26,18 @@ export async function connect(onProgress) {
     worker.terminate();
   };
   const { recipes, ...session } = await request('start');
+  let first = true;
   return {
     recipes,
     detail: id => request('detail', { id }),
     transport: {
-      start: async () => session,
+      // A replay starts a fresh renderer without the previous asset cache.
+      // Let Drupal include fresh assets instead of refetching each one.
+      async start() {
+        if (!first) return request('start');
+        first = false;
+        return session;
+      },
       preview: args => request('preview', args),
       asset: args => request('asset', args),
     },

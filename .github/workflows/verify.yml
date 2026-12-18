@@ -53,6 +53,6 @@ jobs:
           | Recording files | All files listed in the checksum manifest matched. |
 
           This run uses the shipped renderer with a local preview callback. It makes no model calls and runs no Drupal server.
-          Try the [streaming reply](https://ronaldtebrake.github.io/drupal_mcp_apps/#stream), [picker](https://ronaldtebrake.github.io/drupal_mcp_apps/) and [recorded follow-up](https://ronaldtebrake.github.io/drupal_mcp_apps/#follow-up) with Drupal in your browser, or
+          [Try the full dinner picker](https://ronaldtebrake.github.io/drupal_mcp_apps/) with Drupal in your browser, or
           [run the local MCP host](${{ github.server_url }}/${{ github.repository }}/blob/${{ github.sha }}/README.md#try-it-on-a-live-drupal-site).
           MARKDOWN

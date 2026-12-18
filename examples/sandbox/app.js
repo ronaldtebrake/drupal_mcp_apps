@@ -10,7 +10,7 @@ const dialog = byId('recipe');
 const next = byId('next');
 const toggle = byId('toggle');
 const ask = byId('ask');
-const restart = byId('restart');
+const position = byId('position');
 const replay = byId('replay');
 const pause = byId('pause');
 const status = byId('stream-status');
@@ -21,6 +21,7 @@ const progress = text => { byId('stage').textContent = text; };
 function reportFailure() {
   byId('loading').hidden = true;
   byId('picker').setAttribute('aria-busy', 'false');
+  byId('actions').hidden = incoming.hidden = replay.hidden = true;
   byId('error').hidden = false;
 }
 
@@ -52,31 +53,47 @@ async function showRecipe(recipe, detail) {
   }
 }
 
-function showGuide() {
-  const fragment = ['#stream', '#follow-up'].includes(location.hash) ? location.hash : '#browse';
-  for (const link of byId('examples').querySelectorAll('a')) {
-    if (link.hash === fragment) link.setAttribute('aria-current', 'page');
-    else link.removeAttribute('aria-current');
+function showGuide(step) {
+  for (const name of ['stream', 'chat', 'browse']) {
+    byId(name + '-guide').hidden = name !== step;
   }
-  byId('browse-guide').hidden = byId('browse-note').hidden = fragment !== '#browse';
-  byId('stream-guide').hidden = byId('stream-note').hidden = fragment !== '#stream';
-  byId('chat-guide').hidden = byId('chat-note').hidden = fragment !== '#follow-up';
+}
+
+function showTurn(question, turn) {
+  byId('reply-label').textContent = 'Recorded reply';
+  byId('speaker').textContent = turn === first ? 'Question' : 'Follow-up';
+  byId('question').textContent = question;
+  byId('answer').textContent = turn.reply;
+  byId('turn').hidden = false;
 }
 
 async function start() {
-  byId('loading').hidden = false;
+  let renderer, stream, snapshot, message;
+  let paused = false, browsing = false;
+  function showPauseState() {
+    pause.textContent = paused ? 'Resume stream' : 'Pause on first card';
+    status.textContent = frame.hidden ? 'Preparing the first card…'
+      : paused ? 'Stream paused' : 'Streaming the soup card…';
+  }
+  pause.onclick = () => {
+    if (pause.getAttribute('aria-disabled') === 'true') return;
+    paused = !paused;
+    stream?.setPaused(paused);
+    showPauseState();
+  };
+  byId('loading').hidden = byId('actions').hidden = false;
+  showTurn(first.input, first);
   const { recipes, transport, detail } = await connect(progress);
-  const picker = dinnerPicker(recipes);
-  if (!picker) throw new Error('No matching recipes.');
+  const recipeFor = slot => recipes.find(recipe => recipe.entity_id === slot[0].props.entity_id);
   byId('edit').textContent = followUp.program;
-  progress('Rendering the first pair…');
+  progress('Rendering the pasta…');
 
   let navigation = {};
   let ready = false;
   function setReady(value) {
     ready = value;
     byId('picker').setAttribute('aria-busy', String(!ready));
-    for (const button of [next, toggle, ask, restart, replay]) button.setAttribute('aria-disabled', String(!ready));
+    for (const button of [next, toggle, ask, replay]) button.setAttribute('aria-disabled', String(!ready));
   }
   window.addEventListener('message', event => {
     if (!frame.contentWindow || event.source !== frame.contentWindow) return;
@@ -98,173 +115,148 @@ async function start() {
     if (recipe) void showRecipe(recipe, detail);
   });
 
-  function showTurn(question, turn, program) {
-    const edited = turn === followUp;
-    byId('speaker').textContent = edited ? 'Follow-up' : 'Question';
-    byId('question').textContent = question;
-    byId('answer').textContent = turn.reply;
-    byId('turn').hidden = false;
-    const minutes = id => recipes.find(recipe => recipe.entity_id === id).total_minutes;
-    byId('position').textContent = edited
-      ? 'Main changed · ' + minutes('3') + ' min → ' + minutes('20') + ' min'
-      : 'Pasta bake · ' + minutes('3') + ' min';
-    byId('source-title').textContent = edited ? 'Merged program' : 'First reply';
-    byId('change').hidden = !edited;
-    byId('state').textContent = '';
-    byId('program').textContent = program;
-    const moveFocus = document.activeElement === (edited ? ask : restart);
-    ask.hidden = edited;
-    restart.hidden = !edited;
-    if (moveFocus) (edited ? restart : ask).focus({ preventScroll: true });
-  }
-
-  function showPicker(actions, program) {
-    const [cycle, ingredients] = actions;
+  function showPicker(state) {
+    const [cycle, ingredients] = state.actions;
+    const moveFocus = document.activeElement === ask;
+    showGuide('browse');
+    ask.hidden = true;
     next.querySelector('span').textContent = cycle.label;
     next.hidden = false;
-    byId('position').textContent = 'Main ' + (cycle.value + 1) + ' of ' + cycle.size;
     toggle.hidden = !ingredients;
     if (ingredients) {
       toggle.textContent = ingredients.label;
       toggle.setAttribute('aria-expanded', String(ingredients.value));
     }
-    byId('source-title').textContent = 'Current state';
-    byId('state').textContent = actions.map(action => action.variable + ' = ' + action.value).join('   ');
-    byId('program').textContent = program;
+    const { first, second } = state.tree[0].slots;
+    const main = recipeFor(first);
+    const soup = recipeFor(second);
+    position.textContent = 'Main ' + (cycle.value + 1) + ' of ' + cycle.size + ' · ' + main.total_minutes + ' min';
+    // Once the visitor cycles away from the recorded answer, describe the
+    // current pair using Drupal's catalog instead of attributing it to AI.
+    if (cycle.value !== 0) browsing = true;
+    byId('return-tip').hidden = browsing;
+    byId('compare-tip').hidden = !browsing;
+    if (browsing) {
+      byId('speaker').textContent = 'Starter';
+      byId('question').textContent = soup.title;
+      byId('reply-label').textContent = 'Selected main';
+      byId('answer').textContent = main.title;
+    }
+    byId('state').textContent = state.actions.map(action => action.variable + ' = ' + action.value).join('   ');
+    byId('picker-program').textContent = state.program;
+    byId('picker-source').hidden = false;
+    if (moveFocus) next.focus({ preventScroll: true });
   }
 
-  // A replay starts a new conversation with a fresh one-shot action. Reuse
-  // the Drupal worker and the preview document, including its shortlist.
-  let renderer, stream;
-  function openExample(play = location.hash === '#stream') {
-    stream?.stop();
-    stream = null;
-    pause.hidden = replay.hidden = status.hidden = incoming.hidden = true;
-    renderer?.dispose();
-    setReady(false);
-    const streamingExample = location.hash === '#stream';
-    const chat = streamingExample || location.hash === '#follow-up';
-    byId('position').hidden = streamingExample;
-    byId('stream-hint').hidden = !play;
-    byId('stream-result').hidden = play;
-    byId('error').hidden = true;
-    if (dialog.open) dialog.close();
-
-    let snapshot, message, restoreFocus;
-    function finishStream() {
-      stream?.stop();
-      stream = null;
-      status.hidden = pause.hidden = incoming.hidden = true;
-      replay.hidden = !streamingExample;
-      byId('stream-hint').hidden = true;
-      byId('stream-result').hidden = false;
+  function onPreview(html, metadata) {
+    if (snapshot.streaming) {
+      stream.preview(snapshot.program);
+      // The first validated composition is just the empty two-column layout.
+      if (!snapshot.tree[0]?.slots.first?.length) return;
     }
-    const instance = createDrupalRenderer({
-      transport,
-      interactive: true,
-      onToAssistant: chat ? label => {
+    navigation = metadata.navigation;
+    preview.render(html);
+    frame.hidden = false;
+    byId('loading').hidden = true;
+    incoming.hidden = !snapshot.streaming;
+    if (snapshot.streaming) showPauseState();
+  }
+
+  function onState(state) {
+    snapshot = state;
+    setReady(false);
+    if (state.error) {
+      stream?.stop();
+      return reportFailure();
+    }
+    // A one-shot action is consumed before dispatch. Wait until the next
+    // validated program has its own actions before enabling the toolbar.
+    if (state.busy || !state.actions.length) return;
+    if (state.action.type === 'continue_conversation') {
+      stream.stop();
+      stream = null;
+      const moveFocus = document.activeElement === pause;
+      showGuide('chat');
+      pause.hidden = status.hidden = true;
+      ask.querySelector('span').textContent = state.action.label;
+      ask.hidden = false;
+      position.textContent = 'Pasta bake · ' + recipeFor(state.tree[0].slots.first).total_minutes + ' min';
+      byId('source-title').textContent = 'First reply';
+      if (moveFocus) ask.focus({ preventScroll: true });
+    } else {
+      showPicker(state);
+    }
+    replay.hidden = position.hidden = false;
+    setReady(true);
+  }
+
+  function play() {
+    renderer?.dispose();
+    message = null;
+    browsing = false;
+    setReady(false);
+    showGuide('stream');
+    showTurn(first.input, first);
+    frame.hidden = next.hidden = toggle.hidden = ask.hidden = replay.hidden = position.hidden = true;
+    byId('change').hidden = byId('edit-note').hidden = byId('picker-source').hidden = true;
+    status.hidden = pause.hidden = byId('stream-note').hidden = byId('inspector').hidden = false;
+    incoming.hidden = !byId('loading').hidden;
+    byId('source-title').textContent = 'Streaming reply';
+    showPauseState();
+    renderer = createDrupalRenderer({
+      transport, interactive: true, onState, onPreview,
+      onToAssistant(label) {
         if (label !== followUp.input || message) throw new Error('No matching recorded turn.');
         message = label;
-      } : undefined,
-      onPreview(html, metadata) {
-        if (snapshot.streaming) {
-          stream.preview(snapshot.program);
-          // Validate the empty layout too, but keep the same preview document
-          // and its local shortlist until there's an actual card to display.
-          if (!snapshot.tree[0]?.slots.first?.length) return;
-          status.textContent = 'Streaming the soup card…';
-          pause.hidden = false;
-        }
-        incoming.hidden = !snapshot.streaming;
-        navigation = metadata.navigation;
-        preview.render(html);
-        frame.hidden = false;
-        byId('loading').hidden = true;
-      },
-      onState(state) {
-        snapshot = state;
-        setReady(false);
-        if (state.error) {
-          finishStream();
-          return reportFailure();
-        }
-        // An outbound action is consumed before dispatch. The edit below
-        // explicitly releases the UI after the new program is accepted.
-        if (state.busy || !state.actions.length) return;
-        if (chat) {
-          finishStream();
-          next.hidden = toggle.hidden = true;
-          ask.querySelector('span').textContent = state.action.label;
-          showTurn(first.input, first, state.program);
-          if (restoreFocus && document.activeElement === document.body) ask.focus({ preventScroll: true });
-        } else {
-          ask.hidden = restart.hidden = byId('turn').hidden = byId('change').hidden = true;
-          showPicker(state.actions, state.program);
-        }
-        byId('actions').hidden = byId('inspector').hidden = false;
-        setReady(true);
       },
     });
-    renderer = instance;
-    [next, toggle].forEach((button, index) => {
-      button.onclick = () => {
-        if (ready && !chat && snapshot.actions[index]) void instance.triggerAction(index, snapshot.actions);
-      };
-    });
-    ask.onclick = async () => {
-      if (!ready || !chat || message) return;
-      try {
-        // Wait for the renderer to finish dispatch before editing the same
-        // preview. Only the exact question delivered by @ToAssistant matches.
-        await instance.triggerAction(0, snapshot.actions);
-        if (renderer !== instance || !message) return;
-        await instance.patch([followUp.program]);
-        if (renderer !== instance) return;
-        showTurn(message, followUp, snapshot.program);
-        setReady(true);
-      } catch {
-        if (renderer === instance) reportFailure();
-      }
-    };
-    if (!play) {
-      void instance.update(chat ? first.program : picker.program);
-      return;
-    }
-
-    // Only the recorded reply text precedes the stream. Reveal each line
-    // of OpenUI Lang at the same time it enters the renderer.
-    showTurn(first.input, first, '');
-    byId('loading').hidden = byId('change').hidden = true;
-    next.hidden = toggle.hidden = ask.hidden = frame.hidden = true;
-    byId('actions').hidden = byId('inspector').hidden = status.hidden = incoming.hidden = false;
-    byId('source-title').textContent = 'Streaming reply';
-    status.textContent = 'Rendering the layout…';
-    pause.textContent = 'Pause stream';
-    stream = createReplyStream(first.program, (source, partial) => {
+    stream = createReplyStream(first.program, CARD_INTERVAL_MS, (source, partial) => {
       byId('program').textContent = source;
       byId('line').textContent = source.split('\n').at(-1);
-      if (partial && frame.hidden && source.includes('\nmain =')) status.textContent = 'Rendering the pasta…';
       if (!partial) {
-        restoreFocus = document.activeElement === pause;
         status.textContent = 'Rendering the soup…';
-        pause.hidden = true;
+        pause.setAttribute('aria-disabled', 'true');
       }
-      void instance.update(source, { streaming: partial });
+      void renderer.update(source, { streaming: partial });
     });
+    pause.removeAttribute('aria-disabled');
+    stream.setPaused(paused);
     stream.start();
   }
-  pause.onclick = () => {
-    if (!stream || pause.hidden) return;
-    const paused = stream.togglePause();
-    pause.textContent = paused ? 'Resume stream' : 'Pause stream';
-    status.textContent = paused ? 'Stream paused' : 'Streaming the soup card…';
+
+  ask.onclick = async () => {
+    if (!ready || message || ask.hidden) return;
+    try {
+      await renderer.triggerAction(0, snapshot.actions);
+      if (!message) return;
+      await renderer.patch([followUp.program]);
+      showTurn(message, followUp);
+      byId('stream-note').hidden = true;
+      byId('change').hidden = byId('edit-note').hidden = false;
+      byId('source-title').textContent = 'Merged reply';
+      byId('program').textContent = snapshot.program;
+
+      // Preserve the recorded edit verbatim. Start the picker's @Set controls
+      // on that same pair, reusing the iframe, Drupal session and asset cache.
+      const firstMainId = snapshot.tree[0].slots.first[0].props.entity_id;
+      const picker = dinnerPicker(recipes, { firstMainId });
+      if (!picker) throw new Error('The edited recipe is not available.');
+      await renderer.update(picker.program);
+    } catch {
+      reportFailure();
+    }
   };
-  replay.onclick = () => { if (ready) openExample(true); };
-  restart.onclick = () => { if (ready) openExample(false); };
-  window.addEventListener('hashchange', () => openExample());
-  openExample();
+  [next, toggle].forEach((button, index) => {
+    button.onclick = () => {
+      if (ready && !button.hidden && snapshot.actions[index]) void renderer.triggerAction(index, snapshot.actions);
+    };
+  });
+  replay.onclick = () => {
+    if (!ready) return;
+    play();
+    pause.focus({ preventScroll: true });
+  };
+  play();
 }
 
-window.addEventListener('hashchange', showGuide);
-showGuide();
 start().catch(reportFailure);
