@@ -16,7 +16,7 @@ The films show the full Canvas editor on a separate Drupal installation with the
 
 ## Renderer compatibility
 
-In the [browser demo](https://ronaldtebrake.github.io/drupal_mcp_apps/#compatibility), choose **Standard library**. Select any of the **82 standard OpenUI calls** to compare its example with live Twig output. The demo replays the chatbot turns and runs Drupal in your tab without a key. The films show the earlier 33-component installation. The current build checks all **74 installed Drupal components**.
+[Try the component browser](https://ronaldtebrake.github.io/drupal_mcp_apps/?component=ImageGallery#compatibility) at **00:43** in the showcase or **01:36** in the walkthrough. Switch from **ImageGallery** to **Table** and select **Toast first**. Compare the OpenUI source with the live Twig output. The browser covers **82 standard OpenUI calls**. The build separately checks **74 installed Drupal components**.
 
 [Meal planner](https://ronaldtebrake.github.io/drupal_mcp_apps/#live) brings together the 14 common calls in the [OpenUI syntax guide](https://www.openui.com/docs/openui-lang/syntax). The live Drupal adapter passes **12/12 interaction cases** and **59/59 program and validation cases** in the pinned OpenUI 1.0 suite. These checks use the upstream fixture library and simulated tools.
 

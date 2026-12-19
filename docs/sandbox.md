@@ -12,6 +12,7 @@ Choose **Watch 2 min** for the captioned walkthrough or **Watch 1 min** in the f
 4. **Save the pair.** Choose **Review two dishes** and check both titles. Only **Create local draft** saves the unpublished menu. OpenUI renders its references using **Guest menu**, **Kitchen**, **Shopping list** and **Print layout**. Try ticking an ingredient.
 5. **See a living answer.** Return to **Guest menu** and choose **Edit a recipe**. Change the toast’s prep time from 3 to 12 minutes. Choose **Save revision**. The menu updates and the toast’s **In View** value changes to **No**. Raise the limit to **15 min** to see **Yes** again. No new model call is needed.
 6. **Arrange the Canvas draft.** Choose **Create Canvas page**, set the toast to **Kitchen** and select **Move up** for the soup. The film shows the full editor on a separate Drupal installation with the same recipes and revision. The sandbox lets you make those edits here using the block controls.
+7. **Try the same choice in the component browser.** Open [ImageGallery](https://ronaldtebrake.github.io/drupal_mcp_apps/?component=ImageGallery#compatibility), switch to **Table** and click **Toast first**. The first course in the Twig preview changes from soup to toast. Your Canvas page keeps its order.
 
 The films also show a [recorded Codex session](buildathon/evidence/MCP-App-continuous.mp4). Its MCP App uses the same OpenUI renderer for Drupal cards. The browser demo runs independently of Codex.
 

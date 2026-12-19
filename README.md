@@ -23,6 +23,7 @@ The browser demo replays the conversation and runs Drupal live in your tab. No i
 4. Choose **Review two dishes**, check the toast and soup, then **Create local draft**. OpenUI renders the two saved references in four Drupal view modes. Try **Guest menu**, **Kitchen**, **Shopping list** and **Print layout**.
 5. Return to **Guest menu** and select **Edit a recipe**. Change the toast’s prep time from 3 to 12 minutes and choose **Save revision**. The menu shows 12 minutes. The toast leaves the ten-minute View. Select **15 min** to bring it back.
 6. Select **Create Canvas page**. Set the toast block to **Kitchen** and choose **Move up** on the soup. The Canvas draft now serves soup first. The saved menu keeps its original order.
+7. **Try the same choice in the component browser.** Open [ImageGallery](https://ronaldtebrake.github.io/drupal_mcp_apps/?component=ImageGallery#compatibility), switch to **Table** and click **Toast first**. The first course in the Twig preview changes from soup to toast. Your Canvas page keeps its order.
 
 ### Check OpenUI compatibility
 

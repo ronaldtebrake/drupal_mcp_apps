@@ -8,7 +8,7 @@ Choose **Standard library** and select a call. Compare the OpenUI source with li
 | --- | ---: | --- |
 | [OpenUI standard library](#standard-library) | **82/82** | Component names and argument order in `@openuidev/react-ui` 0.20.3, exercised in 30 programs. |
 | [OpenUI 1.0 interactions](#what-the-language-tests-establish) | **12/12** | Inputs, clicks, state, host events and simulated tool calls through the live adapter. |
-| [OpenUI 1.0 program and validation cases](#what-the-language-tests-establish) | **59/59** | 58 programs plus one group of 19 validations. Together with the interactions, these are the 71 checks in the film. |
+| [OpenUI 1.0 program and validation cases](#what-the-language-tests-establish) | **59/59** | 58 programs plus one group of 19 validations. Together with the 12 interactions, these make up the 71 OpenUI 1.0 checks. |
 | [Installed Drupal components](#which-drupal-components-work) | **74/74** | Native rendering on the demo’s Drupal 11.4.15 Umami site, including 57 OpenUI Elements components. |
 
 The [Renderer rubric](https://www.burnthechat.com/leaderboard/) gives equal weight to the three criteria below.
@@ -47,7 +47,7 @@ The planner also uses `SelectItem` and `Series` to supply options and values. Th
 
 ## Which Drupal components work?
 
-The [build check](../examples/sandbox/catalog-check.php) validates and renders examples under the limited demo account before the browser archive restricts the available libraries. It checks the resulting HTML against the installed catalog. The [films](buildathon/Showcase.md) show the previous build’s 33 installed components. The current build covers 74.
+The [build check](../examples/sandbox/catalog-check.php) validates and renders examples under the limited demo account before the browser archive restricts the available libraries. It checks the resulting HTML against the installed catalog. The [component browser scene](buildathon/Showcase.md) shows this count alongside the 82 standard calls and the 12 interaction checks.
 
 | Provider | Rendered | Installed IDs or source |
 | --- | ---: | --- |

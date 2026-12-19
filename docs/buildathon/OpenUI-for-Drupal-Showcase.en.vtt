@@ -52,18 +52,14 @@ becomes an editable block.
 And I’ll move the soup
 up to serve it first.
 
-00:00:43.240 --> 00:00:45.830
-In Codex, the same
-OpenUI renderer displays
+00:00:43.510 --> 00:00:46.620
+Try all 82 standard OpenUI components.
 
-00:00:45.870 --> 00:00:47.937
-Drupal cards through an MCP app.
+00:00:46.660 --> 00:00:49.607
+Drupal passes all 12 interaction tests.
 
-00:00:48.100 --> 00:00:51.020
-The Drupal adapter passes all 71 checks
-
-00:00:51.060 --> 00:00:52.979
-in our OpenUI 1.0 suite.
+00:00:50.760 --> 00:00:52.721
+The same renderer works in Codex.
 
 00:00:54.410 --> 00:00:55.720
 OpenUI for Drupal,
