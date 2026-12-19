@@ -8,15 +8,15 @@
 
 OpenUI for Drupal renders AI replies with the site’s own components. We connected Drupal AI Chatbot to Umami’s recipes. Ask for a quicker main and watch one OpenUI edit replace the pasta with mushrooms on toast. The soup stays in place.
 
-In [the browser walkthrough](../sandbox.md#follow-the-walkthrough), choose **Review these recipes** and then **Plan these dishes** in English. A Drupal View supplies both the chart and the table. At five minutes, four matches become two. At ten, all four return and the planner suggests the toast and soup again.
+**Chapter 1 · Try the demo.** In [the browser walkthrough](../sandbox.md#follow-the-walkthrough), choose **Review these recipes** and explore the component browser. Return to Review and choose **Plan these dishes** in English. A Drupal View supplies both the chart and the table. At five minutes, four matches become two. At ten, all four return and the planner suggests the toast and soup again.
 
 Review the pair and confirm a draft. OpenUI renders both recipes in four Drupal view modes. Correct the toast’s prep time from 3 to 12 minutes and the saved menu updates. The toast leaves the ten-minute View and returns at 15 minutes. Create a Canvas draft and move the soup first.
 
-The films show the full Canvas editor on a separate Drupal installation with the same recipes and revision. They also show a real Codex session where an MCP App uses the same OpenUI renderer for Drupal cards.
+**Chapter 2 · See it in Drupal.** The full Canvas editor opens at **00:38** in the showcase and **01:24** in the walkthrough. We set up the same menu and revision on a separate Drupal site. After the editor, see the original reply in Drupal AI Chatbot. In Codex, an MCP app uses the same OpenUI renderer to display Drupal cards. Choose another main and the soup stays in place.
 
 ## Renderer compatibility
 
-[Try the component browser](https://ronaldtebrake.github.io/drupal_mcp_apps/?component=ImageGallery#compatibility) at **00:43** in the showcase or **01:36** in the walkthrough. Switch from **ImageGallery** to **Table** and select **Toast first**. Compare the OpenUI source with the live Twig output. The browser covers **82 standard OpenUI calls**. The build separately checks **74 installed Drupal components**.
+[Try the component browser](https://ronaldtebrake.github.io/drupal_mcp_apps/?component=ImageGallery#compatibility) at **00:13** in the showcase or **00:24** in the walkthrough. Switch from **ImageGallery** to **Table** and select **Toast first**. Compare the OpenUI source with the live Twig output. The browser covers **82 standard OpenUI calls**. The build separately checks **74 installed Drupal components**.
 
 [Meal planner](https://ronaldtebrake.github.io/drupal_mcp_apps/#live) brings together the 14 common calls in the [OpenUI syntax guide](https://www.openui.com/docs/openui-lang/syntax). The live Drupal adapter passes **12/12 interaction cases** and **59/59 program and validation cases** in the pinned OpenUI 1.0 suite. These checks use the upstream fixture library and simulated tools.
 

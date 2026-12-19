@@ -4,42 +4,45 @@ WEBVTT
 OpenUI for Drupal renders AI replies
 with your site’s own components.
 
-00:00:05.178 --> 00:00:08.906
-For this demo, we set up Umami,
-Drupal’s sample food magazine,
+00:00:05.090 --> 00:00:08.852
+We built this demo with Umami,
+Drupal’s sample food magazine.
 
-00:00:08.947 --> 00:00:11.654
-and connected its recipes
-to Drupal AI Chatbot.
-
-00:00:11.894 --> 00:00:14.595
-Here, the chatbot compares pasta and soup.
-
-00:00:14.950 --> 00:00:16.320
-Can we make it quicker?
-
-00:00:16.980 --> 00:00:20.122
-One line swaps the pasta
-for mushrooms on toast.
-
-00:00:20.240 --> 00:00:21.610
-The soup stays put.
-
-00:00:21.900 --> 00:00:23.966
-Try that same answer in your browser.
-
-00:00:24.170 --> 00:00:25.876
+00:00:08.920 --> 00:00:10.626
 The conversation is recorded.
 
-00:00:25.980 --> 00:00:27.942
+00:00:10.670 --> 00:00:12.600
 Drupal runs right here in the tab.
 
-00:00:28.130 --> 00:00:30.963
+00:00:12.640 --> 00:00:14.190
+I ask for a quicker main.
+
+00:00:14.230 --> 00:00:17.383
+One line of OpenUI changes
+the pasta to toast.
+
+00:00:17.460 --> 00:00:18.700
+The soup stays put.
+
+00:00:18.740 --> 00:00:21.573
 Switch to Spanish,
 and Drupal finds the translation.
 
-00:00:31.120 --> 00:00:33.738
+00:00:21.640 --> 00:00:24.220
 A reader without access gets no preview.
+
+00:00:24.260 --> 00:00:26.250
+Try the table in the component browser.
+
+00:00:26.290 --> 00:00:27.894
+I’ll serve the toast first.
+
+00:00:27.990 --> 00:00:31.380
+Drupal renders all 82
+standard OpenUI components,
+
+00:00:31.420 --> 00:00:33.887
+and passes all 12 interaction tests.
 
 00:00:34.020 --> 00:00:36.499
 Let’s plan a menu with
@@ -105,9 +108,9 @@ without another model call.
 The menu we built with OpenUI
 becomes a draft in Drupal Canvas.
 
-00:01:24.130 --> 00:01:26.945
-Here’s the full editor,
-with one block per recipe.
+00:01:24.190 --> 00:01:27.251
+Now here’s that menu in
+Drupal’s full Canvas editor.
 
 00:01:27.340 --> 00:01:29.419
 I’ll switch just the toast to Kitchen.
@@ -119,25 +122,25 @@ There’s our twelve-minute prep time.
 And I’ll move the soup
 up to serve it first.
 
-00:01:36.140 --> 00:01:38.120
-What if we serve the toast first?
+00:01:36.140 --> 00:01:37.680
+Remember the pasta and soup?
 
-00:01:38.160 --> 00:01:40.265
-Try the table in the component browser.
+00:01:37.720 --> 00:01:40.583
+Here’s the original reply
+in Drupal AI Chatbot.
 
-00:01:40.490 --> 00:01:43.880
-Drupal renders all 82
-standard OpenUI components,
-
-00:01:43.920 --> 00:01:46.387
-and passes all 12 interaction tests.
-
-00:01:46.740 --> 00:01:49.330
+00:01:41.120 --> 00:01:43.710
 In Codex, the same
 OpenUI renderer displays
 
-00:01:49.370 --> 00:01:51.402
+00:01:43.750 --> 00:01:45.817
 Drupal cards through an MCP app.
+
+00:01:47.130 --> 00:01:49.080
+Watch what happens when I pick the quiche.
+
+00:01:49.120 --> 00:01:50.527
+The soup stays put.
 
 00:01:51.442 --> 00:01:53.313
 That’s OpenUI for Drupal,

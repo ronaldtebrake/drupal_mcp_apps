@@ -18,12 +18,12 @@ OpenUI for Drupal renders AI replies with your site’s own components. We conne
 The browser demo replays the conversation and runs Drupal live in your tab. No installation, account or API key is needed. **Watch 2 min** opens the captioned walkthrough without losing your place.
 
 1. Favourite the soup. Select **Find a quicker main**. A [one-line OpenUI edit](docs/buildathon/evidence/edit.openui) swaps the pasta for garlic mushrooms on toast. The soup keeps its heart.
-2. Select **Review these recipes**. Try **Español** and **Restricted**, then return to **English**. Choose **Plan these dishes** to take the toast and soup into Meal planner.
-3. At ten minutes, four recipes match. Choose **Up to 5 minutes** and compare **Prep time** with **Recipes**. The chart and table show the same two matches. Return to **Up to 10 minutes** to restore all four and the original pair.
-4. Choose **Review two dishes**, check the toast and soup, then **Create local draft**. OpenUI renders the two saved references in four Drupal view modes. Try **Guest menu**, **Kitchen**, **Shopping list** and **Print layout**.
-5. Return to **Guest menu** and select **Edit a recipe**. Change the toast’s prep time from 3 to 12 minutes and choose **Save revision**. The menu shows 12 minutes. The toast leaves the ten-minute View. Select **15 min** to bring it back.
-6. Select **Create Canvas page**. Set the toast block to **Kitchen** and choose **Move up** on the soup. The Canvas draft now serves soup first. The saved menu keeps its original order.
-7. **Try the same choice in the component browser.** Open [ImageGallery](https://ronaldtebrake.github.io/drupal_mcp_apps/?component=ImageGallery#compatibility), switch to **Table** and click **Toast first**. The first course in the Twig preview changes from soup to toast. Your Canvas page keeps its order.
+2. Select **Review these recipes**. Try **Español** and **Restricted**, then return to **English**.
+3. **Try the component browser.** Choose **Compatibility → Standard library**. Under **OpenUI component**, select **ImageGallery**, then **Table**. Click **Toast first**. Only the Twig preview changes. Select **Close** to return to Review.
+4. Choose **Plan these dishes** to take the toast and soup into Meal planner. At ten minutes, four recipes match. Choose **Up to 5 minutes** and compare **Prep time** with **Recipes**. The chart and table show the same two matches. Return to **Up to 10 minutes** to restore all four and the original pair.
+5. Choose **Review two dishes**, check the toast and soup, then **Create local draft**. OpenUI renders the two saved references in four Drupal view modes. Try **Guest menu**, **Kitchen**, **Shopping list** and **Print layout**.
+6. Return to **Guest menu** and select **Edit a recipe**. Change the toast’s prep time from 3 to 12 minutes and choose **Save revision**. The menu shows 12 minutes. The toast leaves the ten-minute View. Select **15 min** to bring it back.
+7. Select **Create Canvas page**. Set the toast block to **Kitchen** and choose **Move up** on the soup. The Canvas draft now serves soup first. The saved menu keeps its original order.
 
 ### Check OpenUI compatibility
 

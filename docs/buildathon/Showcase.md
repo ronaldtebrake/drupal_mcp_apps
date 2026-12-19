@@ -2,29 +2,35 @@
 
 [Watch the two-minute walkthrough](OpenUI-for-Drupal-Extended.mp4) · [Watch the one-minute cut](OpenUI-for-Drupal-Showcase.mp4) · [Try it in your browser](https://ronaldtebrake.github.io/drupal_mcp_apps/)
 
-OpenUI for Drupal renders AI replies with the site’s own components. We connected Drupal AI Chatbot to Umami, Drupal’s sample food magazine. Follow garlic mushrooms on toast and watercress soup from a chatbot reply into a meal plan, a saved Drupal menu and an editable Canvas page. Try reversing the serving order in the component browser, then see the same renderer in Codex.
+OpenUI for Drupal renders AI replies with the site’s own components. We connected Drupal AI Chatbot to Umami, Drupal’s sample food magazine.
+
+**1 · Try the demo.** Keep the soup and swap the pasta for mushrooms on toast. Explore the component browser, plan a meal and correct a recipe. Watch the saved menu update, then turn it into a Canvas draft.
+
+**2 · See it in Drupal.** Open the same menu in the full Canvas editor and move the soup first. Revisit the original pasta and soup in Drupal AI Chatbot, then change the main course in Codex through an MCP app.
 
 | Scene | Extended · 2:00 | Buildathon · 1:00 |
 | --- | --- | --- |
 | OpenUI for Drupal | 00:00 | 00:00 |
-| The Umami demo and Drupal AI Chatbot | 00:05 | 00:05 |
-| One OpenUI edit replaces the pasta | 00:14 | 00:09 |
-| Replay the answer, translate it and check access | 00:22 | — |
-| Plan these dishes with all 14 common OpenUI calls | 00:34 | 00:15 |
-| One Drupal View supplies the chart and the table | 00:37 | 00:21 |
-| Review and confirm the draft | 00:47 | 00:27 |
-| Drupal view modes for the same two recipes | 00:52 | 00:28 |
+| **1 · Try the Umami demo** | **00:05** | **00:05** |
+| One OpenUI edit replaces the pasta | 00:12 | 00:09 |
+| Translation and access checks | 00:17 | — |
+| Component browser · 82 standard components and 12 interaction cases | 00:24 | 00:13 |
+| Plan these dishes with all 14 common OpenUI calls | 00:34 | 00:19 |
+| One Drupal View supplies the chart and the table | 00:37 | 00:22 |
+| Review and confirm the draft | 00:47 | — |
+| Drupal view modes for the same two recipes | 00:52 | 00:27 |
 | Living answers after a recipe revision | 01:04 | 00:31 |
-| Two editable recipe blocks in Drupal Canvas | 01:20 | 00:37 |
-| Component browser · 82 standard components and 12 interaction cases | 01:36 | 00:43 |
-| The same renderer in Drupal and Codex | 01:47 | 00:50 |
+| Create a Canvas draft | 01:20 | 00:37 |
+| **2 · The full Drupal Canvas editor** | **01:24** | **00:38** |
+| The original reply in Drupal AI Chatbot | 01:36 | 00:43 |
+| Drupal cards in Codex through an MCP app | 01:41 | 00:47 |
 | OpenUI as a native Drupal renderer | 01:52 | 00:54 |
 
 Both MP4s include 1080p video, stereo sound, selectable English captions and chapter markers.
 
 | Cut | Captions | Chapters | Cover |
 | --- | --- | --- | --- |
-| Buildathon | [WebVTT](OpenUI-for-Drupal-Showcase.en.vtt) | [WebVTT](OpenUI-for-Drupal-Showcase.chapters.vtt) | [Drupal AI Chatbot](OpenUI-for-Drupal-Showcase.jpg) |
+| Buildathon | [WebVTT](OpenUI-for-Drupal-Showcase.en.vtt) | [WebVTT](OpenUI-for-Drupal-Showcase.chapters.vtt) | [Dinner picker](OpenUI-for-Drupal-Showcase.jpg) |
 | Extended | [WebVTT](OpenUI-for-Drupal-Extended.en.vtt) | [WebVTT](OpenUI-for-Drupal-Extended.chapters.vtt) | [Guest menu](OpenUI-for-Drupal-Extended.jpg) |
 
 ## What the numbers mean
@@ -40,21 +46,21 @@ Both MP4s include 1080p video, stereo sound, selectable English captions and cha
 
 ## What was recorded
 
-- **Drupal AI Chatbot and Codex.** The [original Drupal recording](evidence/Drupal-AI-continuous.mp4) shows the comparison and follow-up. The [Codex recording](evidence/MCP-App-continuous.mp4) shows the Drupal Umami tool, the composer and a user browsing the MCP App. Both hosts use the same OpenUI renderer. The compact line in the margin is the sandbox equivalent of the [recorded assignment](evidence/edit.openui).
-- **Browser demo.** The conversation is a replay. Drupal, PHP and SQLite run in the tab. We recorded one session through Review, Meal planner, a saved menu, a recipe revision and the Canvas draft. The edit trims waits and speeds up some interactions. No hosted model or API key is needed to repeat these steps.
-- **Component browser.** We recorded a separate session of the same Umami demo with the standard library enabled. Drupal resolves the gallery images from Media. Switching to Table loads a separate soup and toast example. The click updates the first course in that example only.
+- **Drupal AI Chatbot and Codex.** The [original Drupal recording](evidence/Drupal-AI-continuous.mp4) shows the comparison and follow-up. The [Codex recording](evidence/MCP-App-continuous.mp4) shows the Drupal Umami tool, the composer and a user browsing the MCP App. Both hosts use the same OpenUI renderer. In Codex, **Next recipe** replaces pasta with quiche and keeps the watercress soup. The compact line in the margin is the sandbox equivalent of the [recorded assignment](evidence/edit.openui).
+- **Browser demo.** Dinner picker replays two recorded replies. Drupal, PHP and SQLite run in the tab. We recorded the dinner picker, component browser and meal planner in separate takes of the same Umami demo. The edit trims waits and speeds up some interactions. No hosted model or API key is needed to repeat these steps.
+- **Component browser.** Drupal resolves the gallery images from Media. Switching to Table loads a separate soup and toast example. The click updates the first course in that example only.
 - **Full Drupal Canvas editor.** The visual editor runs on a separate local Drupal 11.4.15 site with Canvas 1.14.2. We set up the same menu, recipe IDs and 12-minute revision there. The sites do not exchange data. In the extended cut the editor changes the toast to Kitchen. Both cuts show the toast moving below the soup.
 - **Production.** The cuts use the [original film’s](README.md) animated branding, English narration generated with ElevenLabs and the original instrumental score, *Kitchen Light*. See the [Umami photo credits](README.md#credits).
 
 ## Reproduce the result
 
 1. In the [dinner picker](https://ronaldtebrake.github.io/drupal_mcp_apps/), choose **Find a quicker main**, then **Review these recipes**. Try **Español** and **Restricted**, then return to **English**.
-2. Select **Plan these dishes**. The planner starts with the toast and soup in *Dinner in a hurry*. Choose **Up to 5 minutes**. The View filters four recipes down to two. Switch from **Prep time** to **Recipes**. Return to **Up to 10 minutes** to bring the soup back.
-3. Choose **Review two dishes** and check both titles. Confirm with **Create local draft**. Drupal saves references to the toast (20) and soup (4).
-4. Switch through **Guest menu**, **Kitchen**, **Shopping list** and **Print layout**. Tick the mushrooms on the shopping list. Return to **Guest menu**.
-5. Choose **Edit a recipe**, change the toast’s prep time from 3 to 12 and select **Save revision**. The toast stays on the menu. Its **In View** value changes to **No**. Raise the limit to **15 min** to see it qualify again.
-6. Choose **Create Canvas page**. Set the toast to **Kitchen**, then choose **Move down**. The Canvas page serves soup first. The menu keeps its original order. [Run Drupal Studio with Canvas](../../examples/umami-site/README.md#drupal-studio-and-canvas) to use the full visual editor and its Layers menu.
-7. **Try the same choice in the component browser.** Open [ImageGallery](https://ronaldtebrake.github.io/drupal_mcp_apps/?component=ImageGallery#compatibility), switch to **Table** and click **Toast first**. The first course in the Twig preview changes from soup to toast. Your Canvas page keeps its order.
+2. **Try the component browser.** Choose **Compatibility → Standard library**. Under **OpenUI component**, select **ImageGallery**, then **Table**. Click **Toast first**. Only the Twig preview changes. Select **Close** to return to Review.
+3. Select **Plan these dishes**. The planner starts with the toast and soup in *Dinner in a hurry*. Choose **Up to 5 minutes**. The View filters four recipes down to two. Switch from **Prep time** to **Recipes**. Return to **Up to 10 minutes** to bring the soup back.
+4. Choose **Review two dishes** and check both titles. Confirm with **Create local draft**. Drupal saves references to the toast (20) and soup (4).
+5. Switch through **Guest menu**, **Kitchen**, **Shopping list** and **Print layout**. Tick the mushrooms on the shopping list. Return to **Guest menu**.
+6. Choose **Edit a recipe**, change the toast’s prep time from 3 to 12 and select **Save revision**. The toast stays on the menu. Its **In View** value changes to **No**. Raise the limit to **15 min** to see it qualify again.
+7. Choose **Create Canvas page**. Set the toast to **Kitchen**, then choose **Move down**. The Canvas page serves soup first. The menu keeps its original order. [Run Drupal Studio with Canvas](../../examples/umami-site/README.md#drupal-studio-and-canvas) to use the full visual editor and its Layers menu.
 
 [Browser guide](../sandbox.md) · [Walkthrough checks](../../examples/sandbox/story-smoke.mjs) · [Meal planner checks](../../examples/sandbox/live-smoke.mjs) · [Component browser checks](../../examples/sandbox/standard-smoke.mjs) · [Native site checks](../../examples/sandbox/site-smoke.mjs) · [Checksums](SHA256SUMS)
 
@@ -62,15 +68,13 @@ Both MP4s include 1080p video, stereo sound, selectable English captions and cha
 
 **00:00** OpenUI for Drupal renders AI replies with your site’s own components.
 
-**00:05** For this demo, we connected Drupal’s chatbot to Umami’s recipes.
+**00:05** In our Umami demo, Drupal renders recorded replies in your browser.
 
-**00:09** I ask for a quicker main. One line of OpenUI changes the pasta to toast.
+**00:09** One click swaps pasta for toast. The soup stays put.
 
-**00:14** The soup stays put.
+**00:13** Try all 82 standard OpenUI components. Drupal passes all 12 interaction tests.
 
-**00:15** Let’s plan a menu with those same two dishes.
-
-**00:18** The meal planner uses all 14 common OpenUI calls.
+**00:19** Let’s plan a menu with those same two dishes.
 
 **00:22** One Drupal View powers both the chart and the table.
 
@@ -86,9 +90,11 @@ Both MP4s include 1080p video, stereo sound, selectable English captions and cha
 
 **00:41** And I’ll move the soup up to serve it first.
 
-**00:44** Try all 82 standard OpenUI components. Drupal passes all 12 interaction tests.
+**00:43** Here’s the original reply in Drupal AI Chatbot.
 
-**00:51** The same renderer works in Codex.
+**00:47** In Codex, an MCP app renders the same Drupal cards.
+
+**00:51** I’ll switch to quiche and keep the soup.
 
 **00:54** OpenUI for Drupal, a renderer built on native Drupal features.
 
@@ -96,25 +102,23 @@ Both MP4s include 1080p video, stereo sound, selectable English captions and cha
 
 **00:00** OpenUI for Drupal renders AI replies with your site’s own components.
 
-**00:05** For this demo, we set up Umami, Drupal’s sample food magazine, and connected its recipes to Drupal AI Chatbot.
+**00:05** We built this demo with Umami, Drupal’s sample food magazine.
 
-**00:12** Here, the chatbot compares pasta and soup.
+**00:09** The conversation is recorded.
 
-**00:15** Can we make it quicker?
+**00:11** Drupal runs right here in the tab.
 
-**00:17** One line swaps the pasta for mushrooms on toast.
+**00:13** I ask for a quicker main. One line of OpenUI changes the pasta to toast.
 
-**00:20** The soup stays put.
+**00:17** The soup stays put.
 
-**00:22** Try that same answer in your browser.
+**00:19** Switch to Spanish, and Drupal finds the translation.
 
-**00:24** The conversation is recorded.
+**00:22** A reader without access gets no preview.
 
-**00:26** Drupal runs right here in the tab.
+**00:24** Try the table in the component browser. I’ll serve the toast first.
 
-**00:28** Switch to Spanish, and Drupal finds the translation.
-
-**00:31** A reader without access gets no preview.
+**00:28** Drupal renders all 82 standard OpenUI components, and passes all 12 interaction tests.
 
 **00:34** Let’s plan a menu with those same two dishes.
 
@@ -152,7 +156,7 @@ Both MP4s include 1080p video, stereo sound, selectable English captions and cha
 
 **01:20** The menu we built with OpenUI becomes a draft in Drupal Canvas.
 
-**01:24** Here’s the full editor, with one block per recipe.
+**01:24** Now here’s that menu in Drupal’s full Canvas editor.
 
 **01:27** I’ll switch just the toast to Kitchen.
 
@@ -160,10 +164,10 @@ Both MP4s include 1080p video, stereo sound, selectable English captions and cha
 
 **01:33** And I’ll move the soup up to serve it first.
 
-**01:36** What if we serve the toast first? Try the table in the component browser.
+**01:36** Remember the pasta and soup? Here’s the original reply in Drupal AI Chatbot.
 
-**01:40** Drupal renders all 82 standard OpenUI components, and passes all 12 interaction tests.
+**01:41** In Codex, the same OpenUI renderer displays Drupal cards through an MCP app.
 
-**01:47** In Codex, the same OpenUI renderer displays Drupal cards through an MCP app.
+**01:47** Watch what happens when I pick the quiche. The soup stays put.
 
 **01:51** That’s OpenUI for Drupal, a renderer built around native Drupal features, from Twig templates and permissions to Views and Canvas.

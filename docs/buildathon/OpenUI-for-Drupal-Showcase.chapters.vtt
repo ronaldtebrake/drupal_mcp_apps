@@ -3,19 +3,19 @@ WEBVTT
 00:00:00.000 --> 00:00:04.800
 OpenUI for Drupal
 
-00:00:04.800 --> 00:00:08.633
-Drupal AI Chatbot on Umami
+00:00:04.800 --> 00:00:09.067
+1 · Try the Umami demo
 
-00:00:08.633 --> 00:00:14.967
+00:00:09.067 --> 00:00:12.800
 A quicker main
 
-00:00:14.967 --> 00:00:17.667
-Plan these dishes
+00:00:12.800 --> 00:00:19.267
+82 OpenUI components and 12 interaction cases
 
-00:00:17.667 --> 00:00:21.367
-All 14 common OpenUI calls
+00:00:19.267 --> 00:00:21.633
+Meal planner
 
-00:00:21.367 --> 00:00:26.633
+00:00:21.633 --> 00:00:26.633
 One View for the chart and table
 
 00:00:26.633 --> 00:00:30.567
@@ -24,14 +24,17 @@ Guest and Kitchen view modes
 00:00:30.567 --> 00:00:36.933
 Living answers
 
-00:00:36.933 --> 00:00:43.100
-Two blocks in Drupal Canvas
+00:00:36.933 --> 00:00:38.133
+The Canvas draft
 
-00:00:43.100 --> 00:00:49.967
-82 OpenUI components and 12 interaction cases
+00:00:38.133 --> 00:00:43.100
+2 · The full Drupal Canvas editor
 
-00:00:49.967 --> 00:00:53.667
-The renderer in Drupal and Codex
+00:00:43.100 --> 00:00:46.633
+The original reply in Drupal AI Chatbot
 
-00:00:53.667 --> 00:01:00.000
+00:00:46.633 --> 00:00:53.733
+Drupal in Codex through an MCP app
+
+00:00:53.733 --> 00:01:00.000
 OpenUI and native Drupal features
