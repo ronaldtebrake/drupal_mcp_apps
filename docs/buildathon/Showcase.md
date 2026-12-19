@@ -6,7 +6,7 @@ OpenUI for Drupal renders AI replies with the site’s own components. We connec
 
 **1 · Try the demo.** Keep the soup and swap the pasta for mushrooms on toast. Explore the component browser, plan a meal and correct a recipe. Watch the saved menu update, then turn it into a Canvas draft.
 
-**2 · See it in Drupal.** Open the same menu in the full Canvas editor and move the soup first. Revisit the original pasta and soup in Drupal AI Chatbot, then change the main course in Codex through an MCP app.
+**2 · See it in Drupal.** Open the same menu in the full Canvas editor and move the soup first. Revisit the original pasta and soup in Drupal AI Chatbot, then mark the pasta as a favourite in Codex. The MCP app remembers that choice when the pasta comes back.
 
 | Scene | Extended · 2:00 | Buildathon · 1:00 |
 | --- | --- | --- |
@@ -24,7 +24,7 @@ OpenUI for Drupal renders AI replies with the site’s own components. We connec
 | Create a Canvas draft | 01:20 | 00:37 |
 | **2 · The full Drupal Canvas editor** | **01:24** | **00:38** |
 | The original reply in Drupal AI Chatbot | 01:36 | 00:43 |
-| Drupal cards in Codex through an MCP app | 01:41 | 00:47 |
+| Codex · Keep a favourite while browsing Drupal recipes | 01:41 | 00:47 |
 | OpenUI as a native Drupal renderer | 01:52 | 00:54 |
 
 Both MP4s include 1080p video, stereo sound, selectable English captions and chapter markers.
@@ -47,7 +47,7 @@ Both MP4s include 1080p video, stereo sound, selectable English captions and cha
 
 ## What was recorded
 
-- **Drupal AI Chatbot and Codex.** The [original Drupal recording](evidence/Drupal-AI-continuous.mp4) shows the comparison and follow-up. The [Codex recording](evidence/MCP-App-continuous.mp4) shows the Drupal Umami tool, the composer and a user browsing the MCP App. Both hosts use the same OpenUI renderer. In Codex, **Next recipe** replaces pasta with quiche and keeps the watercress soup. The compact line in the margin is the sandbox equivalent of the [recorded assignment](evidence/edit.openui).
+- **Drupal AI Chatbot and Codex.** The [original Drupal recording](evidence/Drupal-AI-continuous.mp4) shows the comparison and follow-up. The [Codex recording](evidence/MCP-App-continuous.mp4) shows the Drupal Umami tool, the composer and a user browsing the MCP App. Both hosts use the same OpenUI renderer. In Codex, the user selects the heart on the pasta, then clicks **Next recipe** four times. Quiche, pizza and curry pass by while the soup stays put. The pasta returns with the red heart still selected. We trimmed a visit to the ingredients list between the pizza and curry. The [uncut recording](evidence/MCP-App-continuous.mp4) shows the original sequence. The compact line in the margin is the sandbox equivalent of the [recorded assignment](evidence/edit.openui).
 - **Browser demo.** Dinner picker replays two saved AI replies. PHP 8.4 runs in WebAssembly and boots Drupal 11 with SQLite in the tab. Drupal renders the cards, checks permissions, runs the View and saves revisions locally. The film combines takes of the same Umami demo and trims loading time. No hosted model or API key is needed.
 - **Access check.** Review starts as the Umami editor. [The sandbox](../../examples/sandbox/sandbox.php) switches to a separate [restricted account](../../examples/sandbox/images.php) and asks Drupal to render the same OpenUI composition. The reader lacks **Render configured content through OpenUI**. Drupal returns no preview HTML. The sandbox contains only public sample data.
 - **Component browser.** Drupal resolves the gallery images from Media. Switching to Table loads a separate soup and toast example. The click updates the first course in that example only.
@@ -63,6 +63,8 @@ Both MP4s include 1080p video, stereo sound, selectable English captions and cha
 5. Switch through **Guest menu**, **Kitchen**, **Shopping list** and **Print layout**. Tick the mushrooms on the shopping list. Return to **Guest menu**.
 6. In **Guest menu**, select **Edit a recipe**. Change the toast’s prep time from 3 to 12 minutes and choose **Save revision**. The saved menu still has both dishes and shows the new time. Select **View matches**. Only the soup meets the ten-minute limit. Select **15 min** to bring the toast back, then **All dishes** to return to the full menu.
 7. Choose **Create Canvas page**. Set the toast to **Kitchen**, then choose **Move down**. The Canvas page serves soup first. The menu keeps its original order. [Run Drupal Studio with Canvas](../../examples/umami-site/README.md#drupal-studio-and-canvas) to use the full visual editor and its Layers menu.
+
+**Try the Codex interaction.** In the [local MCP picker](../../README.md#try-it-on-a-live-drupal-site), select the pasta’s heart and choose **Next recipe** four times. The marked pasta comes back. In the [browser demo](../sandbox.md), choose **Find a quicker main** first. That demo includes toast as a fifth main. Mark the toast and choose **Next recipe** five times to see the same behaviour.
 
 [Browser guide](../sandbox.md) · [Walkthrough checks](../../examples/sandbox/story-smoke.mjs) · [Meal planner checks](../../examples/sandbox/live-smoke.mjs) · [Component browser checks](../../examples/sandbox/standard-smoke.mjs) · [Native site checks](../../examples/sandbox/site-smoke.mjs) · [Checksums](SHA256SUMS)
 
@@ -92,9 +94,9 @@ Both MP4s include 1080p video, stereo sound, selectable English captions and cha
 
 **00:43** Here’s the original reply in Drupal AI Chatbot.
 
-**00:47** In Codex, an MCP app renders the same Drupal cards.
+**00:47** In Codex, I’ll mark the pasta as a favourite.
 
-**00:51** I’ll switch to quiche and keep the soup.
+**00:51** Four clicks later, the heart’s still there.
 
 **00:54** OpenUI for Drupal, a renderer built on native Drupal features.
 
@@ -162,8 +164,10 @@ Both MP4s include 1080p video, stereo sound, selectable English captions and cha
 
 **01:36** Remember the pasta and soup? Here’s the original reply in Drupal AI Chatbot.
 
-**01:41** In Codex, the same OpenUI renderer displays Drupal cards through an MCP app.
+**01:41** In Codex, an MCP app renders the same Drupal cards.
 
-**01:47** Watch what happens when I pick the quiche. The soup stays put.
+**01:45** I’ll tap the heart on the pasta, then browse the other mains.
+
+**01:49** Back to the pasta. The heart’s still there.
 
 **01:51** That’s OpenUI for Drupal, a renderer built around native Drupal features, from Twig templates and permissions to Views and Canvas.

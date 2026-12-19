@@ -12,7 +12,7 @@ OpenUI for Drupal renders AI replies with the site’s own components. We connec
 
 Review the pair and confirm a draft. OpenUI renders both recipes in four Drupal view modes. Correct the toast’s prep time from 3 to 12 minutes. The menu shows the new time. Select **View matches** and only the soup appears. Raise the limit to **15 min** and the toast returns. Choose **All dishes** and create a Canvas draft.
 
-**Chapter 2 · See it in Drupal.** The full Canvas editor opens at **00:38** in the showcase and **01:24** in the walkthrough. We set up the same menu and revision on a separate Drupal site. After the editor, see the original reply in Drupal AI Chatbot. In Codex, an MCP app uses the same OpenUI renderer to display Drupal cards. Choose another main and the soup stays in place.
+**Chapter 2 · See it in Drupal.** The full Canvas editor opens at **00:38** in the showcase and **01:24** in the walkthrough. We set up the same menu and revision on a separate Drupal site. After the editor, see the original reply in Drupal AI Chatbot. In Codex, an MCP app uses the same OpenUI renderer to display Drupal cards. Mark the pasta as a favourite. Four clicks on **Next recipe** bring it back with its red heart still selected. The soup stays in place throughout.
 
 ## Renderer compatibility
 
