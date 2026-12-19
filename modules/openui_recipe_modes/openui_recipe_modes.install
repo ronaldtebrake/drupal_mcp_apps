@@ -1,0 +1,31 @@
+<?php
+
+/**
+ * @file
+ * Uninstall support for Umami recipe view modes.
+ */
+
+use Drupal\openui_recipe_modes\RecipeModes;
+
+/**
+ * Implements hook_uninstall().
+ */
+function openui_recipe_modes_uninstall(bool $is_syncing): void {
+  if ($is_syncing) {
+    return;
+  }
+  // Removed modes must never resolve to the site's default recipe display.
+  $config = \Drupal::configFactory()->getEditable('openui_content.settings');
+  $bindings = $config->get('bindings') ?? [];
+  foreach ($bindings as $key => $binding) {
+    if (($binding['entity_type'] ?? NULL) === 'node' && ($binding['bundle'] ?? NULL) === 'recipe' && array_intersect(RecipeModes::MODES, $binding['view_modes'] ?? [])) {
+      $bindings[$key]['view_modes'] = array_values(array_diff($binding['view_modes'], RecipeModes::MODES));
+      if (!$bindings[$key]['view_modes']) {
+        unset($bindings[$key]);
+      }
+    }
+  }
+  if (array_values($bindings) !== ($config->get('bindings') ?? [])) {
+    $config->set('bindings', array_values($bindings))->save();
+  }
+}

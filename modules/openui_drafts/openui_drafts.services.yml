@@ -1,0 +1,4 @@
+services:
+  openui_drafts.collection:
+    class: Drupal\openui_drafts\CollectionDrafts
+    arguments: ['@openui.sessions', '@openui.catalog', '@openui.composition', '@entity_type.manager', '@entity.repository', '@current_user', '@datetime.time', '@database']

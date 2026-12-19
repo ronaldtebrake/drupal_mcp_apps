@@ -1,0 +1,5 @@
+openui_canvas.create:
+  route_name: openui_canvas.create
+  base_route: entity.node.canonical
+  title: 'Create Canvas page'
+  weight: 20

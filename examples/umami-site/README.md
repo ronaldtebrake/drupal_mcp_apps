@@ -11,6 +11,19 @@ for installation. Choose a **new directory** outside both checkouts.
 
 ## Drupal Studio and Canvas
 
+The `--studio` installer copies reusable OpenUI integrations from the
+renderer checkout. The sample application adds three modules under
+`web/modules/custom` and registers [its own View](recipes-view.php).
+
+| Companion module | Responsibility |
+| --- | --- |
+| [Recipe displays](../../modules/openui_recipe_modes/README.md) | Guest menu, kitchen, shopping checklist and print view modes |
+| [Collection drafts](../../modules/openui_drafts/README.md) | Review a selection and store ordered references in an unpublished node |
+| [Canvas handoff](../../modules/openui_drafts_canvas/README.md) | Create a page from that collection and edit the example's card layout |
+
+These modules are only included in the Studio profile. The HTTP and MCP
+examples keep their smaller module sets.
+
 Use this profile for the native Drupal editing workflow. From
 `drupal_mcp_apps`, create a fresh site and start its local server.
 

@@ -5,7 +5,7 @@ https://github.com/ronaldtebrake/drupal_mcp_apps/tree/main/examples/sandbox
 
 Drupal renderer
 https://www.drupal.org/project/openui
-https://git.drupalcode.org/project/openui/-/tree/d9be8f2f6962bd3a88e28d08fdb93b94afd35410
+https://git.drupalcode.org/project/openui/-/tree/0664f50e7a8709b70ef280e637740ff3fade648a
 
 Standard call names and positional argument order from the OpenUI 0.20.3 library
 https://github.com/thesysdev/openui/tree/d347e541969ff2757e9f699977e5177bbfa3eb97/packages/react-ui

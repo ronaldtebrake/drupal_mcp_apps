@@ -80,7 +80,17 @@ try {
   $zip->addFile(__DIR__ . '/sandbox.php', 'web/sandbox.php');
   $zip->addFile("$root/web/autoload.php", 'web/autoload.php');
   $zip->addFile("$root/web/sites/default/default.services.yml", 'web/sites/default/default.services.yml');
-  foreach (['vendor', 'web/core', 'web/modules/custom/openui_umami', 'web/modules/contrib/openui', 'web/modules/contrib/canvas', 'web/sites/default/files'] as $path) {
+  foreach ([
+    'vendor',
+    'web/core',
+    'web/modules/custom/openui_umami',
+    'web/modules/custom/openui_drafts',
+    'web/modules/custom/openui_drafts_canvas',
+    'web/modules/custom/openui_recipe_modes',
+    'web/modules/contrib/openui',
+    'web/modules/contrib/canvas',
+    'web/sites/default/files',
+  ] as $path) {
     $directory = "$root/$path";
     $files = new RecursiveIteratorIterator(new RecursiveDirectoryIterator($directory, FilesystemIterator::SKIP_DOTS));
     foreach ($files as $file) {

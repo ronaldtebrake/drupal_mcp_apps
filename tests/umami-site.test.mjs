@@ -59,6 +59,28 @@ test('installer rejects destinations inside either checkout through symlinked pa
   }
 });
 
+test('Studio installs the editorial workflow alongside the reusable renderer', async (t) => {
+  if (spawnSync('php', ['--version']).status !== 0) { t.skip('PHP is needed for the installation helper.'); return; }
+  const directory = await mkdtemp(join(tmpdir(), 'openui-studio-manifest-'));
+  t.after(() => rm(directory, { recursive: true, force: true }));
+  await mkdir(join(directory, 'private'));
+  await writeFile(join(directory, 'composer.json'), JSON.stringify({ repositories: [], require: {} }));
+  const prepared = spawnSync('php', [
+    join(source, 'examples/umami-site/prepare.php'), 'project', source, directory, '8910', '0', '1',
+  ], { encoding: 'utf8' });
+  assert.equal(prepared.status, 0, prepared.stderr);
+  assert.deepEqual((await readdir(join(directory, 'packages/openui/modules'))).sort(),
+    ['openui_canvas', 'openui_content', 'openui_elements', 'openui_views']);
+  const custom = join(directory, 'web/modules/custom');
+  const examples = ['openui_drafts', 'openui_drafts_canvas', 'openui_recipe_modes', 'openui_umami'];
+  assert.deepEqual((await readdir(custom)).sort(), examples);
+  for (const id of examples) {
+    const file = id + '.info.yml';
+    assert.deepEqual(await readFile(join(custom, id, file)), await readFile(join(source, 'modules', id, file)));
+    assert.equal((await readdir(join(custom, id))).includes('tests'), false);
+  }
+});
+
 test('new project manifest pins the promised core release and excludes fixture/dependency trees', async (t) => {
   if (spawnSync('php', ['--version']).status !== 0) { t.skip('PHP is needed for the installation helper.'); return; }
   const directory = await mkdtemp(join(tmpdir(), 'openui-bootstrap-manifest-'));

@@ -1,0 +1,13 @@
+langcode: en
+status: true
+dependencies:
+  module:
+    - node
+  enforced:
+    module:
+      - openui_recipe_modes
+id: node.openui_shopping
+label: 'Shopping list'
+description: ''
+targetEntityType: node
+cache: true

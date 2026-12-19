@@ -1,0 +1,38 @@
+<?php
+
+/**
+ * @file
+ * Sets up the collection display using existing site view modes.
+ */
+
+use Drupal\Core\Config\FileStorage;
+use Drupal\Core\Config\PreExistingConfigException;
+use Drupal\Core\Config\StorageInterface;
+use Drupal\Core\Entity\Entity\EntityViewDisplay;
+use Drupal\Core\Entity\Entity\EntityViewMode;
+use Drupal\openui_drafts\Install\Requirements\CollectionRequirements;
+
+/**
+ * Implements hook_install().
+ */
+function openui_drafts_install(bool $is_syncing): void {
+  if ($is_syncing) {
+    return;
+  }
+  // Programmatic installs can skip the normal install requirements check.
+  if ($conflicts = CollectionRequirements::conflicts()) {
+    throw PreExistingConfigException::create('openui_drafts', [StorageInterface::DEFAULT_COLLECTION => $conflicts]);
+  }
+  // Core installs optional config after this hook. Bring that step forward
+  // only to choose the initial view mode. Never change an existing display.
+  if (!EntityViewMode::load('node.card') || \Drupal::service('config.storage')->exists('core.entity_view_display.node.openui_collection.default')) {
+    return;
+  }
+  \Drupal::service('config.installer')->installOptionalConfig(new FileStorage(__DIR__ . '/config/optional'));
+  $display = EntityViewDisplay::load('node.openui_collection.default');
+  $items = $display?->getComponent('field_openui_items');
+  if (($items['type'] ?? NULL) === 'entity_reference_entity_view' && $items['settings']['view_mode'] === 'teaser') {
+    $items['settings']['view_mode'] = 'card';
+    $display->setComponent('field_openui_items', $items)->save();
+  }
+}

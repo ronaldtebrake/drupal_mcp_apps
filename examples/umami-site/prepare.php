@@ -105,7 +105,7 @@ if ($operation === 'project') {
   // Keep the standard HTTP and MCP installers' minimal snapshots intact.
   $studio = ($argv[6] ?? '') === '1';
   if ($studio) {
-    foreach (['openui_views', 'openui_drafts', 'openui_canvas', 'openui_recipe_modes', 'openui_elements'] as $extension) {
+    foreach (['openui_views', 'openui_canvas', 'openui_elements'] as $extension) {
       copyPackage("$openui/modules/$extension", "$snapshot/modules/$extension");
     }
   }
@@ -120,6 +120,10 @@ if ($operation === 'project') {
     }
   }
   $modules = ['openui_umami'];
+  if ($studio) {
+    // The sample editorial workflow belongs to this project, not the renderer.
+    array_push($modules, 'openui_recipe_modes', 'openui_drafts', 'openui_drafts_canvas');
+  }
   if ($mcp) {
     copyPackage($openui . '/modules/openui_mcp', $snapshot . '/modules/openui_mcp');
     $modules[] = 'openui_umami_mcp';

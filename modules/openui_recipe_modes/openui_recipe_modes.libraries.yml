@@ -1,0 +1,4 @@
+recipe:
+  css:
+    theme:
+      css/recipe.css: {}

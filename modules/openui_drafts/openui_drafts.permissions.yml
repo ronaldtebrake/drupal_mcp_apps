@@ -1,0 +1,4 @@
+create openui drafts:
+  title: 'Review and create OpenUI collection drafts'
+  description: 'Save the published nodes in your own OpenUI preview as an unpublished collection. Requires collection creation and editing access.'
+  restrict access: true

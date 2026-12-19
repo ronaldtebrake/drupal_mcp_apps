@@ -190,7 +190,8 @@ export function setupStudio({ request, recipes }, { showRecipe, first, followUp,
   function runView(schema) {
     view = createViewQuery({
       ...schema, controls: el('view-filters'), query,
-      onState({ minutes, args, ids, loading, error, program }) {
+      onState({ args, ids, loading, error, program }) {
+        const { minutes } = args;
         for (const button of all('[data-minutes]')) button.setAttribute('aria-pressed', Number(button.dataset.minutes) === minutes);
         el('work-label').textContent = 'Drupal Views · ' + Object.entries(args).map(([key, value]) => '$' + key + ' = ' + value).join(' · ');
         el('work-source').textContent = view.source;
@@ -385,7 +386,7 @@ export function setupStudio({ request, recipes }, { showRecipe, first, followUp,
     };
   }
   for (const button of all('[data-minutes]')) {
-    button.onclick = () => { if (ready) view.setMinutes(Number(button.dataset.minutes)); };
+    button.onclick = () => { if (ready) view.setFilter('minutes', Number(button.dataset.minutes)); };
   }
 
   el('quick').onclick = () => {

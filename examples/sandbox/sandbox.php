@@ -175,7 +175,7 @@ switch ($call['method']) {
   case 'canvas_mode':
     // The browser can move a block or choose an approved display. Only
     // Drupal supplies the node references and the rest of the block inputs.
-    $pages = \Drupal::service('openui_canvas.pages');
+    $pages = \Drupal::service('openui_drafts_canvas.pages');
     $storage = \Drupal::entityTypeManager()->getStorage('canvas_page');
     if ($call['method'] === 'canvas_create') {
       $snapshot = \Drupal::service('openui_drafts.collection')->snapshot($call['collection']);

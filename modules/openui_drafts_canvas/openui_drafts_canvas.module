@@ -1,0 +1,31 @@
+<?php
+
+/**
+ * @file
+ * Adds a handoff to the normal Drupal collection editing workflow.
+ */
+
+use Drupal\Core\Entity\EntityFormInterface;
+use Drupal\Core\Form\FormStateInterface;
+use Drupal\Core\Url;
+
+/**
+ * Implements hook_form_FORM_ID_alter() for the collection edit form.
+ */
+function openui_drafts_canvas_form_node_openui_collection_edit_form_alter(array &$form, FormStateInterface $form_state): void {
+  // The Navigation module can move local tasks into its overflow menu.
+  $editor = $form_state->getFormObject();
+  if (!$editor instanceof EntityFormInterface) {
+    return;
+  }
+  $node = $editor->getEntity();
+  $url = Url::fromRoute('openui_canvas.create', ['node' => $node->id()], ['language' => $node->language()]);
+  $form['openui_canvas'] = [
+    '#type' => 'link',
+    '#title' => t('Create Canvas page from saved collection'),
+    '#url' => $url,
+    '#weight' => -100,
+    '#attributes' => ['class' => ['button', 'openui-canvas-create']],
+    '#access' => $url->access(NULL, TRUE),
+  ];
+}

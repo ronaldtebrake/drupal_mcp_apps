@@ -1,0 +1,13 @@
+langcode: en
+status: true
+dependencies:
+  module:
+    - node
+  enforced:
+    module:
+      - openui_recipe_modes
+id: node.openui_kitchen
+label: Kitchen
+description: ''
+targetEntityType: node
+cache: true

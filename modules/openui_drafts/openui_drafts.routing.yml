@@ -1,0 +1,12 @@
+openui_drafts.review:
+  path: '/openui/collection/{session_id}'
+  defaults:
+    _form: '\Drupal\openui_drafts\Form\CollectionForm'
+    _title: 'Create a collection from this preview'
+  requirements:
+    _user_is_logged_in: 'TRUE'
+    _permission: 'create openui drafts,render openui content,use mcp apps composer'
+    _entity_create_access: 'node:openui_collection'
+    session_id: '[a-f0-9]{48}'
+  options:
+    no_cache: true

@@ -1,0 +1,8 @@
+name: OpenUI collection drafts for Canvas
+type: module
+description: 'Create editable, unpublished Drupal Canvas pages from saved OpenUI collections.'
+package: OpenUI examples
+core_version_requirement: ^11.4.8
+dependencies:
+  - openui:openui_canvas
+  - openui_drafts:openui_drafts

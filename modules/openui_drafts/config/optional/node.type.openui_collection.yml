@@ -1,0 +1,10 @@
+langcode: en
+status: true
+dependencies: { }
+name: 'OpenUI collection'
+type: openui_collection
+description: 'An ordered collection of content from this site.'
+help: null
+new_revision: true
+preview_mode: 1
+display_submitted: false

@@ -1,0 +1,10 @@
+name: OpenUI recipe view modes
+type: module
+description: 'Provides menu, kitchen, shopping and print displays for Umami recipes.'
+package: OpenUI examples
+core_version_requirement: ^11.4
+dependencies:
+  - openui:openui_content
+  - drupal:node
+  - drupal:options
+  - drupal:text

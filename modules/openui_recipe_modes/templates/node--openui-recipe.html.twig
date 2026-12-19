@@ -1,0 +1,32 @@
+{#
+/**
+ * @file
+ * Shared Umami recipe template. Only configured, access-checked fields render.
+ */
+#}
+{{ attach_library('openui_recipe_modes/recipe') }}
+{% set variant = view_mode|replace({'openui_': ''}) %}
+<article{{ attributes.addClass('node', 'node--type-recipe', 'node--view-mode-' ~ view_mode|clean_class, 'openui-recipe', 'openui-recipe--' ~ variant) }}>
+  {{ content.field_media_image }}
+  {{ title_prefix }}
+  {% if label %}
+    <h2{{ title_attributes.addClass('openui-recipe__title') }}>
+      {% if url and variant != 'print' %}
+        <a href="{{ url }}" rel="bookmark">{{ label }}</a>
+      {% else %}
+        {{ label }}
+      {% endif %}
+    </h2>
+  {% endif %}
+  {{ title_suffix }}
+  {{ content.field_summary }}
+  <div class="openui-recipe__facts">
+    {{ content.field_preparation_time }}
+    {{ content.field_cooking_time }}
+    {{ content.field_number_of_servings }}
+    {{ content.field_difficulty }}
+  </div>
+  <div{{ content_attributes.addClass('openui-recipe__details') }}>
+    {{ content|without('field_media_image', 'field_summary', 'field_preparation_time', 'field_cooking_time', 'field_number_of_servings', 'field_difficulty') }}
+  </div>
+</article>

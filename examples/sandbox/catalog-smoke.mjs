@@ -183,7 +183,8 @@ try {
     await denied('elements_preview', { session_id: demo.session_id, composition: [text] });
     await denied('preview', { session_id: demo.session_id, composition: [text] });
     await denied('preview', { session_id: elements.session_id, composition: [recipe] });
-    const { name, filters } = await request('filters');
+    const { name, filters, viewMode, layout, limit } = await request('filters');
+    check(viewMode === 'card' && layout === 'columns' && limit === 6, 'Unexpected recipe View display.');
     const defaults = Object.fromEntries(filters.map(({ id, value }) => [id, value]));
     const starter = filters.find(f => f.id === 'category').options.find(o => o.label === 'Starters');
     const query = async args => (await request('query', { name, args: { ...defaults, ...args } })).ids.join(',');

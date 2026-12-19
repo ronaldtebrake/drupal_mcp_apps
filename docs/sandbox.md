@@ -60,7 +60,7 @@ The live adapter passes **12/12 interaction cases and 59/59 program and validati
   available. **Restricted reader** clears the preview and replays the program for
   an account without content rendering permission.
 - To save directly from Review, choose **Editor · English** and **Save as draft**.
-  Review the selected dishes, then confirm. [OpenUI drafts](https://git.drupalcode.org/project/openui/-/tree/d9be8f2f6962bd3a88e28d08fdb93b94afd35410/modules/openui_drafts)
+  Review the selected dishes, then confirm. [OpenUI drafts](../modules/openui_drafts/README.md)
   consumes a single-use token and saves a title and ordered node references.
   Drupal reopens the saved selection with the current access checks.
 - On the saved menu choose **Edit a recipe**. Change the mushroom toast
@@ -73,11 +73,11 @@ The live adapter passes **12/12 interaction cases and 59/59 program and validati
   the preview never edits the collection or calls a model. Other view modes
   and Canvas always use the full pair.
 - Try **Guest menu**, **Kitchen**, **Shopping list** and **Print layout**.
-  Each [display](https://git.drupalcode.org/project/openui/-/tree/d9be8f2f6962bd3a88e28d08fdb93b94afd35410/modules/openui_recipe_modes)
+  Each [display](../modules/openui_recipe_modes/README.md)
   uses Drupal formatters. Checklist selections are local to the current
   display. Quantities remain grouped by dish. Print uses the text from the
   rendered print view mode so the browser can paginate the paper copy.
-- **Create Canvas page** makes a separate unpublished page in Drupal Canvas.
+- [**Create Canvas page**](../modules/openui_drafts_canvas/README.md) makes a separate unpublished page in Drupal Canvas.
   Each reference becomes a card block with its own UUID. Set the toast
   to **Kitchen**, move it down and return to the menu. Open the Canvas
   page again. The saved block order and view modes survive reopening.
@@ -87,7 +87,7 @@ The live adapter passes **12/12 interaction cases and 59/59 program and validati
 - [Drupal Views](https://ronaldtebrake.github.io/drupal_mcp_apps/#views)
   discovers the exposed filters of the Drupal View. Set the limit to
   15 minutes, **Easy** and **Main courses**. OpenUI binds the controls to
-  state and runs the [approved query](https://git.drupalcode.org/project/openui/-/tree/d9be8f2f6962bd3a88e28d08fdb93b94afd35410/modules/openui_views)
+  state and runs the [approved query](https://git.drupalcode.org/project/openui/-/tree/0664f50e7a8709b70ef280e637740ff3fade648a/modules/openui_views)
   again. The adapter returns up to six readable IDs. Each card is checked
   again on render. The limit excludes cooking time.
 
@@ -112,7 +112,7 @@ No account, model key or local installation is required.
 The [same dinner picker](../examples/umami-codex/browser/picker.mjs) used in the MCP
 example builds an OpenUI Lang program from the readable recipe catalog.
 The [host](../examples/sandbox/app.js) runs the unmodified browser renderer from the
-[pinned drupal/openui revision](https://git.drupalcode.org/project/openui/-/tree/d9be8f2f6962bd3a88e28d08fdb93b94afd35410).
+[pinned drupal/openui revision](https://git.drupalcode.org/project/openui/-/tree/0664f50e7a8709b70ef280e637740ff3fade648a).
 Its `@Set` actions select the recipe and ingredient fields. The
 [worker transport](../examples/sandbox/transport.js) sends each selected composition to the
 [Drupal kernel](../examples/sandbox/sandbox.php) in this tab. The Umami demo account, OpenUI
@@ -121,7 +121,7 @@ behaviours are active. A sandboxed iframe displays the result.
 
 The [replay code](../examples/sandbox/stream.js)
 feeds cumulative OpenUI Lang source to `renderer.update()` with
-`streaming: true`. The [streaming parser](https://git.drupalcode.org/project/openui/-/blob/d9be8f2f6962bd3a88e28d08fdb93b94afd35410/ui/stream-parser.js)
+`streaming: true`. The [streaming parser](https://git.drupalcode.org/project/openui/-/blob/0664f50e7a8709b70ef280e637740ff3fade648a/ui/stream-parser.js)
 resolves the layout first and then the main. The sandbox waits for Drupal to
 render the pasta before sending the soup statement in smaller chunks. The
 [build](../examples/sandbox/build.mjs) reads the 589 ms interval between
@@ -136,9 +136,9 @@ The build extracts the
 questions, text and OpenUI Lang blocks from the recording. The host calls
 `renderer.triggerAction()` and receives the question through `onToAssistant`.
 When that dispatch completes, it passes the recorded assignment to
-`renderer.patch()`. The [renderer](https://git.drupalcode.org/project/openui/-/blob/d9be8f2f6962bd3a88e28d08fdb93b94afd35410/ui/patch.js)
+`renderer.patch()`. The [renderer](https://git.drupalcode.org/project/openui/-/blob/0664f50e7a8709b70ef280e637740ff3fade648a/ui/patch.js)
 uses OpenUI Lang’s `mergeStatements`. Drupal validates and renders the full
-pair again. The [preview](https://git.drupalcode.org/project/openui/-/blob/d9be8f2f6962bd3a88e28d08fdb93b94afd35410/ui/preview-frame.js)
+pair again. The [preview](https://git.drupalcode.org/project/openui/-/blob/0664f50e7a8709b70ef280e637740ff3fade648a/ui/preview-frame.js)
 replaces just the changed column. The heart lets you see what stayed in place.
 
 After the edit, the host passes the accepted main’s ID to the dinner picker

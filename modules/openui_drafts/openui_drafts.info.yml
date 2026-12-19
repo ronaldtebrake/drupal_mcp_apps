@@ -1,0 +1,9 @@
+name: OpenUI collection drafts
+type: module
+description: 'Review the nodes in a preview and save their references in an unpublished collection.'
+package: OpenUI examples
+core_version_requirement: ^11.4
+dependencies:
+  - drupal:field
+  - drupal:node
+  - openui:openui_content

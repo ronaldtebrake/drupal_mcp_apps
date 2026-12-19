@@ -17,6 +17,10 @@ function mustReject(callable $inspect): void {
 // These examples are synthetic. Do not copy tokens or build credentials here.
 inspectBytes('Author <test@example.invalid>');
 inspectMemberName('web/core/lib/Drupal/Core/Site/Settings.php');
+foreach (['openui_recipe_modes', 'openui_drafts', 'openui_drafts_canvas'] as $module) {
+  inspectMemberName("web/modules/custom/$module/$module.info.yml");
+}
+mustReject(fn() => inspectMemberName('web/modules/custom/openui_drafts_private/site.php'));
 foreach (['/Users/example/build', 'ghp_' . str_repeat('Q', 36), json_encode(['password' => str_repeat('0', 48)])] as $canary) {
   mustReject(fn() => inspectBytes($canary));
 }

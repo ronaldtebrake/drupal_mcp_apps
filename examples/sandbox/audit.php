@@ -77,7 +77,7 @@ function inspectMemberName(string $name): void {
     return;
   }
   // Every path component must be nonempty and cannot begin with a dot.
-  $source = '~^(?:vendor|web/core|web/modules/(?:custom/openui_umami|contrib/(?:canvas|openui)))(?:/[\w+@-][\w.+@-]*)+$~D';
+  $source = '~^(?:vendor|web/core|web/modules/(?:custom/openui_(?:umami|drafts|drafts_canvas|recipe_modes)|contrib/(?:canvas|openui)))(?:/[\w+@-][\w.+@-]*)+$~D';
   checkPublic(preg_match($source, $name) === 1, 'Unexpected archive path');
   $sensitive = '~/(?:private|node_modules|assets/scaffold/files)/' .
     '|/(?:auth|site|[^/]*(?:credentials|secret)[^/]*)\.(?:json|txt|ya?ml)$' .

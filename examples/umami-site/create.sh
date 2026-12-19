@@ -83,7 +83,7 @@ if (( mcp )); then
 fi
 OPENUI_DEMO_ROOT="$target" "${drush[@]}" --root="$target/web" --uri="http://127.0.0.1:$port" php:script tools/umami-site/setup.php
 if (( studio )); then
-  "${drush[@]}" --root="$target/web" --uri="http://127.0.0.1:$port" en openui_views openui_drafts openui_recipe_modes openui_canvas openui_elements -y
+  "${drush[@]}" --root="$target/web" --uri="http://127.0.0.1:$port" en openui_views openui_recipe_modes openui_drafts_canvas openui_elements -y
   "${drush[@]}" --root="$target/web" --uri="http://127.0.0.1:$port" php:script "$source_dir/examples/umami-site/studio.php"
 fi
 "${drush[@]}" --root="$target/web" --uri="http://127.0.0.1:$port" cr

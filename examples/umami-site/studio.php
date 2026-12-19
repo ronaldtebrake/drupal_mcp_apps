@@ -13,7 +13,7 @@ if (!$role || !is_file(dirname(DRUPAL_ROOT) . '/private/site.json')) {
 $modules = \Drupal::service('extension.list.module');
 require $modules->getPath('openui_recipe_modes') . '/examples/enable.php';
 require __DIR__ . '/../sandbox/follow-up.php';
-require $modules->getPath('openui_views') . '/examples/umami.php';
+require __DIR__ . '/recipes-view.php';
 foreach ([
   'query openui views', 'create openui drafts', 'create openui_collection content',
   'view own unpublished content', 'edit own openui_collection content',

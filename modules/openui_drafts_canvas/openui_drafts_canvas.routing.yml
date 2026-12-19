@@ -1,0 +1,13 @@
+openui_canvas.create:
+  path: '/node/{node}/openui-canvas'
+  defaults:
+    _form: '\Drupal\openui_drafts_canvas\Form\CreatePageForm'
+    _title: 'Create Canvas page'
+  requirements:
+    _custom_access: 'openui_drafts_canvas.pages:access'
+    node: '\d+'
+  options:
+    no_cache: true
+    parameters:
+      node:
+        type: entity:node

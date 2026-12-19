@@ -1,0 +1,33 @@
+<?php
+
+/**
+ * @file
+ * Theme integration for the optional Umami displays.
+ */
+
+use Drupal\openui_recipe_modes\RecipeModes;
+
+/**
+ * Implements hook_theme().
+ */
+function openui_recipe_modes_theme(): array {
+  $hooks = [];
+  foreach (RecipeModes::MODES as $mode) {
+    $hooks['node__recipe__' . $mode] = [
+      'base hook' => 'node',
+      'template' => 'node--openui-recipe',
+    ];
+  }
+  return $hooks;
+}
+
+/**
+ * Implements hook_openui_component_build_alter().
+ */
+function openui_recipe_modes_openui_component_build_alter(array &$build, array $node): void {
+  $mode = $node['props']['view_mode'] ?? NULL;
+  if (in_array($node['component'], ['openui_content:entity', 'openui_content:field'], TRUE)
+    && ($node['props']['entity_type'] ?? NULL) === 'node' && in_array($mode, RecipeModes::MODES, TRUE)) {
+    RecipeModes::checkDisplay($mode);
+  }
+}

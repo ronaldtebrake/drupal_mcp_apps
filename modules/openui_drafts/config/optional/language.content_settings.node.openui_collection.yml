@@ -1,0 +1,15 @@
+langcode: en
+status: true
+dependencies:
+  config:
+    - node.type.openui_collection
+  module:
+    - content_translation
+third_party_settings:
+  content_translation:
+    enabled: true
+id: node.openui_collection
+target_entity_type_id: node
+target_bundle: openui_collection
+default_langcode: current_interface
+language_alterable: true

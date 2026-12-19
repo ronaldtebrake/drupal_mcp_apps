@@ -1,6 +1,6 @@
 # Timing the OpenUI stream
 
-See the [judge’s guide](compatibility.md) for native component counts and [language coverage](https://git.drupalcode.org/project/openui/-/blob/d9be8f2f6962bd3a88e28d08fdb93b94afd35410/docs/coverage.md) for the renderer tests.
+See the [judge’s guide](compatibility.md) for native component counts and [language coverage](https://git.drupalcode.org/project/openui/-/blob/0664f50e7a8709b70ef280e637740ff3fade648a/docs/coverage.md) for the renderer tests.
 
 ## Reproduce the checks
 
@@ -19,7 +19,7 @@ speeds. The measurement excludes browser paint and model generation.
 ## What changed in the stream
 
 The original preview retrieved many small stylesheet and script assets one
-at a time over MCP. The [manifest](https://git.drupalcode.org/project/openui/-/blob/d9be8f2f6962bd3a88e28d08fdb93b94afd35410/src/AssetManifest.php) can now include
+at a time over MCP. The [manifest](https://git.drupalcode.org/project/openui/-/blob/0664f50e7a8709b70ef280e637740ff3fade648a/src/AssetManifest.php) can now include
 up to 192 KiB of newly attached or changed files. Unchanged versioned assets
 can come from the session cache. Larger files use the existing chunk API.
 

@@ -1,0 +1,8 @@
+services:
+  openui_drafts_canvas.pages:
+    class: Drupal\openui_drafts_canvas\CollectionPages
+    arguments: ['@entity_type.manager', '@openui_canvas.cards', '@current_user', '@database', '@Drupal\canvas\AutoSave\AutoSaveManager']
+  # Preserve the service ID used by sites with an existing handoff.
+  openui_canvas.pages:
+    alias: openui_drafts_canvas.pages
+    public: true
