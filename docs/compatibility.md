@@ -15,7 +15,7 @@ The [Renderer rubric](https://www.burnthechat.com/leaderboard/) gives equal weig
 
 | Criterion | Try it | What to look for |
 | --- | --- | --- |
-| OpenUI Lang coverage | In **Meal planner**, try **Next pair**, then choose **Up to 5 minutes**. Switch from **Prep time** to **Recipes**. | The pair changes without a new query. The filter reruns Drupal Views, taking the result from four recipes to two. The tabs share the same rows. **See OpenUI source** shows the program. |
+| OpenUI Lang coverage | In **Meal planner**, try **Next pair**, then choose **Up to 5 minutes**. Switch from **Recipes** to **Prep time**. | The pair changes without a new query. The filter reruns Drupal Views, taking the result from four recipes to two. The tabs share the same rows. **See OpenUI source** shows the program. |
 | Streaming | [Open Dinner picker](https://ronaldtebrake.github.io/drupal_mcp_apps/#dinner). Pause on the first card. Resume, favourite the soup and ask for a quicker main. | The first card arrives before the full answer. A one-line edit swaps the main. The soup keeps its heart. **Inspect OpenUI Lang** shows the source, timing, requests and DOM changes. |
 | Native code and ease of use | [Review](https://ronaldtebrake.github.io/drupal_mcp_apps/#studio) the same recipes in Spanish and as a restricted reader. Try [Views](https://ronaldtebrake.github.io/drupal_mcp_apps/#views) or follow the [Canvas steps](../README.md#quick-start-for-judges). | The same references produce different Drupal output according to account, language, display and revision. [The integration example](https://git.drupalcode.org/project/openui/-/blob/1.0.x/modules/openui_elements/README.md) shows the browser API. |
 

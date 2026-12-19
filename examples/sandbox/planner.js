@@ -21,7 +21,7 @@ export const plannerProgram = fromReview => [
   'b = recipes.order[($offset + 1) % count]',
   'pair = TextContent(count > 1 ? recipes.titles[a] + " + " + recipes.titles[b] : "Choose a limit with at least two matches.", "small-heavy")',
   'check = Mutation("review_menu", {title: $title, ids: [recipes.ids[a], recipes.ids[b]]})',
-  'results = Tabs([TabItem("chart", "Prep time", chart), TabItem("table", "Recipes", table)])',
+  'results = Tabs([TabItem("table", "Recipes", table), TabItem("chart", "Prep time", chart)])',
   'chart = BarChart(recipes.titles, [Series("Minutes", recipes.times)], "grouped", "Recipe", "Preparation", 100)',
   'table = Table([Col("Recipe", recipes.titles), Col("Minutes", recipes.times, "number")])',
 ];

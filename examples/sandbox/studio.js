@@ -29,6 +29,7 @@ export function setupStudio({ request, recipes }, { showRecipe, first, followUp,
   let plannedPair;
   let menuLimit = 10, menuDishes, menuSchema;
   let generation = 0, changed = false, token, ready = false;
+  let matchesOnly = false;
   const planner = setupPlanner(request, (record, minutes) => {
     draft = record;
     menuLimit = minutes;
@@ -154,11 +155,26 @@ export function setupStudio({ request, recipes }, { showRecipe, first, followUp,
     return (await query(schema.name, { ...defaults, minutes })).ids;
   }
 
-  // Re-run the Drupal View independently of the collection and its renderer.
+  // Only the guest preview can be filtered. The collection, other view
+  // modes and Canvas always use the complete, ordered pair.
+  for (const id of ['all-dishes', 'view-matches']) {
+    el(id).onclick = () => {
+      const filtered = id === 'view-matches';
+      if (!ready || section !== 'menu' || display !== 'guest' || matchesOnly === filtered) return;
+      matchesOnly = filtered;
+      select('menu');
+    };
+  }
+
+  // With the full menu selected, update membership without remounting its cards.
   for (const button of all('[data-limit]')) {
     button.onclick = () => {
       const minutes = Number(button.dataset.limit);
       if (!ready || section !== 'menu' || minutes === menuLimit) return;
+      if (matchesOnly) {
+        menuLimit = minutes;
+        return select('menu');
+      }
       const current = generation;
       busy(true);
       run(async () => {
@@ -218,7 +234,17 @@ export function setupStudio({ request, recipes }, { showRecipe, first, followUp,
       menuSchema = schema;
       const summary = displayMenu({ draft, page: arranging ? page : null, dishes, matches, minutes: menuLimit, mode: display, move, setMode });
       message = message || summary;
-      programLines = arranging ? canvasProgram(page.items) : menuProgram(ids, display === 'guest');
+      const visible = matchesOnly ? ids.filter(id => matches.includes(id)) : ids;
+      if (matchesOnly) {
+        if (!visible.length) {
+          el('live-source').hidden = el('expanded').hidden = true;
+          report('No menu dishes match. Raise the time limit or choose All dishes.', 'empty');
+          return busy(false);
+        }
+        frame.toggleAttribute('data-single', visible.length === 1);
+        message = 'Drupal Views · ' + visible.length + ' of ' + ids.length + ' menu dishes in ' + menuLimit + ' minutes or less';
+      }
+      programLines = arranging ? canvasProgram(page.items) : menuProgram(visible, display === 'guest');
     }
     compact = createCompactLibrary(session.catalog, section === 'canvas' ? canvasAliases : {
       Columns: 'openui_content:columns',
@@ -231,7 +257,7 @@ export function setupStudio({ request, recipes }, { showRecipe, first, followUp,
 
   function languageMessage() {
     return audience === 'es' ? 'Spanish translation · Same OpenUI program'
-      : 'Two recipe IDs · Drupal supplies every title, image and link';
+      : 'Umami editor · Drupal allows this user to render both recipes through OpenUI';
   }
 
   function select(name, language = 'en', message) {
@@ -245,6 +271,12 @@ export function setupStudio({ request, recipes }, { showRecipe, first, followUp,
     const live = section === 'live';
     const menu = section === 'menu';
     const studio = section === 'studio';
+    const canFilter = menu && display === 'guest' && !!draft;
+    if (!canFilter) matchesOnly = false;
+    el('menu-scope').hidden = !canFilter;
+    el('all-dishes').setAttribute('aria-pressed', String(!matchesOnly));
+    el('view-matches').setAttribute('aria-pressed', String(matchesOnly));
+    frame.removeAttribute('data-single');
     const views = section === 'views';
     for (const link of all('#sections a')) {
       if (link.hash === '#menu') link.hidden = !draft && !menu;
@@ -270,7 +302,8 @@ export function setupStudio({ request, recipes }, { showRecipe, first, followUp,
     el('view-guide').hidden = !views;
     el('menu-guide').hidden = el('displays').hidden = !menu;
     el('canvas-guide').hidden = section !== 'canvas';
-    el('expanded').hidden = views;
+    el('live-source').hidden = language === 'limited';
+    el('expanded').hidden = views || language === 'limited';
     el('print').hidden = !menu || display !== 'print';
     el('menu-save').hidden = !!draft;
     el('to-canvas').hidden = !draft;
@@ -281,18 +314,18 @@ export function setupStudio({ request, recipes }, { showRecipe, first, followUp,
     for (const button of all('[data-audience]')) button.setAttribute('aria-pressed', button.dataset.audience === language);
     for (const button of all('[data-mode]')) button.setAttribute('aria-pressed', button.dataset.mode === display);
     el('quick').hidden = !studio || language !== 'en' || mainId !== '3';
+    el('work-source').textContent = el('work-label').textContent = el('canonical').textContent = '';
     if (language === 'limited') {
       run(async () => {
         const { session_id } = await request('start', { audience: language });
         const result = await request('preview', { session_id, composition, audience: language });
         if (current !== generation) return;
         if (result.denied !== true || result.html) throw new Error('Expected an access denial.');
-        report('Access denied. ' + result.error, 'denied');
+        report('Access denied. The restricted reader lacks the Drupal permission “Render configured content through OpenUI”.', 'denied');
         busy(false);
       });
       return;
     }
-    el('work-source').textContent = el('work-label').textContent = el('canonical').textContent = '';
     run(() => load(current, message));
   }
 

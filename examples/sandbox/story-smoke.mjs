@@ -116,7 +116,7 @@ try {
   await limit.selectOption('10');
   await pair.filter({ hasText: reviewedPair }).waitFor();
   assert.deepEqual(await page.evaluate(() => window.limits.slice(-3)), [10, 5, 10]);
-  await planner.getByRole('tab', { name: 'Recipes' }).click();
+  assert.equal(await planner.getByRole('tab', { name: 'Recipes' }).getAttribute('aria-selected'), 'true');
   const rows = planner.locator('[role="tabpanel"]:visible tbody tr');
   assert.equal(await rows.count(), 4);
   assert.match(await rows.nth(0).innerText(), main);
@@ -160,6 +160,35 @@ try {
   assert.equal(await receipt(), draft);
   await privateState();
 
+  // Scope the preview to the menu's intersection with the actual View.
+  await click('#view-matches');
+  await ready();
+  await guests.first().filter({ hasText: soup }).waitFor();
+  assert.equal(await guests.count(), 1);
+  assert.match(await source(), /RecipeCard\("4"\)/);
+  assert.doesNotMatch(await source(), /RecipeCard\("20"\)/);
+  assert.equal(await page.locator('#view-matches').getAttribute('aria-pressed'), 'true');
+  await page.setViewportSize({ width: 375, height: 800 });
+  await fits();
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await click('[data-limit="5"]');
+  await ready();
+  assert.equal(await page.locator('#work-frame').isVisible(), false);
+  assert.equal(await page.locator('#live-source').isVisible(), false);
+  assert.match(await page.locator('#work-status').innerText(), /No menu dishes/);
+  await click('[data-limit="15"]');
+  await ready();
+  await guests.nth(1).waitFor();
+  assert.match(await guests.first().innerText(), /12 minutes/i);
+  assert.equal(await source(), program);
+  assert.equal(await receipt(), draft);
+  await click('[data-limit="10"]');
+  await ready();
+  await click('#all-dishes');
+  await ready();
+  await guests.nth(1).waitFor();
+  assert.equal(await source(), program);
+  assert.equal(await receipt(), draft);
   // The View checks membership independently. Filtering must leave the saved menu mounted.
   const guest = await guests.first().elementHandle();
   await click('[data-limit="15"]');

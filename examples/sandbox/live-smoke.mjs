@@ -70,7 +70,9 @@ try {
   await status('2 recipes in 5 minutes');
   assert.equal(await bars.count(), 2);
   assert.equal((await calls()).filter(name => name === 'query').length, 2);
-  await frame.getByRole('tab', { name: 'Prep time' }).press('ArrowRight');
+  await frame.getByRole('tab', { name: 'Recipes' }).press('ArrowRight');
+  await bars.first().waitFor();
+  await frame.getByRole('tab', { name: 'Prep time' }).press('ArrowLeft');
   const rows = frame.locator('[role="tabpanel"]:visible tbody tr');
   await rows.nth(1).waitFor();
   assert.equal(await rows.count(), 2);

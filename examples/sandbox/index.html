@@ -34,11 +34,11 @@
       <h1 id="intro-title">OpenUI <em>for Drupal</em></h1>
       <div id="stream-guide">
         <p>OpenUI renders AI replies with your site’s own components.</p>
-        <p class="explain">We connected Drupal AI Chatbot to Umami, Drupal’s sample food magazine. This demo replays the conversation and renders the cards live in your tab.</p>
+        <p class="explain">WebAssembly runs Drupal 11 in your browser. Drupal renders Umami’s recipes live from saved chatbot replies.</p>
       </div>
       <div id="chat-guide" hidden>
         <p>Try the recipe cards. Favourite the soup, then ask for a quicker main. The soup keeps its heart when the pasta changes.</p>
-        <p class="explain">Drupal renders these Umami cards live from a recorded chatbot reply. <code>@ToAssistant</code> sends the follow-up to the replay.</p>
+        <p class="explain">Drupal renders the cards in this tab using PHP and SQLite. <code>@ToAssistant</code> sends the follow-up to the replay.</p>
       </div>
       <div id="browse-guide" hidden>
         <h1>What goes with <em>watercress soup?</em></h1>
@@ -147,7 +147,7 @@
     <section class="intro">
       <div id="edit-guide">
         <h1>Keep <em>this pair?</em></h1>
-        <p>OpenUI identifies the recipes. Drupal checks access and renders each card. Try Español or Restricted, then plan the English pair.</p>
+        <p>Preview the same OpenUI reply as two Drupal users. The editor can render recipes. The restricted reader lacks that permission.</p>
         <div class="controls">
           <button id="draft" class="primary">Save as draft</button>
           <button id="revise">Edit in Drupal</button>
@@ -180,6 +180,10 @@
             <tbody id="membership"></tbody>
           </table>
           <p class="explain" id="view-count" role="status"></p>
+          <div id="menu-scope" class="controls presets" role="group" aria-label="Dishes to preview" hidden>
+            <button id="all-dishes" aria-pressed="true" aria-controls="work-frame">All dishes</button>
+            <button id="view-matches" aria-pressed="false" aria-controls="work-frame">View matches</button>
+          </div>
           <p class="explain" id="try-edit"></p>
         </div>
         <a class="return" href="#studio">Back to review</a>
@@ -208,9 +212,10 @@
     <section id="workspace" aria-label="Live Drupal preview">
       <div id="toolbar">
         <div class="controls" role="group" aria-label="Preview as">
-          <button data-audience="en">English</button>
-          <button data-audience="es" lang="es">Español</button>
-          <button data-audience="limited">Restricted</button>
+          <strong>Preview as</strong>
+          <button data-audience="en">Editor · English</button>
+          <button data-audience="es" lang="es">Editor · Español</button>
+          <button data-audience="limited">Restricted reader</button>
         </div>
         <button id="quick">Find a quicker main</button>
       </div>

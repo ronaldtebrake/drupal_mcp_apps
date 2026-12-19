@@ -19,19 +19,21 @@ try {
 
   // Check real Drupal worker replies without recording session or review tokens.
   await page.addInitScript(() => {
-    window.proof = { creates: 0, queries: [] };
+    window.proof = { creates: 0, queries: [], limited: [], denials: 0 };
     const seen = new WeakSet();
     const post = Worker.prototype.postMessage;
     Worker.prototype.postMessage = function (message, ...args) {
       if (!seen.has(this)) {
         seen.add(this);
         this.addEventListener('message', ({ data: { result } }) => {
+          if (result?.denied && !result.html) window.proof.denials++;
           if (result?.published === false && result.ids) {
             window.proof.draft = { title: result.title, ids: result.ids.map(String), revision: result.revision };
           }
         });
       }
       const call = message.call;
+      if (call?.audience === 'limited') window.proof.limited.push(call.method);
       if (call?.method === 'create') window.proof.creates++;
       if (call?.method === 'query') window.proof.queries.push([call.name, call.args.minutes]);
       return post.call(this, message, ...args);
@@ -98,6 +100,10 @@ try {
   await page.locator('#work-status').filter({ hasText: /permission/i }).waitFor();
   assert.equal(await page.locator('#work-frame').isVisible(), false);
   assert.equal(await page.locator('#work-frame').getAttribute('srcdoc'), null);
+  assert.deepEqual((await proof()).limited, ['start', 'preview']);
+  assert.equal((await proof()).denials, 1);
+  assert.match(await page.locator('#work-status').innerText(), /Render configured content through OpenUI/);
+  assert.equal(await source(), '');
   await click('[data-audience="en"]');
   await card(soup);
 

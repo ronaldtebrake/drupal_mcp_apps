@@ -8,9 +8,9 @@
 
 OpenUI for Drupal renders AI replies with the site’s own components. We connected Drupal AI Chatbot to Umami’s recipes. Ask for a quicker main and watch one OpenUI edit replace the pasta with mushrooms on toast. The soup stays in place.
 
-**Chapter 1 · Try the demo.** In [the browser walkthrough](../sandbox.md#follow-the-walkthrough), choose **Review these recipes** and explore the component browser. Return to Review and choose **Plan these dishes** in English. A Drupal View supplies both the chart and the table. At five minutes, four matches become two. At ten, all four return and the planner suggests the toast and soup again.
+**Chapter 1 · Try the demo.** WebAssembly runs PHP, Drupal 11 and SQLite in the tab. The AI replies are prerecorded. Drupal renders each card live. In [the walkthrough](../sandbox.md#follow-the-walkthrough), select **Restricted reader** to see Drupal check a second account. Switch back to **Editor · English**, explore the component browser and choose **Plan these dishes**. A Drupal View returns four recipes at ten minutes and two at five. Each bar in the chart shows one recipe’s prep time.
 
-Review the pair and confirm a draft. OpenUI renders both recipes in four Drupal view modes. Correct the toast’s prep time from 3 to 12 minutes and the saved menu updates. The toast leaves the ten-minute View and returns at 15 minutes. Create a Canvas draft and move the soup first.
+Review the pair and confirm a draft. OpenUI renders both recipes in four Drupal view modes. Correct the toast’s prep time from 3 to 12 minutes. The menu shows the new time. Select **View matches** and only the soup appears. Raise the limit to **15 min** and the toast returns. Choose **All dishes** and create a Canvas draft.
 
 **Chapter 2 · See it in Drupal.** The full Canvas editor opens at **00:38** in the showcase and **01:24** in the walkthrough. We set up the same menu and revision on a separate Drupal site. After the editor, see the original reply in Drupal AI Chatbot. In Codex, an MCP app uses the same OpenUI renderer to display Drupal cards. Choose another main and the soup stays in place.
 

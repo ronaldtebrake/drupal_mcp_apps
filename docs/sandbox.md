@@ -6,12 +6,12 @@
 
 Choose **Watch 2 min** for the captioned walkthrough or **Watch 1 min** in the footer for the short showcase. [Chapters and transcripts](buildathon/Showcase.md) cover both films. To follow the same pair, start in a fresh tab at **Dinner picker**.
 
-1. **Keep the soup.** Choose **Find a quicker main** and then **Review these recipes**. Drupal renders the toast and soup from the OpenUI reply. Try **Español** for the translation and **Restricted** to see Drupal deny access. Return to **English**.
+1. **Keep the soup.** Choose **Find a quicker main** and then **Review these recipes**. Select **Restricted reader**. Drupal switches the preview to a second account without permission to render content through OpenUI. Try **Editor · Español** to see the translation. Return to **Editor · English** to plan the menu.
 2. **Try the component browser.** Choose **Compatibility → Standard library**. Under **OpenUI component**, select **ImageGallery**, then **Table**. Click **Toast first**. Only the Twig preview changes. Select **Close** to return to Review.
 3. **Plan these dishes.** Use this link in Review to carry the two recipe IDs into Meal planner. The menu name is **Dinner in a hurry**. At the ten-minute limit, four recipes qualify and OpenUI suggests the toast and soup.
-4. **Filter the View.** Choose **Up to 5 minutes**. Only the toast and pasta qualify. Compare the **Prep time** chart and **Recipes** table. Set **Up to 10 minutes** again. The View returns four recipes and the planner restores the toast and soup. The chart and table keep the View’s sort order.
+4. **Filter the View.** Choose **Up to 5 minutes**. The **Recipes** table shrinks from four rows to two. Only toast and pasta qualify. Return to **Up to 10 minutes** to bring back the soup. Open **Prep time** to compare the same results in minutes per recipe.
 5. **Save the pair.** Choose **Review two dishes** and check both titles. Only **Create local draft** saves the unpublished menu. OpenUI renders its references using **Guest menu**, **Kitchen**, **Shopping list** and **Print layout**. Try ticking an ingredient.
-6. **See a living answer.** Return to **Guest menu** and choose **Edit a recipe**. Change the toast’s prep time from 3 to 12 minutes. Choose **Save revision**. The menu updates and the toast’s **In View** value changes to **No**. Raise the limit to **15 min** to see **Yes** again. No new model call is needed.
+6. **See a living answer.** In **Guest menu**, select **Edit a recipe**. Change the toast’s prep time from 3 to 12 minutes and choose **Save revision**. The saved menu still has both dishes and shows the new time. Select **View matches**. Only the soup meets the ten-minute limit. Select **15 min** to bring the toast back, then **All dishes** to return to the full menu.
 7. **Arrange the Canvas draft.** Choose **Create Canvas page**, set the toast to **Kitchen** and select **Move up** for the soup. The film shows the full editor on a separate Drupal installation with the same recipes and revision. The sandbox lets you make those edits here using the block controls.
 
 The films also show a [recorded Codex session](buildathon/evidence/MCP-App-continuous.mp4). Its MCP App uses the same OpenUI renderer for Drupal cards. The browser demo runs independently of Codex.
@@ -21,7 +21,7 @@ The films also show a [recorded Codex session](buildathon/evidence/MCP-App-conti
 Opening [Meal planner directly](https://ronaldtebrake.github.io/drupal_mcp_apps/#live) starts **Friday supper** with the first two results in the View. **Plan these dishes** gives the reviewed pair priority whenever both qualify. In either case, **See OpenUI source** reveals the [sample program](../examples/sandbox/planner.js). It uses all 14 names in the [OpenUI syntax guide’s common signatures](https://www.openui.com/docs/openui-lang/syntax). The planner reads current recipe titles and times from Drupal in this tab.
 
 1. Choose **Next pair**. Local OpenUI state changes the two suggested dishes. The View count stays the same.
-2. Select **Up to 5 minutes**. The approved `quick_recipes` View runs again. In a fresh tab, four matches become two. Use the arrow keys to switch from chart to table.
+2. Select **Up to 5 minutes**. The approved `quick_recipes` View runs again. In a fresh tab, four matches become two. Use the arrow keys to switch between the table and chart.
 3. Clear the name and select **Review two dishes**. Check the validation message. Type a sample name, review again and confirm **Create local draft** to see the view modes and Canvas option.
 
 The [host](../examples/sandbox/live.js) runs the approved query and requests a review. Drupal rechecks the recipe references. The single-use confirmation stays in host memory and expires if the review changes. No field value goes to a model or external endpoint.
@@ -56,19 +56,22 @@ The live adapter passes **12/12 interaction cases and 59/59 program and validati
   main. Alternatively choose **Find a quicker main** in Review. In **Edit
   in Drupal**, choose either recipe and save its English title, difficulty
   or preparation time. The editor creates a published revision in this
-  disposable database. **Español** resolves the existing translation where
-  available. **Restricted** clears the preview and replays the program for
+  disposable database. **Editor · Español** resolves the existing translation where
+  available. **Restricted reader** clears the preview and replays the program for
   an account without content rendering permission.
-- To save directly from Review, choose **English** and **Save as draft**.
+- To save directly from Review, choose **Editor · English** and **Save as draft**.
   Review the selected dishes, then confirm. [OpenUI drafts](https://git.drupalcode.org/project/openui/-/tree/1.0.x/modules/openui_drafts)
   consumes a single-use token and saves a title and ordered node references.
   Drupal reopens the saved selection with the current access checks.
 - On the saved menu choose **Edit a recipe**. Change the mushroom toast
   from 3 to 12 minutes of prep. The menu refreshes and runs the 10-minute
   View again. The toast stays in the collection but leaves those results.
-  Choose **15 min** beside the menu. The same Drupal View runs again,
-  leaving the menu preview mounted. No model call or collection revision is
-  needed. The menu reads current recipes when editing or reopening in this tab.
+  In **Guest menu**, **View matches** intersects the saved IDs with the
+  fresh View results. OpenUI renders just the soup at **10 min**. At **5 min**
+  neither dish qualifies. At **15 min** both cards return. **All dishes**
+  keeps the full preview mounted while you check membership. Changing
+  the preview never edits the collection or calls a model. Other view modes
+  and Canvas always use the full pair.
 - Try **Guest menu**, **Kitchen**, **Shopping list** and **Print layout**.
   Each [display](https://git.drupalcode.org/project/openui/-/tree/1.0.x/modules/openui_recipe_modes)
   uses Drupal formatters. Checklist selections are local to the current

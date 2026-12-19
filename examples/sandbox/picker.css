@@ -325,6 +325,10 @@ button:disabled { opacity: .65; cursor: progress; }
 #toolbar, #live-source div { justify-content: space-between; }
 #toolbar, #work-status { margin-inline: .25rem; }
 #work-status { padding: .85rem 0; color: var(--muted); font-weight: 575; min-height: 3.25rem; }
+#work-frame[data-single] { width: calc(50% - .5rem); }
+@media (max-width: 40rem) {
+  #work-frame[data-single] { width: 100%; }
+}
 #work-status[data-code=error] { color: var(--accent); }
 #work-status[data-code=denied], #work-status[data-code=empty], #receipt {
   padding: 1.5rem;

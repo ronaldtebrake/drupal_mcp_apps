@@ -4,9 +4,9 @@ WEBVTT
 OpenUI for Drupal renders AI replies
 with your site’s own components.
 
-00:00:04.920 --> 00:00:09.072
-In our Umami demo, Drupal renders
-recorded replies in your browser.
+00:00:05.150 --> 00:00:08.224
+WebAssembly runs Drupal’s
+Umami demo in this tab.
 
 00:00:09.140 --> 00:00:12.928
 One click swaps pasta for toast.
@@ -22,23 +22,24 @@ Drupal passes all 12 interaction tests.
 Let’s plan a menu with
 those same two dishes.
 
-00:00:21.980 --> 00:00:24.814
-One Drupal View powers both
-the chart and the table.
+00:00:22.180 --> 00:00:23.930
+Four recipes drop to two.
 
-00:00:25.000 --> 00:00:26.730
-At ten minutes, the soup is back.
+00:00:23.970 --> 00:00:26.100
+At ten minutes, the soup returns.
 
 00:00:26.770 --> 00:00:30.176
 I save the pair, then switch from
 guest menu to kitchen instructions.
 
-00:00:30.650 --> 00:00:34.175
-Correct the prep time, and the menu
-updates without another model call.
+00:00:30.470 --> 00:00:32.320
+The toast now takes twelve minutes.
 
-00:00:34.510 --> 00:00:36.741
-Raise the limit to fifteen, and it’s back.
+00:00:32.360 --> 00:00:34.238
+Only the soup fits the filter.
+
+00:00:34.560 --> 00:00:36.738
+At fifteen, both recipes are back.
 
 00:00:37.030 --> 00:00:40.264
 In Drupal Canvas, each recipe

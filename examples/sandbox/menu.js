@@ -30,6 +30,8 @@ export function membership(dishes, matches, minutes) {
     cell(row, 'td', included ? 'Yes' : 'No').dataset.match = String(included);
     table.append(row);
   }
+  el('all-dishes').textContent = 'All dishes (' + dishes.length + ')';
+  el('view-matches').textContent = 'View matches (' + count + ')';
   el('view-count').textContent = count + ' of ' + dishes.length + ' dishes fit the ' + minutes + '-minute limit.';
   const prep = dishes[0].preparation_minutes;
   el('try-edit').textContent = prep > minutes && prep <= 15
@@ -49,7 +51,8 @@ function receipt(record, label) {
 
 // Only the ordered IDs enter OpenUI. All field formatting happens in Drupal.
 export function menuProgram(ids, sideBySide) {
-  if (ids.length !== 2 || !ids.every(id => /^[1-9]\d{0,18}$/.test(id))) throw new Error('Expected two Drupal recipe IDs.');
+  if ((ids.length !== 1 && ids.length !== 2) || !ids.every(id => /^[1-9]\d{0,18}$/.test(id))) throw new Error('Expected one or two Drupal recipe IDs.');
+  if (ids.length === 1) return ['root = Page([dish])', 'dish = RecipeCard("' + ids[0] + '")'];
   return [
     ...(sideBySide ? ['root = Page([pair])', 'pair = Columns(firstDish, secondDish)'] : ['root = Page([firstDish, secondDish])']),
     'firstDish = RecipeCard("' + ids[0] + '")',

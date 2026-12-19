@@ -8,11 +8,9 @@ with your site’s own components.
 We built this demo with Umami,
 Drupal’s sample food magazine.
 
-00:00:08.920 --> 00:00:10.626
-The conversation is recorded.
-
-00:00:10.670 --> 00:00:12.600
-Drupal runs right here in the tab.
+00:00:09.080 --> 00:00:12.094
+WebAssembly runs Drupal
+right here in your browser.
 
 00:00:12.640 --> 00:00:14.190
 I ask for a quicker main.
@@ -24,12 +22,12 @@ the pasta to toast.
 00:00:17.460 --> 00:00:18.700
 The soup stays put.
 
-00:00:18.740 --> 00:00:21.573
-Switch to Spanish,
-and Drupal finds the translation.
+00:00:18.740 --> 00:00:20.600
+Switch to a different Drupal account.
 
-00:00:21.640 --> 00:00:24.220
-A reader without access gets no preview.
+00:00:20.640 --> 00:00:24.180
+This reader lacks permission
+to render content through OpenUI.
 
 00:00:24.260 --> 00:00:26.250
 Try the table in the component browser.
@@ -48,18 +46,18 @@ and passes all 12 interaction tests.
 Let’s plan a menu with
 those same two dishes.
 
-00:00:36.800 --> 00:00:40.261
-Set a five-minute prep limit,
-and OpenUI runs a Drupal View.
+00:00:36.730 --> 00:00:39.034
+One Drupal View finds four recipes.
 
-00:00:40.530 --> 00:00:42.309
-Four recipes become two.
+00:00:39.150 --> 00:00:42.052
+At five minutes,
+only toast and pasta qualify.
 
-00:00:42.430 --> 00:00:44.764
-The chart and table show the same results.
+00:00:42.350 --> 00:00:43.908
+Ten brings back the soup.
 
-00:00:44.980 --> 00:00:46.786
-At ten minutes, the soup is back.
+00:00:44.380 --> 00:00:46.600
+Each bar shows prep time in minutes.
 
 00:00:47.100 --> 00:00:49.370
 I review the pair and confirm the draft.
@@ -79,32 +77,34 @@ ingredients and instructions.
 A field formatter turns the ingredients
 into a shopping checklist.
 
-00:01:02.430 --> 00:01:03.800
+00:01:02.430 --> 00:01:03.720
 There’s a print layout, too.
 
-00:01:04.050 --> 00:01:06.578
+00:01:03.760 --> 00:01:06.240
 But the toast actually
 takes twelve minutes.
 
-00:01:06.790 --> 00:01:09.210
+00:01:06.280 --> 00:01:08.660
 I’ll correct the recipe
 and save a new revision.
 
-00:01:09.410 --> 00:01:12.748
-The menu still has both dishes,
-and now it shows twelve.
+00:01:08.700 --> 00:01:10.910
+The saved menu now shows twelve minutes.
 
-00:01:12.890 --> 00:01:14.653
-The toast drops out of the View.
+00:01:10.950 --> 00:01:12.900
+Filter those dishes through Drupal Views.
 
-00:01:14.820 --> 00:01:17.051
-Raise the limit to fifteen, and it’s back.
+00:01:12.940 --> 00:01:15.470
+At ten minutes, only the soup qualifies.
 
-00:01:17.130 --> 00:01:20.152
+00:01:15.510 --> 00:01:17.600
+At fifteen, both recipes are back.
+
+00:01:17.640 --> 00:01:20.570
 That’s a living answer,
 without another model call.
 
-00:01:20.330 --> 00:01:23.964
+00:01:20.610 --> 00:01:24.150
 The menu we built with OpenUI
 becomes a draft in Drupal Canvas.
 
