@@ -49,7 +49,7 @@ jobs:
 
       - name: Verify the pinned Drupal renderer
         run: |
-          git clone --single-branch --branch codex/openui-1.0.x "https://github.com/ronaldtebrake/drupal_mcp_apps.git" drupal_openui
+          git clone --single-branch --branch 1.0.x https://git.drupalcode.org/project/openui.git drupal_openui
           git -C drupal_openui checkout --detach "$RENDERER_SHA"
           npm --prefix drupal_openui ci --no-fund --no-audit
           npm --prefix drupal_openui run conformance

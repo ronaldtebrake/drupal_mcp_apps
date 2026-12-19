@@ -3,7 +3,7 @@
 Render streaming, interactive AI responses using Drupal’s existing Single Directory Components, Twig templates, view modes and access controls. The same renderer powers Drupal AI Chatbot and MCP Apps.
 
 > [!IMPORTANT]
-> **[OpenUI for Drupal](https://www.drupal.org/project/openui)** is the renderer. The [exact source used on GitHub Pages](https://github.com/ronaldtebrake/drupal_mcp_apps/tree/d9be8f2f6962bd3a88e28d08fdb93b94afd35410) is mirrored on the `codex/openui-1.0.x` branch in this repository.
+> **[OpenUI for Drupal](https://www.drupal.org/project/openui)** is the renderer. The [exact source used on GitHub Pages](https://git.drupalcode.org/project/openui/-/tree/d9be8f2f6962bd3a88e28d08fdb93b94afd35410) comes directly from the Drupal.org project’s `1.0.x` branch.
 >
 > **The `main` branch contains the demo.** It uses `drupal/openui` to render Umami recipe cards and includes the recordings, a local MCP Apps host and verification tools.
 
@@ -57,7 +57,7 @@ The sandbox edits real unpublished Canvas pages through a small set of controls.
 
 **[Watch the original film (MP4, 24 MB)](https://raw.githubusercontent.com/ronaldtebrake/drupal_mcp_apps/main/docs/buildathon/OpenUI-for-Drupal-Buildathon.mp4)** for the original Drupal AI Chatbot and MCP App conversations · [17-second teaser](https://raw.githubusercontent.com/ronaldtebrake/drupal_mcp_apps/main/docs/buildathon/OpenUI-for-Drupal-Teaser.mp4) · [Transcript](docs/buildathon/Transcript.md) · [How the three operations work](docs/buildathon/README.md#the-three-operations) · [Verify the demo](#verify-the-demo)
 
-[![Demo verification](https://github.com/ronaldtebrake/drupal_mcp_apps/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/ronaldtebrake/drupal_mcp_apps/actions/workflows/verify.yml) · [Pages build and renderer checks](https://github.com/ronaldtebrake/drupal_mcp_apps/actions/workflows/sandbox.yml) · [Coverage and limits](https://github.com/ronaldtebrake/drupal_mcp_apps/blob/d9be8f2f6962bd3a88e28d08fdb93b94afd35410/docs/coverage.md) · [Run the replay locally](#run-the-replay-locally) · [Run the MCP host locally](#try-it-on-a-live-drupal-site)
+[![Demo verification](https://github.com/ronaldtebrake/drupal_mcp_apps/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/ronaldtebrake/drupal_mcp_apps/actions/workflows/verify.yml) · [Pages build and renderer checks](https://github.com/ronaldtebrake/drupal_mcp_apps/actions/workflows/sandbox.yml) · [Coverage and limits](https://git.drupalcode.org/project/openui/-/blob/d9be8f2f6962bd3a88e28d08fdb93b94afd35410/docs/coverage.md) · [Run the replay locally](#run-the-replay-locally) · [Run the MCP host locally](#try-it-on-a-live-drupal-site)
 
 [![The same Umami recipe cards in Drupal AI Chatbot and an MCP App. The chatbot offers a follow-up and the app offers browsing controls.](docs/buildathon/OpenUI-card-comparison.png)](https://raw.githubusercontent.com/ronaldtebrake/drupal_mcp_apps/main/docs/buildathon/OpenUI-for-Drupal-Buildathon.mp4)
 
@@ -85,7 +85,7 @@ In this excerpt (01:24–01:40.8), `@Set` changes the selected main and toggles 
 
 | In the film | What happens | Inspect it |
 | --- | --- | --- |
-| 00:13 | A site builder limits the components an assistant can use. The policy applies to prompts and previews. | [Component libraries](https://github.com/ronaldtebrake/drupal_mcp_apps/blob/d9be8f2f6962bd3a88e28d08fdb93b94afd35410/docs/libraries.md) |
+| 00:13 | A site builder limits the components an assistant can use. The policy applies to prompts and previews. | [Component libraries](https://git.drupalcode.org/project/openui/-/blob/d9be8f2f6962bd3a88e28d08fdb93b94afd35410/docs/libraries.md) |
 | 00:33 | The first Drupal card appears while the answer is streaming. | [Try the stream](https://ronaldtebrake.github.io/drupal_mcp_apps/) · [First OpenUI Lang program](docs/buildathon/evidence/first.openui) |
 | 00:38 | **Ask AI** sends the visible question into the same conversation with `@ToAssistant`. | [Recorded turns and browser events](docs/buildathon/evidence/recording.json) |
 | 00:53 | The next turn replaces one named statement. OpenUI merges it, Drupal validates the full selection again and the soup stays mounted. | [One-line edit](docs/buildathon/evidence/edit.openui) · [Merge code](https://git.drupalcode.org/project/openui/-/blob/00cedb603278e4078483b56a0f4c5031adf5a3d1/ui/patch.js) |
@@ -122,7 +122,7 @@ setting up a Drupal database, model or API key.
 
 ```sh
 git clone --depth 1 --branch main https://github.com/ronaldtebrake/drupal_mcp_apps.git
-git clone --branch codex/openui-1.0.x --single-branch https://github.com/ronaldtebrake/drupal_mcp_apps.git drupal_openui
+git clone --single-branch --branch 1.0.x https://git.drupalcode.org/project/openui.git drupal_openui
 git -C drupal_openui checkout --detach d9be8f2f6962bd3a88e28d08fdb93b94afd35410
 cd drupal_mcp_apps
 npm run verify
