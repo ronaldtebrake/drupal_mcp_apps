@@ -52,7 +52,7 @@ Both MP4s include 1080p video, stereo sound, selectable English captions and cha
 - **Access check.** Review starts as the Umami editor. [The sandbox](../../examples/sandbox/sandbox.php) switches to a separate [restricted account](../../examples/sandbox/images.php) and asks Drupal to render the same OpenUI composition. The reader lacks **Render configured content through OpenUI**. Drupal returns no preview HTML. The sandbox contains only public sample data.
 - **Component browser.** Drupal resolves the gallery images from Media. Switching to Table loads a separate soup and toast example. The click updates the first course in that example only.
 - **Full Drupal Canvas editor.** The visual editor runs on a separate local Drupal 11.4.15 site with Canvas 1.14.2. We set up the same menu, recipe IDs and 12-minute revision there. The sites do not exchange data. In the extended cut the editor changes the toast to Kitchen. Both cuts show the toast moving below the soup.
-- **Production.** The cuts use the [original film’s](README.md) animated branding, English narration generated with ElevenLabs and the original instrumental score, *Kitchen Light*. See the [Umami photo credits](README.md#credits).
+- **Production.** The cuts use the [original film’s](README.md) animated branding, English narration generated with the creator’s saved ElevenLabs voice and the original instrumental score, *Kitchen Light*. See the [Umami photo credits](README.md#credits).
 
 ## Reproduce the result
 
@@ -94,7 +94,7 @@ Both MP4s include 1080p video, stereo sound, selectable English captions and cha
 
 **00:43** Here’s the original reply in Drupal AI Chatbot.
 
-**00:47** In Codex, I’ll mark the pasta as a favourite.
+**00:48** In Codex, I’ll mark the pasta as a favourite.
 
 **00:51** Four clicks later, the heart’s still there.
 
@@ -148,15 +148,15 @@ Both MP4s include 1080p video, stereo sound, selectable English captions and cha
 
 **01:11** Filter those dishes through Drupal Views. At ten minutes, only the soup qualifies.
 
-**01:16** At fifteen, both recipes are back.
+**01:15** At fifteen, both recipes are back.
 
 **01:18** That’s a living answer, without another model call.
 
-**01:21** The menu we built with OpenUI becomes a draft in Drupal Canvas.
+**01:20** The menu we built with OpenUI becomes a draft in Drupal Canvas.
 
 **01:24** Now here’s that menu in Drupal’s full Canvas editor.
 
-**01:27** I’ll switch just the toast to Kitchen.
+**01:28** I’ll switch just the toast to Kitchen.
 
 **01:31** There’s our twelve-minute prep time.
 
@@ -170,4 +170,4 @@ Both MP4s include 1080p video, stereo sound, selectable English captions and cha
 
 **01:49** Back to the pasta. The heart’s still there.
 
-**01:51** That’s OpenUI for Drupal, a renderer built around native Drupal features, from Twig templates and permissions to Views and Canvas.
+**01:52** That’s OpenUI for Drupal, a renderer built around native Drupal features, from Twig templates and permissions to Views and Canvas.

@@ -1,69 +1,69 @@
 WEBVTT
 
-00:00:00.200 --> 00:00:04.850
+00:00:00.200 --> 00:00:04.507
 OpenUI for Drupal renders AI replies
 with your site’s own components.
 
-00:00:05.150 --> 00:00:08.224
+00:00:05.120 --> 00:00:08.189
 WebAssembly runs Drupal’s
 Umami demo in this tab.
 
-00:00:09.140 --> 00:00:12.928
+00:00:09.140 --> 00:00:12.834
 One click swaps pasta for toast.
 The soup stays put.
 
-00:00:12.990 --> 00:00:16.100
+00:00:12.990 --> 00:00:16.082
 Try all 82 standard OpenUI components.
 
-00:00:16.140 --> 00:00:19.087
+00:00:16.112 --> 00:00:18.875
 Drupal passes all 12 interaction tests.
 
-00:00:19.400 --> 00:00:21.879
+00:00:19.400 --> 00:00:21.820
 Let’s plan a menu with
 those same two dishes.
 
-00:00:22.180 --> 00:00:23.930
+00:00:22.180 --> 00:00:24.041
 Four recipes drop to two.
 
-00:00:23.970 --> 00:00:26.100
+00:00:24.071 --> 00:00:26.260
 At ten minutes, the soup returns.
 
-00:00:26.770 --> 00:00:30.176
+00:00:26.730 --> 00:00:30.414
 I save the pair, then switch from
 guest menu to kitchen instructions.
 
-00:00:30.470 --> 00:00:32.320
+00:00:30.460 --> 00:00:32.431
 The toast now takes twelve minutes.
 
-00:00:32.360 --> 00:00:34.238
+00:00:32.461 --> 00:00:34.261
 Only the soup fits the filter.
 
-00:00:34.560 --> 00:00:36.738
+00:00:34.560 --> 00:00:36.851
 At fifteen, both recipes are back.
 
-00:00:37.030 --> 00:00:40.264
+00:00:37.030 --> 00:00:40.401
 In Drupal Canvas, each recipe
 becomes an editable block.
 
-00:00:40.560 --> 00:00:43.075
+00:00:40.560 --> 00:00:42.978
 And I’ll move the soup
 up to serve it first.
 
-00:00:43.290 --> 00:00:46.151
+00:00:43.290 --> 00:00:46.126
 Here’s the original reply
 in Drupal AI Chatbot.
 
-00:00:47.390 --> 00:00:50.156
+00:00:47.590 --> 00:00:50.149
 In Codex, I’ll mark
 the pasta as a favourite.
 
-00:00:51.290 --> 00:00:53.754
+00:00:51.380 --> 00:00:53.812
 Four clicks later,
 the heart’s still there.
 
-00:00:54.410 --> 00:00:55.720
+00:00:54.350 --> 00:00:55.783
 OpenUI for Drupal,
 
-00:00:55.760 --> 00:00:58.453
+00:00:55.813 --> 00:00:58.505
 a renderer built
 on native Drupal features.
