@@ -31,7 +31,7 @@ jobs:
       - name: Get the same Drupal renderer as the quick start
         run: |
           grep -Fq "git -C drupal_openui checkout --detach $RENDERER_SHA" README.md
-          git clone --branch 1.0.x --single-branch https://git.drupalcode.org/project/openui.git "$RUNNER_TEMP/drupal_openui"
+          git clone --single-branch --branch codex/openui-1.0.x "https://github.com/ronaldtebrake/drupal_mcp_apps.git" "$RUNNER_TEMP/drupal_openui"
           git -C "$RUNNER_TEMP/drupal_openui" checkout --detach "$RENDERER_SHA"
 
       - name: Replay the recorded chat and exercise @Set with sample data
@@ -42,7 +42,7 @@ jobs:
           cat >> "$GITHUB_STEP_SUMMARY" <<'MARKDOWN'
           ## OpenUI for Drupal
 
-          The [Drupal renderer](https://git.drupalcode.org/project/openui/-/tree/${{ env.RENDERER_SHA }}) passed these checks against the [demo files](${{ github.server_url }}/${{ github.repository }}/tree/${{ github.sha }}/docs/buildathon).
+          The [Drupal renderer](https://github.com/ronaldtebrake/drupal_mcp_apps/tree/${{ env.RENDERER_SHA }}) passed these checks against the [demo files](${{ github.server_url }}/${{ github.repository }}/tree/${{ github.sha }}/docs/buildathon).
 
           | Check | Result |
           | --- | --- |
